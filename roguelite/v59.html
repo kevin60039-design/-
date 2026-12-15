@@ -549,6 +549,8 @@ function autoMove66(actor,target,arena,w,canAttack,doJump,doSwing){
   if(!actor.autoDrop66||actor.autoDrop66.platform!==current){actor.autoDrop66={platform:current,edge:Math.abs(left-target.x)<=Math.abs(right-target.x)?left:right}}
   return Math.sign(actor.autoDrop66.edge-actor.x)||1
  }
+ // Finish stepping off a ledge before reversing toward the lower enemy.
+ if(actor.autoDrop66&&!actor.ground&&actor.y<actor.autoDrop66.platform[1]+18)return Math.sign(actor.autoDrop66.edge-actor.x)||sign;
  actor.autoDrop66=null;
  if(dy>52&&!actor.ground)return dist>35?sign:0;
  if(canAttack){
