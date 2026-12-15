@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#11192a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="迷霧深淵"><link rel="apple-touch-icon" href="../icon-192.png"><title>霧島物語：迷霧深淵 V3.5</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#11192a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="迷霧深淵"><link rel="apple-touch-icon" href="../icon-192.png"><title>霧島物語：迷霧深淵 V4.0</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101827;color:#e9eaf0;font:14px system-ui;user-select:none;-webkit-user-select:none;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}#game{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}.brand{font-size:10px;letter-spacing:2px;color:#b5b9cd;font-weight:800}.health{width:min(200px,38vw);height:11px;background:#281e30;border:1px solid #8b92ae;margin:5px 0;border-radius:3px;overflow:hidden}.health i{height:100%;background:linear-gradient(90deg,#b83756,#ff9293);display:block}.stat{font-size:11px;text-shadow:0 2px 3px black}.rightHUD{display:flex;gap:6px;pointer-events:auto}.smallBtn{background:#19293cce;border:1px solid #8092a1;border-radius:7px;padding:8px 11px;font-weight:700;font-size:12px}#mode.on{background:#276454;border-color:#a5e1c9}#controls{position:absolute;inset:0;pointer-events:none}#left,#right{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:9px;pointer-events:auto}#left{left:max(14px,env(safe-area-inset-left))}#right{right:max(14px,env(safe-area-inset-right))}.ctrl{width:clamp(48px,11vh,67px);height:clamp(48px,11vh,67px);border-radius:50%;border:1px solid #b7cad49c;background:#142638b0;box-shadow:0 3px 12px #0005,inset 0 0 12px #769acb22;color:#fff;font-size:21px;font-weight:800;touch-action:none}.ctrl small{display:block;font-size:9px;color:#d0e2ed}.ctrl.held,.ctrl:active{background:#457d9acc;border-color:white;transform:scale(.94)}.attack{width:clamp(58px,14vh,82px);height:clamp(58px,14vh,82px);background:#81513bcc;border-color:#edbc8b}.skill{background:#493878cc;border-color:#bfa6f0}.stack{display:flex;flex-direction:column;gap:6px;align-items:center}#message{position:absolute;top:19%;width:100%;text-align:center;color:#fff4d0;font-weight:800;text-shadow:0 2px 6px #000;font-size:clamp(12px,2.4vw,18px);pointer-events:none}#overlay{position:absolute;inset:0;background:#0b1323c9;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;z-index:5;backdrop-filter:blur(5px)}#overlay.hidden{display:none}.panel{width:min(580px,94vw);max-height:94%;overflow:auto;background:linear-gradient(140deg,#1a2940,#1a1b30);border:1px solid #52657a;border-radius:15px;padding:clamp(14px,3vw,26px);box-shadow:0 15px 50px #0009;text-align:center}.panel h1{font-size:clamp(23px,5vw,39px);letter-spacing:3px;margin:6px 0;color:#d4eff3;text-shadow:0 0 20px #6fb1ba7a}.panel p{font-size:13px;line-height:1.6;color:#b9cbd8;margin:8px 0}.eyebrow{letter-spacing:3px;font-size:10px;color:#b3a6d8}.options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.action{background:#294c55;border:1px solid #79abac;border-radius:8px;padding:11px 16px;font-weight:800;min-width:100px}.action:disabled{opacity:.45}.panel a{color:#a8ceda;font-size:12px}#rotate{display:none;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:10px;color:#b0c6d6;pointer-events:none;white-space:nowrap}@media(orientation:portrait){#rotate{display:block}#left,#right{bottom:22px;gap:5px}.ctrl{width:44px;height:44px;font-size:16px}.attack{width:53px;height:53px}.stack{gap:4px}.smallBtn{padding:6px 8px}#message{top:15%}}@media(max-height:390px){.panel{padding:12px}.panel h1{font-size:24px}.panel p{margin:4px 0}.options{margin:7px 0}.action{padding:8px 12px}}
 #joystick{position:relative;width:clamp(105px,27vh,148px);height:clamp(75px,20vh,104px);border-radius:60px;border:1px solid #a2b5c77c;background:radial-gradient(ellipse at 50% 25%,#7a91a22e,#0b142bcc 72%);box-shadow:inset 0 0 0 4px #121f3670,0 6px 20px #0005;touch-action:none}#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#d3e7ef,#6c96ab 35%,#27465d 75%);border:1px solid #c2e9f1;box-shadow:0 3px 13px #0009;pointer-events:none}.jring{position:absolute;inset:8px;border:1px solid #9eb9c936;border-radius:50px;pointer-events:none}.jcross{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:12px;color:#a9c5d0;pointer-events:none}.jlabel{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:2px;color:#a9c5d0;pointer-events:none}.ctrl{background:radial-gradient(circle at 35% 20%,#5e7795b0,#162438e8 70%);box-shadow:inset 0 0 0 3px #b6cce318,0 4px 15px #0008}.ctrl.skill{background:radial-gradient(circle at 36% 22%,#b293d9c0,#473663e8 55%,#222240)}.ctrl.attack{background:radial-gradient(circle at 36% 22%,#d6b08ed0,#805545 48%,#322833);border:1px solid #f6d1a6}.health{height:13px;box-shadow:0 2px 6px #0009}.health i{background:linear-gradient(180deg,#f8a4a3,#c74565 50%,#942f53)}.panel{border-radius:9px;background:linear-gradient(125deg,#243748f5,#12192bf5);border:1px solid #a1b9c78c}.panel p{white-space:pre-line}.smallBtn{border-radius:5px;background:#172638d9}.action{border-radius:5px;background:linear-gradient(#385766,#233e4c);font-size:13px;max-width:100%;white-space:normal}.options{gap:7px}.stat{max-width:57vw;white-space:normal}@media(orientation:portrait){#joystick{width:105px;height:72px}#knob{width:40px;height:40px;margin:-20px}}#overlay{padding:8px}.panel.inventory{width:min(760px,97vw);max-height:96%;text-align:left;padding:12px 16px;overscroll-behavior:contain}.inventory h1{font-size:clamp(19px,3.5vw,27px);margin:3px 0 5px}.invmeta{font-size:12px;color:#c9d9df;margin:4px 0 10px;line-height:1.5}.invbody{display:grid;grid-template-columns:minmax(140px,1fr) minmax(220px,1.55fr);gap:12px;align-items:start}.invlabel{font-size:11px;color:#97b7c5;letter-spacing:.06em;margin:0 0 6px;font-weight:700}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:69px;aspect-ratio:1/1.05;padding:4px 2px;background:radial-gradient(ellipse at 50% 40%,#48566b55,#111c2be0 85%);border:1px solid var(--rar,#637586);border-radius:7px;box-shadow:inset 0 0 10px #0004;touch-action:manipulation;text-align:center;overflow:hidden;gap:2px}.slot.selected{box-shadow:0 0 0 2px #f1f7f5,inset 0 0 13px #87c8d633}.slot.dim{opacity:.45}.slot .ico{width:100%;height:42%;min-height:23px;max-height:44px;display:flex;justify-content:center;align-items:center}.slot svg{height:100%;max-width:100%;filter:drop-shadow(0 2px 2px #0007)}.slotname{font-size:11px;color:var(--rar,#c3d2dd);font-weight:700;line-height:1.15;overflow-wrap:anywhere}.slotfoot{font-size:10px;color:#c6d1dc;line-height:1.15}.equippedGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}.equippedGrid .slot{min-height:53px;aspect-ratio:auto}.empty{border-style:dashed;background:#111b2c66;opacity:.6}.detail{border:1px solid #5f778b88;background:#0d1928a8;border-radius:8px;padding:9px;min-width:0}.detailtitle{font-size:15px;font-weight:800;color:#eef5f7;line-height:1.25}.detailhint{color:#aebecb;font-size:11px;line-height:1.4;margin:5px 0}.comparehead,.comparrow{display:grid;grid-template-columns:minmax(60px,1.25fr) minmax(42px,.7fr) minmax(42px,.7fr) minmax(42px,.75fr);gap:4px;align-items:center;font-size:11px;line-height:1.25;padding:5px 0;border-bottom:1px solid #b7c9db18}.comparehead{color:#9eb3c2;font-weight:700;font-size:10px}.comparrow span:not(:first-child),.comparehead span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.up{color:#80e3ac}.down{color:#ff999b}.same{color:#9eacbd}.cmpname{font-size:11px;line-height:1.35;margin:5px 0 7px;color:#b5c8d6}.equipstats{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;font-size:11px;color:#dce6ec}.statpill{padding:4px 5px;background:#26394a;border-radius:4px}.invactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.invactions .action{flex:1;min-width:75px;padding:9px 6px;font-size:12px;touch-action:manipulation}.confirm{background:linear-gradient(#477865,#265143);border-color:#7bb797}.invback{margin-top:9px;width:100%;touch-action:manipulation}.detail .options{margin:7px 0 0}.detail .action:disabled{opacity:.4}.slotpick{font-size:11px;margin:6px 0;color:#ead3a3}.inventory button:focus-visible{outline:2px solid #fff}@media(orientation:portrait){.invbody{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.slot{min-height:65px;aspect-ratio:1/1.05}.equippedGrid .slot{min-height:62px}.panel.inventory{padding:12px}.comparrow,.comparehead{font-size:12px}}@media(orientation:landscape) and (max-height:390px){.panel.inventory{padding:9px 12px}.invbody{gap:8px}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.slot{aspect-ratio:auto;min-height:62px}.slot .ico{height:26px}.equippedGrid .slot{min-height:48px}.comparrow,.comparehead{padding:3px 0;font-size:10px}.invmeta{margin:2px 0 6px}.detail{padding:6px}.invactions .action{padding:6px}}#interact{background:#624c79;border-color:#d9b4ff}.rightHUD{flex-wrap:wrap;justify-content:flex-end}.ultimate{border-color:#e8ad70!important;background:radial-gradient(circle at 35% 20%,#dc8eda,#69408f 55%,#332342)!important}.ctrl small{max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skillbook,.talentTree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.skillcard,.tnode{border:1px solid #74658f;border-radius:7px;background:#253149;padding:7px 4px;touch-action:manipulation;text-align:center;font-size:12px}.skillcard{min-height:70px;background:radial-gradient(ellipse at 50% 15%,#6e4e9b66,#141b30 75%)}.skillcard.selected,.tnode.owned{border-color:#e0b9ff;background:#49335e}.skillcard .symbol{display:block;font-size:24px;color:#e7b5ff;text-shadow:0 0 12px #c16dff}.skillcard small{font-size:10px;color:#abbacc}.branch{display:flex;flex-direction:column}.branch h3{text-align:center;font-size:13px;margin:4px}.tlink{height:10px;width:2px;background:#a28dc6;margin:auto}.tnode.locked{opacity:.45}.panel.inventory{touch-action:pan-y}.panel.inventory .action{touch-action:manipulation}@media(orientation:portrait){.rightHUD .smallBtn{font-size:10px;padding:5px}.ctrl{width:40px;height:40px}.attack{width:47px;height:47px}.ctrl small{font-size:7px}#right{gap:3px}}@media(orientation:landscape) and (max-height:390px){.skillcard{min-height:50px;padding:4px}.skillcard .symbol{font-size:16px}}#artBtn{border-color:#c9a8e7;color:#e7d6f5}#artStatus{position:absolute;left:max(12px,env(safe-area-inset-left));top:82px;font-size:10px;color:#c9b5e2;pointer-events:none;text-shadow:0 1px 3px black}.panel{background:linear-gradient(140deg,#221e3c,#121b29 70%);border-color:#8b76ac}.panel.inventory{border-top:2px solid #d7b5ef}.brand{letter-spacing:.18em;color:#e5d2ff}.smallBtn{font-weight:800}.ctrl.skill{box-shadow:inset 0 0 0 2px #d3b5f32c,0 0 12px #9c5ddf35,0 4px 15px #0009}.ultimate{box-shadow:inset 0 0 0 2px #ffd8a640,0 0 18px #c884ff60!important}.slot{background:radial-gradient(ellipse at 50% 30%,#48566b55,#101825 85%)}@media(orientation:portrait){#artStatus{top:75px}#artBtn{font-size:10px;padding:5px}}#hud .brand{letter-spacing:2.4px;color:#e7d4ff;text-shadow:0 0 12px #ae6ee7}.panel,.panel.inventory{background:linear-gradient(135deg,#1d1d36f5,#110f23f5 70%);border:1px solid #9274b8;box-shadow:0 0 0 3px #1c1937,0 14px 55px #03020edb,inset 0 0 28px #8c4eb91c}.panel h1{color:#f2e6ff;text-shadow:0 0 13px #945dd0}.detail{border-color:#8670a7;background:#110f25d9}.action,.smallBtn{background:linear-gradient(160deg,#382d52,#211b35);border-color:#9a83c0}.action.confirm{background:linear-gradient(145deg,#6c4099,#3b235f);border-color:#c994f6}.ctrl.skill,.ctrl.attack{background:radial-gradient(circle at 40% 28%,#a680d3,#4a285d 45%,#1b152d 80%);border-color:#d6b3f0;box-shadow:0 0 0 2px #100e25,0 0 11px #ac69e23a,inset 0 0 10px #e7beff2d}.ctrl.attack{border-color:#f2d9ff}.health{border-color:#c7a6e0;background:#231229}.health i{background:linear-gradient(#f2b0d7,#cf4f96 52%,#8f356c)}.slot{background:radial-gradient(ellipse at 50% 40%,#5f42765c,#161027e0 85%)}.statpill{background:#312545}.comparehead,.cmpname,.invlabel{color:#cbb8e8}#hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));gap:14px}#identity{display:flex;align-items:center;gap:9px;min-width:0;filter:drop-shadow(0 3px 5px #08040eaa)}#portrait{width:clamp(50px,13vh,83px);height:clamp(50px,13vh,83px);border:2px solid #c7a0e6;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#35204c}.charinfo{width:clamp(145px,25vw,265px)}#hud .brand{font-size:8px;letter-spacing:2px;color:#d4c5ed}.charname{font-size:clamp(15px,3vh,24px);font-weight:900;line-height:1;letter-spacing:.5px;color:#fff}.charname span{font-size:10px;color:#b5a0d2;font-weight:500}.health,.energy{position:relative;width:100%;height:15px;margin:4px 0 2px;border-radius:0;transform:skew(-9deg);border:1px solid #e5c5e0;overflow:hidden;box-shadow:0 0 0 2px #151122,0 2px 6px #000a;background:#1e112e}.health i{background:linear-gradient(#f5c2cf,#e33e69 50%,#94254c)}.energy{height:11px;border-color:#c6adff}.energy i{display:block;height:100%;background:linear-gradient(#eac7ff,#9e5be7 55%,#5932a7)}.health b,.energy b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;transform:skew(9deg);text-shadow:1px 1px 3px #130b23;color:#fff}.energy b{font-size:8px}.stat{font-size:10px;color:#d7cfe7;max-width:none;line-height:1.3;margin-top:5px}#stageHud{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:130px;max-width:38%;background:linear-gradient(90deg,transparent,#141025dc 12%,#141025dc 88%,transparent);text-align:center;padding:6px 13px 8px;border-bottom:1px solid #ac85d977;color:#f3e5ff;pointer-events:none}#stageName{display:block;font-size:clamp(11px,2.5vh,17px);letter-spacing:.08em}#stageInfo{font-size:10px;color:#d7bde9}#resources{position:absolute;top:max(65px,12vh);right:max(16px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none}#wallet{font-weight:750;font-size:12px;color:#f6d9a4;text-shadow:0 2px 5px #000;background:#140f26b5;padding:4px 10px;border-left:2px solid #dbb27b}#minimap{width:clamp(90px,16vw,180px);height:auto;background:#121025bb;border:1px solid #a58ac477;border-radius:3px}#hitHud{position:absolute;right:5%;top:28%;opacity:0;transform:skew(-10deg);pointer-events:none;text-align:right;filter:drop-shadow(2px 3px 1px #100622)}#hitHud span{font-size:clamp(38px,10vh,80px);font-weight:1000;line-height:.85;color:#fff3ff;text-shadow:2px 2px #a34fe4,-2px -2px #4c2678,0 0 17px #bb71f8}#hitHud i{font-size:clamp(15px,4vh,32px);font-weight:900;color:#e1bcff}#hitHud b{display:block;color:#ffd28a;font-size:clamp(14px,3.5vh,24px);letter-spacing:.12em}#artStatus{top:auto;bottom:4px;left:50%;transform:translateX(-50%);font-size:9px;color:#d8c4f0;opacity:.75}#message{top:21%;font-size:clamp(12px,2.5vh,19px);text-shadow:0 2px 3px #000,0 0 10px #4c217b}.rightHUD{max-width:42%;gap:5px}.smallBtn{border-radius:3px;padding:7px 9px;background:linear-gradient(140deg,#241932df,#161225d9);border:1px solid #ab8ccc99;box-shadow:0 2px 7px #0006}.abilityGlyph{width:56%;height:51%;display:block;margin:0 auto;fill:#efe3ff;stroke:#e5a7ff;stroke-width:.45;filter:drop-shadow(0 0 4px #db84ff)}.ctrl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid #ddc7f7;background:radial-gradient(circle at 44% 42%,#653a97cc,#1a142cce 72%);box-shadow:0 0 0 3px #211a30a8,0 0 15px #b576fc60,inset 0 0 10px #b578f230}.ctrl small{font-size:10px;color:#f4eaff;text-shadow:0 1px 3px #000}.ctrl.cooling{filter:saturate(.35);opacity:.72}.ctrl.cooling small{font-size:13px;color:#fff}.ctrl.held,.ctrl:active{filter:brightness(1.45);transform:scale(.93)}.ctrl.attack{width:clamp(60px,15vh,100px);height:clamp(60px,15vh,100px)}.ctrl.ultimate{border-color:#ffd7a0!important}.ctrl.ultimate .abilityGlyph{fill:#fff3dc;stroke:#ffd6a0}#joystick{width:clamp(94px,24vh,145px);height:clamp(94px,24vh,145px);border-radius:50%;background:radial-gradient(circle,#4339582c,#16172f70);border:2px solid #c7b9da70;box-shadow:inset 0 0 0 5px #b9a2da13,0 5px 15px #0003}.jring{inset:10px;border-radius:50%;border-color:#e2d0f14b}.jcross{color:#bdaecf}.jlabel{bottom:8px}#knob{background:radial-gradient(circle at 38% 30%,#d9c6ecb3,#797099b5 75%);border:1px solid #e7d9ffa8}.panel.inventory{border-radius:4px;border:1px solid #b496d0;box-shadow:0 0 0 3px #22182f,0 18px 60px #000d}.inventory h1{font-style:italic;border-left:4px solid #d3a5f6;padding:2px 9px;letter-spacing:.08em}.detailtitle{color:#f1d7ff}.slot{border-radius:3px;box-shadow:inset 0 0 14px #ad75da25}.tnode{clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);border-radius:0;background:linear-gradient(135deg,#473158,#211b33)}.branch:nth-child(1) .tnode.owned{background:#743648}.branch:nth-child(2) .tnode.owned{background:#225e7a}.branch:nth-child(3) .tnode.owned{background:#604091}.tlink{background:#b38ce8;box-shadow:0 0 9px #bb78ed}.skillcard{border-radius:4px}.skillcard .symbol{filter:drop-shadow(0 0 6px #b36afa)}@media(min-width:1000px) and (orientation:landscape){#left{left:3%;bottom:4%}#right{right:3%;bottom:4%}.ctrl{width:clamp(62px,11vh,90px);height:clamp(62px,11vh,90px)}.stack{gap:10px}.charinfo{width:270px}}@media(orientation:portrait){#hud{left:8px;right:8px;top:8px;gap:4px}#portrait{width:43px;height:43px}.charinfo{width:118px}.charname{font-size:15px}.rightHUD{max-width:48%;gap:3px}.smallBtn{padding:5px}.health{height:12px}.energy{height:9px}#stageHud{top:76px;max-width:75%}#resources{top:103px;right:8px}#artStatus{bottom:14px}#joystick{width:95px;height:95px}#hitHud{top:27%}.ctrl.attack{width:49px;height:49px}.ctrl small{font-size:7px}#message{top:30%}}@media(orientation:landscape) and (max-height:390px){#portrait{width:48px;height:48px}.charinfo{width:155px}.charname{font-size:16px}.health{height:11px}.energy{height:8px}#stageHud{max-width:25%}.smallBtn{padding:5px;font-size:10px}#resources{top:56px}.ctrl small{font-size:8px}#hitHud{top:32%}} 
 /* V1.6 — living world / arcane interface */
@@ -40,7 +40,32 @@
 .skyCard small{border-top:1px solid #ffffff38;width:90%;padding-top:6px;margin-top:auto;font-weight:bold}
 @media(orientation:portrait){.skyCards{grid-template-columns:1fr}.skyCard{display:grid;grid-template-columns:58px 1fr;text-align:left}.skyCard svg{grid-row:1/3;height:46px}.skyCard small{display:none}#message{top:28%;max-width:94%;width:94%}}
 @media(orientation:landscape) and (max-height:460px){#resources{top:51px;gap:2px}.smallBtn{padding:6px 7px;font-size:11px}.charinfo{width:clamp(114px,19vw,160px)}#minimap{width:102px}.rightHUD{max-width:40%}.skyCard{padding:10px}.skyCards{gap:8px}.skyChoice .invmeta{padding:5px;font-size:12px}#hud{gap:6px}#stageHud{min-width:100px;max-width:27%;padding:3px 6px}#message{top:21%}}
-</style></head><body><div id="game"><canvas id="canvas"></canvas><div id="hud"><div id="identity"><canvas id="portrait" width="120" height="120"></canvas><div class="charinfo"><div class="brand">MISTWOOD / ABYSS</div><div class="charname">Melos <span>V3.5</span></div><div class="health"><i id="hp"></i><b id="hptext"></b></div><div class="energy"><i id="exbar"></i><b id="extext">EX READY</b></div><div class="stat" id="stats"></div></div></div><div id="stageHud"><b id="stageName"></b><span id="stageInfo"></span></div><div class="rightHUD"><button class="smallBtn" id="mode">手動</button><button class="smallBtn" id="gear">裝備</button><button class="smallBtn" id="interact">村莊／E</button><button class="smallBtn" id="artBtn">美術</button><input id="artFile" type="file" accept=".json,application/json" hidden><button class="smallBtn" id="pause">Ⅱ</button></div></div><div id="message"></div><div id="artStatus"></div><div id="resources"><span id="wallet"></span><span id="stars35"></span><canvas id="minimap" width="180" height="38" aria-label="關卡小地圖"></canvas></div><div id="hitHud"><span id="hitCount">0</span><i> HIT</i><b id="hitRank"></b></div><div id="controls"><div id="left"><div id="joystick" role="group" aria-label="虛擬移動搖桿"><div class="jring"></div><div class="jcross">◀　　▶</div><div id="knob"></div><span class="jlabel">MOVE</span></div></div><div id="right"><div class="stack"><button class="ctrl skill" data-key="skill1"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 22 4 18 17 30 13 12 30 16 20Z"/></svg><small id="s1">紫電突襲</small></button><button class="ctrl" data-key="roll"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 19 11 10 20 8 27 13 23 17 17 13 12 17 19 24 13 28 4 22Z"/></svg><small>翻滾</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill2"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28 8 11 16 24 20 3 25 23 30 13 28 28Z"/></svg><small id="s2">碎晶爆破</small></button><button class="ctrl" data-key="jump"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 16 23 16 23 29 9 29 9 16 3 16Z"/></svg><small>跳躍</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill3"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 24 4 27 7 8 27ZM8 29 28 11 30 14 13 31ZM1 18 16 3 19 6 4 21Z"/></svg><small id="s3">瞬影</small></button><button class="ctrl skill ultimate" data-key="skill4"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z"/></svg><small id="s4">天墜</small></button></div><button class="ctrl attack" data-key="attack"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25 25 5 30 2 28 9 12 28 8 25ZM4 22 15 31 12 32 1 25Z"/></svg><small>普攻</small></button></div></div><div id="rotate">建議將手機轉為橫向</div><div id="overlay"></div></div><script>
+#stageHud{pointer-events:auto;cursor:pointer;color:#fff;font:inherit;touch-action:manipulation;border:0;border-bottom:1px solid var(--hue,#cdb3fb);border-radius:0 0 16px 16px;max-width:33%;min-height:42px}
+#stageInfo{color:var(--hue,#ecd7ff);white-space:nowrap}
+#stageName{font-size:clamp(11px,2.6vh,16px);white-space:nowrap}
+#minimap{pointer-events:auto;cursor:pointer}
+.atlas40{width:min(860px,94vw);max-height:96%;overflow:auto;padding:clamp(10px,2.5vh,22px) clamp(12px,2.4vw,24px);border:1px solid #8680a3;border-top:2px solid var(--hue);border-radius:3px 18px;background:linear-gradient(147deg,#282539,#131223 75%);box-shadow:0 0 36px #090716ab}
+.head40,.tabs40,.foot40,.route40{display:flex;align-items:center;gap:8px}
+.head40{justify-content:space-between;margin-bottom:8px;color:#d8d6e8;font-size:12px}
+.head40 h1{font:bold clamp(17px,4.6vh,28px) serif;color:#fff3d9;letter-spacing:.14em;margin:0}
+.head40 .action{flex:0 0 60px;min-width:54px;padding:6px}
+.tabs40 button,.route40 button{flex:1;min-width:0;border:0;background:none;padding:6px 0;font-weight:700;font-size:clamp(11px,1.72vw,16px);color:#c1bace;touch-action:manipulation}
+.tabs40 button{border-bottom:2px solid #575067}
+.tabs40 button.here{border-color:var(--ink);color:var(--ink);background:linear-gradient(transparent,#ffffff0e)}
+.view40{display:flex;flex-direction:column;justify-content:center;height:clamp(80px,30vh,258px);background-size:100% 100%,100% 200%;background-repeat:no-repeat;gap:3px;padding:0 5%;color:var(--hue);font-size:12px;text-shadow:1px 1px 3px #060519}
+.view40 strong{font:bold clamp(21px,6.6vh,39px) serif;color:#fff8ed;letter-spacing:.13em}
+.route40{position:relative;gap:0;padding:3px 0 5px}
+.route40:before{content:"";position:absolute;left:10%;right:10%;top:21px;height:1px;background:#9991a980}
+.route40 button{position:relative;display:grid;justify-items:center;gap:3px;font-size:clamp(10px,1.55vw,14px)}
+.route40 i{font:700 13px/23px system-ui;width:25px;height:25px;border:1px solid #b0a7b9;border-radius:50%;background:#1b1629}
+.route40 .current i{box-shadow:0 0 0 3px #131125,0 0 0 4px var(--hue)}
+.route40 .here{color:var(--hue)}
+.route40 .here i{background:var(--hue);color:#151123;border-color:var(--hue);box-shadow:0 0 15px #e5faff5e}
+.foot40 .confirm{color:#12101f;background:var(--hue);border-color:#ffffff8a}
+.foot40 .action{font-size:13px;padding:9px}
+@media(orientation:portrait){.view40{height:21vw}.head40 span{font-size:10px}#stageHud{max-width:63%}}
+@media(max-height:350px){.view40{height:72px}.head40{margin-bottom:0}.route40{padding-bottom:0}}
+</style></head><body><div id="game"><canvas id="canvas"></canvas><div id="hud"><div id="identity"><canvas id="portrait" width="120" height="120"></canvas><div class="charinfo"><div class="brand">MISTWOOD / ABYSS</div><div class="charname">Melos <span>V4.0</span></div><div class="health"><i id="hp"></i><b id="hptext"></b></div><div class="energy"><i id="exbar"></i><b id="extext">EX READY</b></div><div class="stat" id="stats"></div></div></div><button id="stageHud" aria-label="開啟霧島行旅圖"><b id="stageName"></b><span id="stageInfo"></span></button><div class="rightHUD"><button class="smallBtn" id="mode">手動</button><button class="smallBtn" id="gear">裝備</button><button class="smallBtn" id="interact">村莊／E</button><button class="smallBtn" id="artBtn">美術</button><input id="artFile" type="file" accept=".json,application/json" hidden><button class="smallBtn" id="pause">Ⅱ</button></div></div><div id="message"></div><div id="artStatus"></div><div id="resources"><span id="wallet"></span><span id="stars35"></span><canvas id="minimap" width="180" height="38" aria-label="關卡小地圖"></canvas></div><div id="hitHud"><span id="hitCount">0</span><i> HIT</i><b id="hitRank"></b></div><div id="controls"><div id="left"><div id="joystick" role="group" aria-label="虛擬移動搖桿"><div class="jring"></div><div class="jcross">◀　　▶</div><div id="knob"></div><span class="jlabel">MOVE</span></div></div><div id="right"><div class="stack"><button class="ctrl skill" data-key="skill1"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 22 4 18 17 30 13 12 30 16 20Z"/></svg><small id="s1">紫電突襲</small></button><button class="ctrl" data-key="roll"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 19 11 10 20 8 27 13 23 17 17 13 12 17 19 24 13 28 4 22Z"/></svg><small>翻滾</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill2"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28 8 11 16 24 20 3 25 23 30 13 28 28Z"/></svg><small id="s2">碎晶爆破</small></button><button class="ctrl" data-key="jump"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 16 23 16 23 29 9 29 9 16 3 16Z"/></svg><small>跳躍</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill3"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 24 4 27 7 8 27ZM8 29 28 11 30 14 13 31ZM1 18 16 3 19 6 4 21Z"/></svg><small id="s3">瞬影</small></button><button class="ctrl skill ultimate" data-key="skill4"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z"/></svg><small id="s4">天墜</small></button></div><button class="ctrl attack" data-key="attack"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25 25 5 30 2 28 9 12 28 8 25ZM4 22 15 31 12 32 1 25Z"/></svg><small>普攻</small></button></div></div><div id="rotate">建議將手機轉為橫向</div><div id="overlay"></div></div><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),cv=$('canvas'),g=cv.getContext('2d'),cl=(n,a,b)=>Math.max(a,Math.min(b,n)),sg=n=>n<0?-1:1,T=Math.PI*2,STEP=1/60,KEY='mistwood-abyss-profile-v1',MK='mistwood-abyss-mode-v1';
 let profile={crystals:0,health:0,attack:0,best:0,wins:0},auto=false;try{let a=JSON.parse(localStorage.getItem(KEY));for(let k in profile)if(a&&Number.isFinite(a[k])&&a[k]>=0)profile[k]=Math.floor(a[k]);auto=localStorage.getItem(MK)==='auto'}catch(e){}function save(){try{localStorage.setItem(KEY,JSON.stringify(profile));localStorage.setItem(MK,auto?'auto':'manual')}catch(e){}}
@@ -76,8 +101,8 @@ async function installAtlas(data,saveLocal=true){artLoading=true;try{let im=awai
 function artDB(mode,work){return new Promise((resolve,reject)=>{if(typeof indexedDB==='undefined'){reject(Error('此瀏覽器不支援大型美術儲存'));return}let req=indexedDB.open('mistwood-art-cache',1);req.onupgradeneeded=()=>req.result.createObjectStore('packs');req.onerror=()=>reject(req.error);req.onsuccess=()=>{let db=req.result,tx=db.transaction('packs',mode),rq=work(tx.objectStore('packs')),result;rq.onsuccess=()=>{result=rq.result};tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error||Error('儲存已中止'))}}})}
 async function installPack(pack,saveLocal=true){artLoading=true;try{if(!['mistwood-art-v2','mistwood-art-v3','mistwood-art-v4'].includes(pack?.format)||!pack.assets)throw Error('不是相容的美術包');let a={};for(let k of ['hero','scenes','enemies','crystal'])a[k]=await loadArtImage(pack.assets[k]);if(a.hero.width!==a.hero.height||a.hero.width%4||a.hero.width<512||a.scenes.width%2||a.scenes.height%2||a.enemies.width!==a.enemies.height*4)throw Error('圖集尺寸不符');if(pack.format==='mistwood-art-v3'||pack.format==='mistwood-art-v4'){for(let k of ['hero24','beast24','mage24','heavy24','boss24']){a[k]=await loadArtImage(pack.assets[k]);if(a[k].width*2!==a[k].height*3||a[k].width%6||a[k].height%4)throw Error('24 格圖集尺寸不符')}}if(pack.format==='mistwood-art-v4'){a.run12=await loadArtImage(pack.assets.run12);if(a.run12.width*3!==a.run12.height*4||a.run12.width%4||a.run12.height%3)throw Error('跑步圖集尺寸不符');await Promise.all(FX_KEYS.map(async k=>{let im=await loadArtImage(pack.assets['fx_'+k]);if(im.width!==im.height*4||im.height<512)throw Error('技能圖集尺寸不符：'+k);a['fx_'+k]=im}))}atlas=a.hero;atlasData=pack.assets.hero;artImages=a;artPack=pack;artNotice=a.run12?(pack.version==='1.5'?'V1.5 跨步跑姿與高清特效已啟用':'V1.4 高清跑步與九招特效已啟用'):a.hero24?'V1.3 動畫素材 · 請匯入 V1.4 高清包':'舊版 HD 美術 · 請匯入 V1.4';artError='';if(saveLocal)try{if(pack.format==='mistwood-art-v4')await artDB('readwrite',s=>s.put(pack,pack.version==='1.5'?'v15':'v4'));else localStorage.setItem(pack.format==='mistwood-art-v3'?ART3_KEY:ART2_KEY,JSON.stringify(pack))}catch(_){artNotice+='（僅本次，裝置儲存空間不足）'}hud()}finally{artLoading=false}}
 async function importAtlas(file){if(!file)return;try{if(file.size>12000000)throw Error('素材包太大');let pack=JSON.parse(await file.text());if(['mistwood-odachi-v32','mistwood-odachi-v33','mistwood-odachi-v34'].includes(pack.format))await installKatana31(pack);else if(['mistwood-dart-v22','mistwood-dart-v23','mistwood-dart-v28','mistwood-dart-v29','mistwood-dart-v30'].includes(pack.format))await installDart22(pack);else if(['mistwood-art-v2','mistwood-art-v3','mistwood-art-v4'].includes(pack.format))await installPack(pack);else if(pack.format==='mistwood-art-v1'&&Array.isArray(pack.chunks))await installAtlas('data:'+pack.mime+';base64,'+pack.chunks.join(''));else throw Error('不支援的素材包');artMenu()}catch(e){artError=e.message||'匯入失敗';artMenu()}}
-function artMenu(){screen='art';panel('V3.5 美術與下載','緋月大太刀：'+(odachiHeavy34()?'第三段精修圖集已載入':odachiWide33()?'舊版大幅度斬擊・請匯入 V3.4':katanaReady31()?'舊版圖集・請匯入 V3.4':'請匯入 V3.4 大太刀素材包')+'\n飛鏢三式：'+(dartFinal30()?'V3.0 39 格精修轉身已載入':dartNew28()?'上挑保留・請匯入 V3.0 精修素材':dartImage22?'舊版圖集，請匯入 V3.0':'請匯入 V3.0 飛鏢素材包')+'\n狀態：'+(artLoading?'讀取中':artNotice)+(artError?'｜'+artError:'')+'\nV1.5 高清美術包：跑步原畫與 V3.5 連續跨步動作、九招技能各 4 格 640px 貼圖。原有主角與怪物動畫保留。離線 HTML 會包含已匯入素材；遊戲進度仍由瀏覽器管理。',[['匯入大太刀／飛鏢／備用美術包',()=>$('artFile').click()],['下載完整離線 HTML',exportGame,artLoading],['清除美術包',()=>{atlas=null;atlasData=null;artPack=null;artImages={};artNotice='原始角色模式';try{localStorage.removeItem(ART_KEY);localStorage.removeItem(ART2_KEY);localStorage.removeItem(ART3_KEY)}catch(_){}artDB('readwrite',s=>s.delete('v4')).catch(()=>{});artDB('readwrite',s=>s.delete('v15')).catch(()=>{});dartImage22=null;dartPack22=null;artDB('readwrite',s=>s.delete('dart22')).catch(()=>{});artDB('readwrite',s=>s.delete('dart23')).catch(()=>{});artDB('readwrite',s=>s.delete('dart28')).catch(()=>{});artDB('readwrite',s=>s.delete('dart29')).catch(()=>{});artDB('readwrite',s=>s.delete('dart30')).catch(()=>{});dartSpin30=null;katanaImage31=null;katanaPack31=null;artDB('readwrite',s=>s.delete('katana31')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi32')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi33')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi34')).catch(()=>{});odachiHeavyImage34=null;artMenu()}],['返回遊戲',close]])}
-async function exportGame(){try{if(location.protocol==='file:')throw Error('目前已是離線版');let u=new URL(location.href);u.searchParams.set('download',Date.now().toString());let res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('網站讀取失敗');let src=await res.text();if(!src.includes('const BUNDLED_ART=null;'))throw Error('無法定位遊戲資料');if(artPack||atlasData)src=src.replace('const BUNDLED_ART=null;','const BUNDLED_ART='+JSON.stringify(artPack||atlasData)+';');if(dartPack22)src=src.replace('const BUNDLED_DART=null;','const BUNDLED_DART='+JSON.stringify(dartPack22)+';');if(katanaPack31)src=src.replace('const BUNDLED_KATANA=null;','const BUNDLED_KATANA='+JSON.stringify(katanaPack31)+';');let blob=new Blob([src],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mistwood_V3.5_Offline.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);artError='';say('離線版已輸出',3)}catch(e){artError=e.message||'匯出失敗';artMenu()}}
+function artMenu(){screen='art';panel('V4.0 美術與下載','緋月大太刀：'+(odachiHeavy34()?'第三段精修圖集已載入':odachiWide33()?'舊版大幅度斬擊・請匯入 V3.4':katanaReady31()?'舊版圖集・請匯入 V3.4':'請匯入 V3.4 大太刀素材包')+'\n飛鏢三式：'+(dartFinal30()?'V3.0 39 格精修轉身已載入':dartNew28()?'上挑保留・請匯入 V3.0 精修素材':dartImage22?'舊版圖集，請匯入 V3.0':'請匯入 V3.0 飛鏢素材包')+'\n狀態：'+(artLoading?'讀取中':artNotice)+(artError?'｜'+artError:'')+'\nV1.5 高清美術包：跑步原畫與 V3.5 連續跨步動作、九招技能各 4 格 640px 貼圖。原有主角與怪物動畫保留。離線 HTML 會包含已匯入素材；遊戲進度仍由瀏覽器管理。',[['匯入大太刀／飛鏢／備用美術包',()=>$('artFile').click()],['下載完整離線 HTML',exportGame,artLoading],['清除美術包',()=>{atlas=null;atlasData=null;artPack=null;artImages={};artNotice='原始角色模式';try{localStorage.removeItem(ART_KEY);localStorage.removeItem(ART2_KEY);localStorage.removeItem(ART3_KEY)}catch(_){}artDB('readwrite',s=>s.delete('v4')).catch(()=>{});artDB('readwrite',s=>s.delete('v15')).catch(()=>{});dartImage22=null;dartPack22=null;artDB('readwrite',s=>s.delete('dart22')).catch(()=>{});artDB('readwrite',s=>s.delete('dart23')).catch(()=>{});artDB('readwrite',s=>s.delete('dart28')).catch(()=>{});artDB('readwrite',s=>s.delete('dart29')).catch(()=>{});artDB('readwrite',s=>s.delete('dart30')).catch(()=>{});dartSpin30=null;katanaImage31=null;katanaPack31=null;artDB('readwrite',s=>s.delete('katana31')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi32')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi33')).catch(()=>{});artDB('readwrite',s=>s.delete('odachi34')).catch(()=>{});odachiHeavyImage34=null;artMenu()}],['返回遊戲',close]])}
+async function exportGame(){try{if(location.protocol==='file:')throw Error('目前已是離線版');let u=new URL(location.href);u.searchParams.set('download',Date.now().toString());let res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('網站讀取失敗');let src=await res.text();if(!src.includes('const BUNDLED_ART=null;'))throw Error('無法定位遊戲資料');if(artPack||atlasData)src=src.replace('const BUNDLED_ART=null;','const BUNDLED_ART='+JSON.stringify(artPack||atlasData)+';');if(dartPack22)src=src.replace('const BUNDLED_DART=null;','const BUNDLED_DART='+JSON.stringify(dartPack22)+';');if(katanaPack31)src=src.replace('const BUNDLED_KATANA=null;','const BUNDLED_KATANA='+JSON.stringify(katanaPack31)+';');src=src.replace('const BUNDLED_WORLDS=null;','const BUNDLED_WORLDS='+JSON.stringify(await packWorlds40())+';');let blob=new Blob([src],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mistwood_V4.0_Offline.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);artError='';say('離線版已輸出',3)}catch(e){artError=e.message||'匯出失敗';artMenu()}}
 $('artBtn').onclick=()=>{if(screen==='play')artMenu()};$('artFile').addEventListener('change',e=>{let file=e.target.files?.[0];e.target.value='';importAtlas(file)});
 const weapons=[
 {name:'霧刃',d:26,r:85,s:1,price:0,role:'均衡近戰',desc:'穩定三段斬擊，攻速與傷害均衡。'},
@@ -99,17 +124,105 @@ function equipGear(it,slot=0){if(it.type==='weapon'){run.weapon=it.index;run.gea
 function damageBase(){return weapons[run.weapon].d+profile.attack*2+run.bonus+stat('power')+Math.floor((run.gear.level-1)*5.5)}
 const layouts=[['霧林斷橋',[[220,315,150],[520,275,155],[850,320,145],[1150,260,150]]],['幽林迴廊',[[185,300,160],[465,245,150],[760,305,180],[1090,245,160]]],['古樹高地',[[260,325,170],[500,275,150],[760,240,160],[1080,305,180]]],['遺跡入口',[[280,290,200],[660,270,160],[1030,320,185]]]];
 let streak=0,streakLife=0,stageTime=0,screenImpact=0,portraitSource=null;let village=false,trainingMode=false,seed=1,p=null,room=null,run=null,es=[],shots=[],fx=[],dust=[],nums=[],screen='home',cam=0,t=0,shake=0,freeze=0,msg=0,last=0,acc=0,keys=new Map(),press=new Set();let reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}function pick(a){return a[Math.floor(random()*a.length)]}function say(s,d=2){$('message').textContent=s;msg=d}
-let joy=0,joyId=null;function resetJoy(){joy=0;joyId=null;$('knob').style.transform='translate(0,0)'}function clear(){resetJoy();keys.clear();press.clear();document.querySelectorAll('.ctrl').forEach(b=>b.classList.remove('held'))}function panel(title,body,opts){const o=$('overlay');o.classList.remove('hidden');o.replaceChildren();const a=document.createElement('section');a.className='panel';const tag=document.createElement('div');tag.className='eyebrow';tag.textContent='ABYSS OF MIST · V3.5';const h=document.createElement('h1');h.textContent=title;const q=document.createElement('p');q.textContent=body;const b=document.createElement('div');b.className='options';for(const [label,fn,disabled] of opts){const v=document.createElement('button');v.className='action';v.textContent=label;v.onclick=fn;v.disabled=!!disabled;b.append(v)}const link=document.createElement('a');link.href='../';link.textContent='返回原版 V0.4';a.append(tag,h,q,b,link);o.append(a);clear()}
+let joy=0,joyId=null;function resetJoy(){joy=0;joyId=null;$('knob').style.transform='translate(0,0)'}function clear(){resetJoy();keys.clear();press.clear();document.querySelectorAll('.ctrl').forEach(b=>b.classList.remove('held'))}function panel(title,body,opts){const o=$('overlay');o.classList.remove('hidden');o.replaceChildren();const a=document.createElement('section');a.className='panel';const tag=document.createElement('div');tag.className='eyebrow';tag.textContent='ABYSS OF MIST · V4.0';const h=document.createElement('h1');h.textContent=title;const q=document.createElement('p');q.textContent=body;const b=document.createElement('div');b.className='options';for(const [label,fn,disabled] of opts){const v=document.createElement('button');v.className='action';v.textContent=label;v.onclick=fn;v.disabled=!!disabled;b.append(v)}const link=document.createElement('a');link.href='../';link.textContent='返回原版 V0.4';a.append(tag,h,q,b,link);o.append(a);clear()}
 
 function close(){screen='play';$('overlay').classList.add('hidden');clear();acc=0}
 function fresh(){streak=0;streakLife=0;stageTime=0;screenImpact=0;let i=profile.starter,max=100+profile.health*10+talent('vital');run={depth:0,crystals:0,kills:0,weapon:i,bonus:0,done:false,gold:25,bosses:0,items:[],gear:{type:'weapon',index:i,q:0,level:1,aff:[],name:weapons[i].name},shop:[],rewarded:false,potions:0,boons:{},rerolls:0,eliteKills:0,runes:{},starCount:0,evades:0};p={x:90,y:390,vx:0,vy:0,face:1,ground:true,jumps:0,hp:max,max,inv:0,roll:0,rollCd:0,act:null,combo:0,comboTime:0,queue:false,cd:[0,0,0,0],phase:0,hurt:0,land:0,visualLean:0};es=[];shots=[];fx=[];dust=[];nums=[];freeze=0;cam=0}
-const npcs=[{x:310,name:'百貨商店',kind:'shop'},{x:650,name:'技能導師',kind:'skills'},{x:1000,name:'天賦祭壇',kind:'talent'},{x:1340,name:'訓練場',kind:'training'},{x:1690,name:'深淵傳送門',kind:'gate'}];
-function home(){village=true;trainingMode=false;fresh();p.x=202;room={name:'紫電村落',width:1850,platforms:[],exit:false};close();say('靠近設施互動，或點村莊選單進入地城',4);hud()}
+const npcs=[{x:310,name:'百貨商店',kind:'shop'},{x:650,name:'技能導師',kind:'skills'},{x:1000,name:'天賦祭壇',kind:'talent'},{x:1340,name:'訓練場',kind:'training'},{x:1642,name:'星界傳送門',kind:'gate'}];
+// An atlas spans a twenty-floor circuit. Each sector has four traversals
+// and a dedicated arena. Never use permanent progress to gate a preview.
+const zones40=[
+ {name:'翡翠樹海',key:'canopy',color:'#7affd3',light:'#fff5af',floors:['苔光溪谷','千根古道','雲瀑斷橋','神木之階','樹心聖所'],
+  path:[[280,344,162],[625,286,170],[963,244,143],[1270,294,168]],width:1690},
+ {name:'赤燼熔城',key:'forge',color:'#ff9661',light:'#ffdf92',floors:['餘燼礦道','鍛爐長街','鐵索棧道','黑鋼吊橋','烈日熔爐'],
+  path:[[254,283,157],[535,332,144],[842,277,182],[1130,327,156],[1420,265,169]],width:1840},
+ {name:'霜鏡雪境',key:'frost',color:'#99e3ff',light:'#ecefff',floors:['銀杉隘口','浮冰之湖','寒星峽灣','永凍長階','極光星臺'],
+  path:[[231,322,180],[581,260,158],[898,310,184],[1290,252,175]],width:1720},
+ {name:'星蝕天穹',key:'eclipse',color:'#e3a3ff',light:'#ffe8aa',floors:['星落遺岸','碎月列島','倒懸王庭','日蝕之徑','永夜王座'],
+  path:[[270,271,152],[570,315,150],[895,241,167],[1236,275,155],[1510,326,182]],width:1950}
+];
+function region40(depth){return Math.floor(Math.max(0,depth-1)/5)%4}
+function floor40(depth){return Math.max(0,depth-1)%5}
+function chapter40(depth){return Math.floor(Math.max(0,depth-1)/20)}
+function stage40(d){
+ let z=region40(d),n=floor40(d),area=zones40[z],boss=n===4;
+ let platforms=boss?[[240,302-z*8,152],[715,278+z*10,151]]:
+ area.path.map(([x,y,w],i)=>[
+  x+(n?Math.round(29*Math.sin((i+1)*n*2)):0),
+  cl(y+[0,29,-27,19][n]*(i%2?-1:1),240,339),
+  w-(n===3?14:0)]);
+ return {name:area.floors[n],zone:z,index:n,platforms,width:boss?1150:area.width,exit:false}
+}
+const BUNDLED_WORLDS=null;
+const mapKeys40=['harbor',...zones40.map(z=>z.key)];
+const worldSrc40=k=>BUNDLED_WORLDS?.[k]||'./realms-v40/'+k+'.webp';
+const plates40={};
+function load40(k){
+ if(!plates40[k]){
+  const im=new Image();plates40[k]=im;im.decoding='async';im.src=worldSrc40(k)
+ }
+ const im=plates40[k];return im.complete&&im.naturalWidth?im:null
+}
+async function packWorlds40(){
+ const data={};
+ await Promise.all(mapKeys40.map(async k=>{
+  let res=await fetch(worldSrc40(k));if(!res.ok)throw Error('地圖素材下載失敗');
+  const blob=await res.blob();data[k]=await new Promise((yes,no)=>{
+   const r=new FileReader();r.onload=()=>yes(r.result);r.onerror=no;r.readAsDataURL(blob)
+  })
+ }));return data
+}
+function where40(){
+ return room.preview?room.preview:trainingMode||village?0:run.depth
+}
+function preview40(d){
+ village=false;trainingMode=true;fresh();p.x=176;
+ room=stage40(d);room.preview=d;room.stars=[];
+ let boss=room.index===4;
+ es=boss?[enemy('boss',715)]:[enemy('beast',541),enemy('bow',962),enemy('heavy',1260)];
+ for(const e of es)e.hp=e.max=100000;
+ close();hud();say('地圖試遊 · 點上方地圖換區，或進右側傳送門',3)
+}
+function atlas40(){
+ let d=where40(),base=chapter40(d)*20,z=region40(d),n=floor40(d),visiting=!!room.preview;
+ let fromVillage=village;
+ screen='atlas';clear();
+ const overlay=$('overlay');overlay.classList.remove('hidden');overlay.replaceChildren();
+ let shell=el('section','atlas40'),head=el('div','head40'),tabs=el('div','tabs40'),view=el('div','view40'),route=el('div','route40'),foot=el('div','foot40');
+ head.append(el('h1','','霧島行旅圖'),el('span','','第 '+(chapter40(d)+1)+' 輪  ·  每區 5 層'),button('關閉',close));
+ shell.append(head,tabs,view,route,foot);overlay.append(shell);
+ function render(){
+  const zone=zones40[z],sel=base+z*5+n+1;
+  shell.style.setProperty('--hue',zone.color);
+  tabs.replaceChildren();route.replaceChildren();view.replaceChildren();foot.replaceChildren();
+  zones40.forEach((area,i)=>{
+   let tab=el('button',i===z?'here':'',area.name);
+   tab.style.setProperty('--ink',area.color);
+   tab.onclick=()=>{z=i;n=d&&region40(d)===i?floor40(d):0;render()};tabs.append(tab)
+  });
+  view.style.backgroundImage='linear-gradient(90deg,#0c0c21cf,#09091d00 72%),url("'+worldSrc40(zone.key)+'")';
+  view.style.backgroundPosition=n===4?'center bottom':'center top';
+  view.append(el('span','',n===4?'首領戰':'探索  /  0'+(n+1)),el('strong','',zone.floors[n]),el('span','','第 '+sel+' 層'+(d===sel?(visiting?' · 試遊中':' · 目前位置'):'')));
+  zone.floors.forEach((nm,i)=>{
+   let f=base+z*5+i+1;
+   let b=el('button',(n===i?'here ':'')+(d===f?'current':''));b.append(el('i','',i===4?'♛':String(f)),el('span','',nm));
+   b.onclick=()=>{n=i;render()};route.append(b)
+  });
+  if(fromVillage||visiting){
+   foot.append(button('試遊此地',()=>preview40(sel)),fromVillage?button('從第 1 層出發',start,false,true):button('返回村莊',home,false,true))
+  }else foot.append(button('繼續'+(trainingMode?'訓練':'冒險'),close,false,true));
+ }
+ render()
+}
+$('stageHud').onclick=()=>{if(screen==='play')atlas40()};
+$('minimap').onclick=$('stageHud').onclick;
+
+function home(){village=true;trainingMode=false;fresh();p.x=202;room={name:'紫電村落',width:1850,platforms:[],exit:false};close();say('點上方地圖試遊四區，或從村莊選單出發',4);hud()}
 function start(){village=false;trainingMode=false;seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;fresh();run.potions=profile.potions;profile.potions=0;save();next();close()}
 function training(){village=false;trainingMode=true;fresh();p.x=185;room={name:'訓練場',width:1200,platforms:[[430,305,150]],exit:false};es=[enemy('beast',500),enemy('beast',690),enemy('boss',900)];for(let e of es){e.hp=e.max=100000;e.cool=100000}close();say('訓練場 · 無傷練習',4);hud()}
 function nearNPC(){return npcs.find(n=>Math.abs(n.x-p.x)<105)}
-function interact(){if(!village||screen!=='play')return;let n=nearNPC();if(!n){villageMenu();return}({shop:villageShop,skills:skillBook,talent:talentPanel,training,gate:start}[n.kind])()}
-function villageMenu(){screen='vmenu';panel('紫電村落','自由探索，或直接選擇設施。',[['百貨商店',villageShop],['技能導師',skillBook],['天賦祭壇',talentPanel],['訓練場',training],['進入無限地城',start],['返回街道',close]])}
+function interact(){if(!village||screen!=='play')return;let n=nearNPC();if(!n){villageMenu();return}({shop:villageShop,skills:skillBook,talent:talentPanel,training,gate:atlas40}[n.kind])()}
+function villageMenu(){screen='vmenu';panel('紫電村落','自由探索，或直接選擇設施。',[['百貨商店',villageShop],['技能導師',skillBook],['天賦祭壇',talentPanel],['訓練場',training],['霧島行旅圖',atlas40],['進入無限地城',start],['返回街道',close]])}
 function upgrade(k){let n=5+profile[k]*4;if(profile.crystals>=n){profile.crystals-=n;profile[k]++;save();gearHp()}villageShop()}
 function villageShop(){screen='vshop';let [shell,meta]=screenShell('霧行百貨・武器工坊'),body=el('div','invbody'),grid=el('div','merchantGrid'),detail=el('div','detail');body.append(grid,detail);shell.append(body,button('返回村莊',close,false,true));let selected=0;function render(){meta.textContent='霧晶 '+profile.crystals+' ｜ 武器收藏 '+profile.weaponUnlocks.length+'/'+weapons.length+' ｜ 藥水 '+profile.potions+'/3';let goods=[{name:'生命強化',icon:'✚',price:5+profile.health*4,desc:'永久最大生命 +10｜目前強化 '+profile.health+' 次',buy:()=>upgrade('health')},{name:'攻擊強化',icon:'✦',price:5+profile.attack*4,desc:'永久基礎攻擊 +2｜目前強化 '+profile.attack+' 次',buy:()=>upgrade('attack')},{name:'生命藥水',icon:'◈',price:4,desc:'下次冒險攜帶藥水；最多三瓶。',blocked:profile.potions>=3,buy:()=>{if(profile.crystals>=4&&profile.potions<3){profile.crystals-=4;profile.potions++;save()}render()}}];weapons.forEach((w,i)=>{let owned=profile.weaponUnlocks.includes(i),active=profile.starter===i,price=owned?0:w.price;goods.push({name:w.name,weapon:i,price,owned,active,blocked:active,desc:w.desc,buy:()=>{if(profile.crystals<price||active)return;if(!owned){profile.crystals-=price;profile.weaponUnlocks.push(i)}profile.starter=i;equipGear({type:'weapon',index:i,q:0,level:1,aff:[],name:w.name});save();render()}})});grid.replaceChildren();goods.forEach((item,i)=>{let b=el('button','merchantCard'+(selected===i?' selected':'')+(item.blocked||profile.crystals<item.price?' unaffordable':''));b.append(item.weapon!==undefined?iconFor({type:'weapon',index:item.weapon,q:0}):el('span','sigil',item.icon),el('strong','',item.name),el('small','',item.active?'使用中':item.owned?'已解鎖 · 免費裝備':item.blocked?'已達上限':item.price+' 霧晶'));b.onclick=()=>{selected=i;render()};grid.append(b)});let item=goods[selected];detail.replaceChildren();if(item.weapon!==undefined)detail.append(iconFor({type:'weapon',index:item.weapon,q:0}));detail.append(el('div','detailtitle',item.name),el('div','detailhint',item.desc));if(item.weapon!==undefined){let w=weapons[item.weapon],stats=el('div','equipstats');for(let [label,value] of [['基礎傷害',w.d],['相對攻速',Math.round(w.s*100)+'%'],['攻擊距離',w.r],['理論 DPS',weaponCycleDps(w)]])stats.append(el('div','statpill',label+' '+value));detail.append(el('div','detailhint',w.role),stats,el('div','detailhint','永久解鎖，之後可免費切換。DPS 以完整三連擊命中單一目標估算，不含技能、暴擊與停頓。'))}detail.append(el('div','detailhint','所需霧晶 '+item.price+' ｜ 持有 '+profile.crystals),button(item.active?'目前裝備':item.blocked?'無法購買':profile.crystals<item.price?'霧晶不足':item.owned?'免費裝備':item.weapon!==undefined?'解鎖並裝備':'確認購買',item.buy,item.blocked||profile.crystals<item.price,true))}render()}
 function screenShell(title){clear();let o=$('overlay');o.classList.remove('hidden');o.replaceChildren();let shell=el('section','panel inventory'),meta=el('div','invmeta');shell.append(el('h1','',title),meta);o.append(shell);return [shell,meta]}
@@ -128,6 +241,7 @@ const sigils35=[
  ['echo','雷鳴','每次精準閃避額外回復 8% 生命，反擊再加 50% 傷害','#e4adff','M21 3L25 15 37 20 25 25 21 37 15 25 3 20 15 15Z']
 ];
 function prepare35(){
+ load40(zones40[region40(run.depth)].key);if(run.depth%5===0)load40(zones40[region40(run.depth+1)].key);
  const a=room.platforms;
  room.stars=run.depth%5?[a[0],a.length>3?a[1+run.depth%2]:a[1],a[a.length-1]].map(([x,y,w])=>({x:x+w/2,y:y-38,taken:false})):[];
  room.count=0;room.chosen=false;
@@ -194,7 +308,7 @@ function danger35(e){
  for(let d of [-1,1])P([[x+d*r,y],[x+d*(r-8),y-8],[x+d*r,y-19]],c)
 }
 
-function next(){streak=0;streakLife=0;stageTime=0;screenImpact=0;run.depth++;let boss=run.depth%5===0,l=pick(layouts);run.rewarded=false;run.rewardOptions=null;run.shop=[];run.rerolls=0;room={name:boss?'霧森守門人':l[0],width:boss?1100:1550,platforms:boss?[[250,300,150],[700,300,150]]:l[1],exit:false};Object.assign(p,{x:176,y:390,vx:0,vy:0,jumps:0,ground:true,act:null,roll:0,queue:false,inv:.6,land:0,visualLean:0,running:false,runDistance:0,runWeight:0,runFace:0,rollFace:0});cam=0;shots=[];fx=[];dust=[];nums=[];freeze=0;es=boss?[enemy('boss',760)]:Array.from({length:Math.min(9,4+Math.floor(run.depth/3))},(_,i)=>enemy(i%4===2?'bow':i%4===3?'heavy':'beast',355+i*(112+random()*14)));if(!boss&&run.depth>=3&&run.depth%3===0){let e=es[es.length-1];e.elite=true;e.mod=pick(['armored','swift','fierce']);e.max=Math.round(e.max*1.8);e.hp=e.max;room.name+=' · '+({armored:'鐵甲',swift:'疾影',fierce:'狂暴'}[e.mod])+'精英'}prepare35();say(boss?'首領戰 · 紅色預警快滿時翻滾':run.depth===1?'跳上平台集滿 3 枚星火，過關加選星印':run.depth===2?'紅色預警快滿時翻滾，反擊傷害加倍':'第 '+run.depth+' 房 · '+room.name,3);hud()}
+function next(){streak=0;streakLife=0;stageTime=0;screenImpact=0;run.depth++;let boss=run.depth%5===0;run.rewarded=false;run.rewardOptions=null;run.shop=[];run.rerolls=0;room=stage40(run.depth);Object.assign(p,{x:176,y:390,vx:0,vy:0,jumps:0,ground:true,act:null,roll:0,queue:false,inv:.6,land:0,visualLean:0,running:false,runDistance:0,runWeight:0,runFace:0,rollFace:0});cam=0;shots=[];fx=[];dust=[];nums=[];freeze=0;es=boss?[enemy('boss',760)]:Array.from({length:Math.min(9,4+Math.floor(run.depth/3))},(_,i)=>enemy(i%4===2?'bow':i%4===3?'heavy':'beast',355+i*(112+random()*14)));if(!boss&&run.depth>=3&&run.depth%3===0){let e=es[es.length-1];e.elite=true;e.mod=pick(['armored','swift','fierce']);e.max=Math.round(e.max*1.8);e.hp=e.max;room.eliteName=({armored:'鐵甲',swift:'疾影',fierce:'狂暴'}[e.mod])+'精英'}prepare35();say(boss?'首領戰 · 紅色預警快滿時翻滾':run.depth===1?'跳上平台集滿 3 枚星火，過關加選星印':run.depth===2?'紅色預警快滿時翻滾，反擊傷害加倍':'第 '+run.depth+' 房 · '+room.name,3);hud()}
 function finish(win){if(trainingMode){home();return}if(run.done)return;run.done=true;let n=run.crystals+(win?10:0);profile.crystals+=n;profile.best=Math.max(profile.best,run.depth);profile.wins+=run.bosses;save();screen='result';panel(win?'深淵征服':'冒險結束','擊敗 '+run.kills+' 隻敵人（精英 '+run.eliteKills+'）｜ 獲得 '+n+' 霧晶。\n星火 '+run.starCount+' 枚　精準閃避 '+run.evades+' 次。\n局內戰利品重置，永久強化保留。',[['再次冒險',start],['返回村莊',home]])}
 function advance(){next();close()}
 
@@ -247,7 +361,7 @@ let af=el('div','equipstats');if(!it.aff.length)af.append(el('div','statpill','�
 if(kind!=='gear'){let old=it.type==='weapon'?run.gear:run.items.length===3?run.items[replaceSlot]:null;right.append(el('div','cmpname','比較對象：'+(old?old.name+' Lv.'+old.level:'空護符欄位')));if(it.type==='item'&&run.items.length>=3)right.append(el('div','slotpick','點上方護符格選擇要替換的位置。'));let [before,after]=compare(it,replaceSlot),head=el('div','comparehead');for(let s of ['整體屬性','目前','換上後','差異'])head.append(el('span','',s));right.append(head);for(let [k,label,unit] of statRows){if(before[k]===after[k]&&k!=='dmg'&&k!=='hp')continue;let diff=after[k]-before[k],row=el('div','comparrow');row.append(el('span','',label),el('span','',before[k]+unit),el('span','',after[k]+unit),el('span',diff>0?'up':diff<0?'down':'same',(diff>0?'+':'')+diff+unit));right.append(row)}}else{let totals=gearTotals(run.gear,run.items),grid=el('div','equipstats');right.append(el('div','detailhint','目前整體戰鬥屬性'));for(let [k,l,u] of statRows)grid.append(el('div','statpill',l+' '+totals[k]+u));right.append(grid)}
 }else if(it.type==='boon')right.append(el('div','detailhint',a.boon[3]),el('div','statpill','本局累積 '+(run.boons[a.boon[0]]||0)+' → '+((run.boons[a.boon[0]]||0)+a.boon[2])));else right.append(el('div','detailhint',it.type==='heal'?(kind==='shop'?'恢復 50% 最大生命。':'恢復 35% 最大生命。'):'立即取得 '+a.amount+' 金幣。'));
 if(kind==='gear')return;let actions=el('div','invactions');if(kind==='shop'){let price=a.offer?a.offer.price:a.price,blocked=a.offer?.sold||run.gold<price||(a.heal&&(run.healBought||p.hp>=p.max));actions.append(button(a.offer?.sold?'已售出':'購買｜'+price+' 金幣',()=>{if(screen!=='shop'||blocked||run.gold<price||a.offer?.sold||a.heal&&run.healBought)return;run.gold-=price;if(a.heal){run.healBought=true;p.hp=Math.min(p.max,p.hp+p.max*.5)}else{a.offer.sold=true;equipGear(it,replaceSlot)}render();hud()},blocked,true))}else actions.append(button('領取此獎勵',()=>{if(screen!=='reward'||run.rewarded)return;run.rewarded=true;if(it.type==='heal')p.hp=Math.min(p.max,p.hp+p.max*.35);else if(it.type==='gold')run.gold+=a.amount;else if(it.type==='boon'){let [id,,n]=a.boon;run.boons[id]=(run.boons[id]||0)+n;gearHp()}else equipGear(it,replaceSlot);shop()},false,true));right.append(actions)}
-let bottom=button(kind==='gear'?'繼續冒險':kind==='shop'?'前往第 '+(run.depth+1)+' 關':'請選擇一項戰利品',kind==='gear'?close:kind==='shop'?advance:()=>{},kind==='reward');bottom.className+=' invback';if(kind==='reward'){let rr=button('重抽裝備與祝福｜12 金幣（每關一次）',()=>{if(run.rerolls||run.gold<12)return;run.gold-=12;run.rerolls++;run.rewardOptions=null;reward()},run.rerolls>0||run.gold<12);shell.append(rr)}else shell.append(bottom);render()}
+let bottom=button(kind==='gear'?'繼續冒險':kind==='shop'?'第 '+(run.depth+1)+' 層　'+nextLabel40():'請選擇一項戰利品',kind==='gear'?close:kind==='shop'?advance:()=>{},kind==='reward');bottom.className+=' invback';if(kind==='reward'){let rr=button('重抽裝備與祝福｜12 金幣（每關一次）',()=>{if(run.rerolls||run.gold<12)return;run.gold-=12;run.rerolls++;run.rewardOptions=null;reward()},run.rerolls>0||run.gold<12);shell.append(rr)}else shell.append(bottom);render()}
 const boonPool=[['power','戰神刻印',8,'永久於本局增加基礎攻擊'],['crit','星芒契約',8,'本局暴擊率 +8%'],['haste','疾風祝福',10,'本局攻速 +10%'],['skill','秘術回響',15,'本局技能傷害 +15%'],['vital','生命結晶',20,'本局最大生命 +20'],['cool','時間裂隙',7,'本局技能冷卻縮短 7%'],['guard','守護誓言',8,'本局減傷 +8%'],['leech','血月恩賜',4,'本局吸血 +4%']];function reward(){if(run.rewarded){shop();return}if(!run.rewardOptions){let b=pick(boonPool);run.rewardOptions=[{it:{type:'heal',name:'生命泉水'}},{it:rollGear('weapon',run.depth+1)},{it:rollGear('item',run.depth)},{it:{type:'gold',name:'金幣袋'},amount:25+run.depth*4},{it:{type:'boon',name:b[1]},boon:b}]}inventory('reward')}
 function shop(){if(!run.shop.length)stock();inventory('shop')}
 function gearPanel(){if(screen==='play')inventory('gear')}
@@ -255,9 +369,13 @@ $('gear').onclick=gearPanel;
 function mode(){if(village){villageMenu();return}auto=!auto;save();clear();hud();say(auto?'AUTO · 自動追敵及普攻':'手動 · 自由操作')}
 
 function updatePortrait(){if(!atlas||!atlas.complete||portraitSource===atlas)return;let c=$('portrait'),pg=c.getContext('2d'),cell=atlas.naturalWidth/4;if(!pg)return;pg.clearRect(0,0,120,120);let gd=pg.createLinearGradient(0,0,120,120);gd.addColorStop(0,'#6e4587');gd.addColorStop(1,'#17152e');pg.fillStyle=gd;pg.fillRect(0,0,120,120);pg.imageSmoothingEnabled=true;pg.drawImage(atlas,cell*.24,cell*.045,cell*.53,cell*.53,0,0,120,120);portraitSource=atlas}
-function updateMap(){let c=$('minimap'),mg=c.getContext('2d');if(!mg||!p||!room)return;mg.clearRect(0,0,180,38);mg.fillStyle='#28223c';mg.fillRect(7,16,166,6);mg.fillStyle='#77638c';mg.fillRect(7+166*cl(cam/room.width,0,1),13,166*Math.min(1,view35/room.width),12);for(let e of es)if(!e.dead){mg.fillStyle=e.kind==='boss'?'#ffd19c':'#e688a8';mg.fillRect(7+166*e.x/room.width,11,e.kind==='boss'?5:3,16)}if(village)for(let n of npcs){mg.fillStyle='#bb91ed';mg.fillRect(7+166*n.x/room.width,12,3,14)}for(let s of room.stars||[])if(!s.taken){mg.fillStyle='#ffe27a';mg.fillRect(5+166*s.x/room.width,5,4,5)}if(room.exit){mg.fillStyle='#8affcd';mg.fillRect(167,9,5,20)}mg.fillStyle='#fff1ce';mg.fillRect(5+166*p.x/room.width,8,5,22)}
+function updateMap(){let c=$('minimap'),mg=c.getContext('2d');if(!mg||!p||!room)return;mg.clearRect(0,0,180,38);mg.fillStyle='#28223c';mg.fillRect(7,16,166,6);mg.fillStyle='#77638c';mg.fillRect(7+166*cl(cam/room.width,0,1),13,166*Math.min(1,view35/room.width),12);for(let e of es)if(!e.dead){mg.fillStyle=e.kind==='boss'?'#ffd19c':'#e688a8';mg.fillRect(7+166*e.x/room.width,11,e.kind==='boss'?5:3,16)}if(village)for(let n of npcs){mg.fillStyle='#bb91ed';mg.fillRect(7+166*n.x/room.width,12,3,14)}for(let s of room.stars||[])if(!s.taken){mg.fillStyle='#ffe27a';mg.fillRect(5+166*s.x/room.width,5,4,5)}if(room.exit||room.preview){mg.fillStyle='#8affcd';mg.fillRect(5+166*gateX40()/room.width,9,5,20)}mg.fillStyle='#fff1ce';mg.fillRect(5+166*p.x/room.width,8,5,22)}
 function hud(){$('artStatus').textContent='V3.4 緋月大太刀 '+(odachiHeavy34()?'第三段精修已載入':odachiWide33()?'請匯入 3.4 精修素材':katanaReady31()?'舊圖集・請匯入 3.3':'待匯入大太刀')+' ｜ 飛鏢 '+(dartFinal30()?'39 格精修動畫已載入':dartImage22?'請匯入 3.0 精修素材':'等待 HD 素材')+' ｜ '+(artImages.run12?(artPack?.version==='1.5'?'V3.5 距離同步跨步':'舊版跑步素材'):'跑步素材尚未載入')+' ｜ '+artNotice;updatePortrait();let hp=p?Math.ceil(p.hp):0,max=p?p.max:100;$('hp').style.width=cl(hp/max*100,0,100)+'%';$('hptext').textContent=hp+' / '+max;let ult=skills[profile.loadout[3]],cd=p?.cd[3]||0,ex=cd>0?cl(1-cd/(ult[3]*(1-Math.min(55,stat('cool'))/100)),0,1):1;$('exbar').style.width=ex*100+'%';$('extext').textContent=cd>0?'EX '+Math.ceil(ex*100)+'%':'EX READY';$('stats').textContent=p?weapons[run.weapon].name+' · '+(village?'天賦 '+points()+' 點':'藥水 '+run.potions):'';
-$('stageName').textContent=village?'紫電村落':trainingMode?'訓練場':room.name+' · 第 '+run.depth+' 層';let mm=Math.floor(stageTime/60),ss=Math.floor(stageTime%60);$('stageInfo').textContent=village?'MISTWOOD DISTRICT':trainingMode?'PRACTICE MODE':(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss+' ｜ '+(room.exit?'出口開啟':'敵人 '+es.filter(e=>!e.dead).length);$('stars35').textContent=room.stars?.length?'✦ 星火 '+room.count+' / 3'+(room.count===3?'　已集滿':''):'';
+let d=where40(),zone=zones40[region40(d)];
+$('stageHud').style.setProperty('--hue',d?zone.color:'#ffe1b6');
+$('stageName').textContent=d?zone.name+' · '+room.name:room.name;
+$('stageInfo').textContent=village?'◇  開啟四區地圖':room.preview?'試遊 '+d+' 層  ·  換區':trainingMode?'訓練 · 地圖':'第 '+d+' 層  ·  '+(room.exit?'傳送門開啟':'敵人 '+es.filter(e=>!e.dead).length)+'  ·  地圖';
+$('stars35').textContent=room.stars?.length?'✦ 星火 '+room.count+' / 3'+(room.count===3?'　已集滿':''):'';
 $('wallet').textContent=village?'◆ '+profile.crystals+' 霧晶':'◆ '+run.crystals+'　◉ '+run.gold;$('mode').textContent=village?'村莊選單':auto?'AUTO':'手動';$('mode').classList.toggle('on',auto&&!village);$('interact').textContent=nearNPC()?'互動':'設施';$('interact').style.display=village?'inline-block':'none';for(let i=0;i<4;i++){let label=$('s'+(i+1)),n=p?.cd[i]||0;label.textContent=n>0?Math.ceil(n)+'s':skills[profile.loadout[i]][1];if(label.parentElement)label.parentElement.classList.toggle('cooling',n>0)}$('hitCount').textContent=streak;$('hitRank').textContent=streak>=25?'S · OVERDRIVE':streak>=15?'A · EXCELLENT':streak>=7?'B · GREAT':'COMBO';$('hitHud').style.opacity=streak>=2?String(Math.min(1,streakLife*2)):'0';updateMap()}
 function pause(){if(screen!=='play')return;if(village){villageMenu();return}screen='pause';panel('暫停','連按兩次跳躍可登上高台。集滿 3 枚星火，出口加選星印。\n紅色預警快滿時翻滾，技能冷卻減少 1 秒，3 秒內首擊加倍。\nA/D 移動，空白鍵跳，Z 普攻，X 翻滾，C/V/B/N 技能。',[['繼續冒險',close],['使用藥水（'+run.potions+'）',()=>{if(run.potions>0){run.potions--;p.hp=Math.min(p.max,p.hp+p.max*.5)}close()},run.potions<=0||p.hp>=p.max||trainingMode],['結束本局／返回村莊',()=>finish(false)]])}
 function down(k,id){if(screen==='play'){keys.set(id,k);press.add(k)}}function held(k){return [...keys.values()].includes(k)}function take(k){if(!press.has(k))return false;press.delete(k);return true}
@@ -299,7 +417,8 @@ if(village&&msg<=0){let n=nearNPC(),label=n?'點右上角互動 · '+n.name:'',e
  if(p.roll>=.14&&Math.abs(p.y-e.y)<(boss?100:65)&&Math.min(p.x,p.rollStart)<e.x+r&&Math.max(p.x,p.rollStart)>e.x-r)evade35();
  fx.push({type:'strike19',x:e.x,y:e.y-28,dir:e.face,r,weapon:2,combo:0,hostile:true,life:.32,max:.32});if(dist<r&&Math.abs(p.y-e.y)<(boss?100:65))hurt(Math.round(((boss?24:heavy?19:12)+run.depth*1.7)*(e.mod==='fierce'?1.4:1)),e.face)}}}else if(e.state==='recover'){e.timer-=dt;if(e.timer<=0)e.state='chase'}else if(dist<(bow?330:boss?180:heavy?105:78)&&e.cool<=0){e.state='wind';e.timer=boss?(e.hp<e.max*.5?.38:.65):heavy?.75:.48;e.windDur=e.timer}else if(dist<470){e.state='chase';if(dist>(bow?220:boss?90:45))e.x+=e.face*(boss?92:bow?65:heavy?62:140)*(1+Math.min(.65,run.depth*.012))*(e.mod==='swift'?1.5:1)*dt;else if(bow&&dist<115)e.x-=e.face*70*dt}else{e.state='patrol';e.x=cl(e.x+Math.sin(t*.9+e.home)*28*dt,e.home-50,e.home+50)}e.x=cl(e.x,25,room.width-25);if(screen!=='play')return}
 for(let s of shots){let oldX=s.x,travel=Math.min(dt,Math.max(0,s.life));s.x+=s.vx*travel;s.life-=dt;if(!s.hero){if(Math.abs(s.x-p.x)<20&&Math.abs(s.y-(p.y-26))<28){hurt(s.n,sg(s.vx));s.life=0}}else for(let e of es)if(!e.dead&&Math.min(oldX,s.x)<e.x+e.w/2+8&&Math.max(oldX,s.x)>e.x-e.w/2-8&&Math.abs(s.y-(e.y-e.h/2))<e.h/2+(s.dart?(s.combo===1?36:s.combo===2&&(dartPack22?.version==='2.9'||dartFinal30())?35:24):0)){if(s.orb){fx.push({type:'anime',kind:'orbHit',x:s.x,y:s.y,center:s.x,dir:sg(s.vx),r:90,color:'#e8a3ff',life:.6,max:.6});for(let other of es)if(!other.dead&&Math.abs(other.x-e.x)<95)hitEnemy(other,s.n,sg(s.vx),s)}else hitEnemy(e,s.n,sg(s.vx),s);s.life=0;break}}shots=shots.filter(s=>s.life>0&&s.x>0&&s.x<room.width);if(screen!=='play')return;
-if(!village&&!trainingMode&&!room.exit&&es.every(e=>e.dead&&(!artImages.beast24||e.deathAge>=.8))){room.exit=true;p.hp=Math.min(p.max,p.hp+p.max*talent('recover')/100);profile.best=Math.max(profile.best,run.depth);save();say(run.depth%5===0?'首領擊破 · 前往下一層':'房間清空 · 前往右側出口',3)}if(!village&&!trainingMode&&room.exit&&p.x>=room.width-68){if(room.count===3&&!room.chosen)starChoice35();else reward();return}fx=fx.filter(e=>(e.life-=dt)>0);for(let a of dust){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=420*dt}dust=dust.filter(a=>a.life>0);for(let a of nums){a.life-=dt;a.y-=38*dt}nums=nums.filter(a=>a.life>0);shake=Math.max(0,shake-dt);if(t-lastHudTick>=1/15){lastHudTick=t;hud()}}
+if(room.preview&&p.x>=gateX40()){preview40(room.preview%20+1);return}
+if(!village&&!trainingMode&&!room.exit&&es.every(e=>e.dead&&(!artImages.beast24||e.deathAge>=.8))){room.exit=true;p.hp=Math.min(p.max,p.hp+p.max*talent('recover')/100);profile.best=Math.max(profile.best,run.depth);save();say((run.depth%5===0?'首領擊破 · ':'傳送門開啟 · ')+nextLabel40(),3)}if(!village&&!trainingMode&&room.exit&&p.x>=gateX40()){if(room.count===3&&!room.chosen)starChoice35();else reward();return}fx=fx.filter(e=>(e.life-=dt)>0);for(let a of dust){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=420*dt}dust=dust.filter(a=>a.life>0);for(let a of nums){a.life-=dt;a.y-=38*dt}nums=nums.filter(a=>a.life>0);shake=Math.max(0,shake-dt);if(t-lastHudTick>=1/15){lastHudTick=t;hud()}}
 let scale=1,ox=0,oy=0,view35=820;
 function resize(){
  let w=cv.clientWidth||820,h=cv.clientHeight||460,d=Math.min(devicePixelRatio||1,2,Math.sqrt(1850000/(w*h)));
@@ -488,7 +607,7 @@ else if(boss){limb(-10,-20,-17-stride*7,-10,-14-stride*10,-4,true);limb(10,-20,1
 else{g.translate(0,Math.sin(t*7+e.home)*1.4);shape(dark,()=>{g.moveTo(-19,-28);g.quadraticCurveTo(-39,-38,-42,-18);g.quadraticCurveTo(-28,-24,-23,-14);g.lineTo(-14,-15);g.closePath()},ed,1.3);for(let k of [-1,1]){L(-12,-19,-17+k*stride*8,-4,ed,9);L(-17+k*stride*8,-4,-10+k*stride*8,-2,mid,5);L(13,-19,14-k*stride*9,-4,ed,9);L(14-k*stride*9,-4,22-k*stride*9,-2,mid,5)}
 shape(grad(-25,-49,25,-11,[[0,hi],[.4,mid],[1,dark]]),()=>{g.moveTo(-29,-25);g.quadraticCurveTo(-23,-48,-6,-43);g.lineTo(17,-36);g.quadraticCurveTo(26,-23,17,-16);g.lineTo(-17,-16);g.closePath()},ed,1.6);for(let i=0;i<4;i++)P([[-22+i*7,-37],[-18+i*7,-49],[-11+i*7,-39],[-13+i*7,-30]],i%2?dark:hi);P([[6,-40],[7,-57],[16,-48],[21,-56],[26,-38],[36,-29],[27,-19],[12,-22]],ed);P([[9,-39],[10,-52],[17,-44],[21,-50],[24,-37],[33,-29],[26,-23],[13,-25]],mid);P([[20,-29],[35,-29],[27,-23]],'#28313b');P([[24,-27],[27,-21],[28,-26]],'#f5dfc7');glow(22,-36,10,'#ff9c6570');L(19,-37,25,-35,'#ffd381',2.5)}
 if(wind){glow(0,-35,boss?46:34,'#fa748b62');g.font='bold 16px system-ui';g.textAlign='center';g.fillStyle='#ffd499';g.fillText('!',0,boss?-104:-76)}g.restore();
-let y=e.y-(boss?151:bow?88:68),w=boss?105:e.w+12;R(e.x-w/2,y,w,6,'#201a2d');R(e.x-w/2+1,y+1,(w-2)*cl(e.hp/e.max,0,1),4,boss?'#de95f5':'#ec7486');if(boss){g.font='bold 13px system-ui';g.textAlign='center';g.fillStyle='#eed7ff';g.fillText('霧森守門人',e.x,y-6)}}
+let y=e.y-(boss?151:bow?88:68),w=boss?105:e.w+12;R(e.x-w/2,y,w,6,'#201a2d');R(e.x-w/2+1,y+1,(w-2)*cl(e.hp/e.max,0,1),4,boss?'#de95f5':'#ec7486');if(boss){g.font='bold 13px system-ui';g.textAlign='center';g.fillStyle='#eed7ff';g.fillText(room.name,e.x,y-6)}}
 
 function shard(x,y,ang,len,width,col){g.save();g.translate(x,y);g.rotate(ang);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.08,width*.7]],col);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.05,-width*.12]],'#f6dfff');g.restore()}
 function bolt(x,y,xx,yy,n,key,col,w){let pts=[[x,y]],dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy)||1;for(let j=1;j<n;j++){let f=j/n,k=(rand(j+key*13)-.5)*20;pts.push([x+dx*f-dy/l*k,y+dy*f+dx/l*k])}pts.push([xx,yy]);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],col,w);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],'#fff0ff',Math.max(.7,w*.28))}
@@ -692,6 +811,195 @@ else{let cx=x+dir*(20+q*60);glow(cx,y,45,col+'55');for(let j=0;j<6;j++)shard(cx-
 
 function filmFinish(){if(reduced)return;let q=g.createRadialGradient(view35/2,210,160,view35/2,235,view35*.58);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.7,'rgba(10,8,22,0.08)');q.addColorStop(1,'rgba(8,5,21,0.39)');R(0,0,view35,460,q)}
 
+// The two paintings on each sheet have separate horizons. Normalize just
+// the camera projection, retaining one world unit per unit of road motion.
+const horizons40=[[493,480],[525,504],[476,472],[519,469],[471,468]];
+let cached40=null;
+function world40(){
+ const d=where40(),id=d?region40(d)+1:0,bottom=d?floor40(d)===4:trainingMode;
+ const im=load40(mapKeys40[id]);
+ if(!im)return null;
+ if(cached40?.im===im&&cached40.bottom===bottom)return cached40;
+ let sy=bottom?634:3,horizon=horizons40[id][+bottom]+(bottom?627:0),end=bottom?1250:620;
+ const plate=surface35(1254,627,c=>{
+  c.drawImage(im,0,sy,1254,horizon-sy,0,0,1254,498);
+  c.drawImage(im,0,horizon,1254,end-horizon,0,498,1254,129)
+ });
+ const road=surface35(1254,129,c=>{
+  c.drawImage(plate,0,498,1254,129,0,0,1254,129);
+  c.globalCompositeOperation='destination-in';const m=c.createLinearGradient(0,0,0,16);
+  m.addColorStop(0,'transparent');m.addColorStop(1,'#000');c.fillStyle=m;c.fillRect(0,0,1254,129)
+ });
+ const zone=id?zones40[id-1]:{color:bottom?'#ffb27b':'#ffc4d2',light:'#ffdf9b'};
+ const fx=surface35(128,128,c=>{
+  let f=c.createRadialGradient(64,64,0,64,64,64);f.addColorStop(0,zone.light);f.addColorStop(.27,zone.color+'8e');f.addColorStop(1,zone.color+'00');
+  c.fillStyle=f;c.fillRect(0,0,128,128)
+ });
+ return cached40={im,plate,road,id,bottom,zone,fx}
+}
+function sky40(a){
+ const {id,bottom,zone,fx}=a,clock=visualClock;
+ const shine=(x,y,r,j=1)=>gleam35(x,y,r,.24+.12*Math.sin(clock*2.3+j)+.06*Math.sin(clock*5+j),fx);
+ if(!id){
+  if(bottom)shine(511,270,159);
+  else{
+   for(let [x,y,r] of [[109,299,76],[325,332,53],[1020,218,79],[999,335,51],[260,360,22],[758,209,67]])shine(x,y,r,x);
+   for(let j=0;j<33;j++){
+    let x=555+rand(j)*418,y=426+rand(j+9)*25;
+    g.globalAlpha=.18+.15*Math.sin(clock*4+j);
+    L(x,y,x+9+8*Math.cos(clock*2+j),y,'#fff8ca',1.4)
+   }g.globalAlpha=1
+  }
+ }
+ if(id===1){
+  if(bottom)shine(625,145,148);
+  let falls=bottom?[[54,251,19,143],[1167,278,20,113],[285,258,13,109]]:[[665,338,42,104],[769,331,50,110],[1010,244,55,105],[938,405,36,48]];
+  for(let [x,y,w,h] of falls)cascade35(x,y,w,h,clock);
+  g.save();g.globalCompositeOperation='lighter';
+  for(let j=0;j<6;j++){
+   let x=325+rand(j+4)*811+19*Math.sin(clock*.5+j);
+   P([[x,0],[x+37,0],[x-89,482],[x-217,482]],grad(0,0,0,480,[[0,'#fff7ad25'],[1,'#b3ffcf00']]))
+  }g.restore()
+ }
+ if(id===2){
+  if(bottom){
+   shine(627,205,176);g.save();g.translate(627,205);g.rotate(clock*.17);
+   for(let k=0;k<16;k++){g.rotate(T/16);A(0,0,126,0,.21,'#ffed9baf',2.2);E(0,141,2.3,4,'#fff2ac')}
+   g.restore()
+  }else{
+   for(let [x,y] of [[345,401],[728,421],[910,401],[1100,405],[1002,267]])shine(x,y,97,x);
+   for(let j=0;j<9;j++){
+    let q=wrap35(clock*.15+j/9,1);g.globalAlpha=.28*(1-q);
+    E(306+172*q+Math.sin(j*45)*23,107-120*q,24+q*68,28+q*20,'#38223b')
+   }g.globalAlpha=1
+  }
+ }
+ if(id===3&&bottom){
+  g.save();g.globalCompositeOperation='lighter';
+  let c=grad(0,0,0,254,[[0,'#37d7ff00'],[.36,'#30ffe829'],[1,'#227fff00']]);
+  for(let j=0;j<34;j++){
+   let x=26*j+228,y=98+Math.sin(j*.32+clock*.72)*55;
+   P([[x,0],[x+34,0],[x-49,y+74],[x-77,y+86]],c)
+  }g.restore()
+ }
+ if(id===4){
+  if(!bottom){
+   cascade35(453,320,36,159,clock);cascade35(591,301,32,184,clock)
+  }else{
+   g.save();g.translate(627,127);
+   for(let j=0;j<6;j++){let a=j*T/6+clock*.13;A(0,0,113+Math.sin(clock*1.8)*3,a,a+.53,'#ffefaa99',1.5)}
+   g.restore()
+  }
+  for(let j=0;j<3;j++){
+   let f=wrap35(clock*.24+j*.33,1);if(f>.28)continue;
+   let x=350+j*374-760*f,y=25+390*f;
+   L(x+153,y-79,x,y,grad(x+153,y-79,x,y,[[0,'#fff2ef00'],[1,'#fff6f9df']]),2);
+   E(x,y,2,2,'#ffffff')
+  }
+ }
+}
+function weather40(a,front){
+ let {id,zone,fx}=a,clock=visualClock;
+ g.save();
+ for(let j=0;j<(front?9:id===3?68:39);j++){
+  let k=j+(front?511:44),v=rand(k+112),u=clock*(.5+v*.8),r=(front?3.4:1.3)*(.7+v);
+  let x=wrap35(rand(k+233)*(view35+82)+u*(id===2?12:28)+Math.sin(u+k)*21-cam*(front?1.17:.22+.24*v),view35+82)-41;
+  let y=wrap35(rand(k)*490+(id===2?-63:id===4?-17:id===3?45:29)*u+Math.cos(k+clock)*9,490)-20;
+  g.globalAlpha=(front?.62:.8)*(.75+.25*Math.cos(clock+j));
+  if(!id||id===1&&front){
+   g.save();g.translate(x,y);g.rotate(u*1.6+k);let h=r*(.22+Math.abs(Math.cos(k+u))*.61);
+   shape(id?'#b1ee76':a.bottom?'#f68d4a':'#ffcced',()=>{g.moveTo(-r,0);g.quadraticCurveTo(-r*.4,-h*2,r,0);g.quadraticCurveTo(-r*.4,h*2,-r,0)});g.restore()
+  }else if(id===2){
+   L(x,y,x+r*.7,y-r*2.1,j%2?'#ffcd71':'#ff7b40',r*.78)
+  }else if(id===3)E(x,y,r*.77,r*.8,'#fcffff');
+  else{
+   if(id===1||front)g.drawImage(fx,x-5*r,y-5*r,10*r,10*r);
+   if(id===4)P([[x,y-r*2.3],[x+r*.56,y],[x,y+r*2.3],[x-r*.56,y]],'#ffeaff');
+   else E(x,y,r,r,'#ffffa7')
+  }
+ }g.restore()
+}
+function backdrop40(a){
+ let pan=cl(cam/Math.max(1,room.width-view35),0,1);
+ g.save();g.translate(-view35*.14*pan,0);g.scale(view35*1.14/1254,460/627);
+ g.imageSmoothingEnabled=true;g.drawImage(a.plate,0,0);
+ if(!reduced)sky40(a);g.restore();
+ R(0,0,view35,460,grad(0,0,0,460,[[0,'#0c0c2373'],[.3,'#15173600'],[.74,a.id===1||a.id===3?'#09132b73':'#0a0a223e'],[1,'#07052300']]));
+ if(!reduced)weather40(a,false)
+}
+function ground40(a){
+ const w=925;
+ for(let i=Math.floor((cam-8)/w);i*w<cam+view35+8;i++){
+  g.save();g.translate(i*w,365);if(i%2){g.translate(w,0);g.scale(-1,1)}
+  g.drawImage(a.road,0,0,w+.3,95);g.restore()
+ }
+ R(cam-8,365,view35+16,100,grad(0,365,0,465,[[0,'#08092100'],[1,'#0b071c58']]));
+ for(const [x,y,w] of room.platforms)if(x+w>=cam&&x<cam+view35)platform35(x,y,w,a.plate,a.zone.color);
+ if(village)for(let n of npcs)if(n.kind!=='gate'&&n.x>cam-90&&n.x<cam+view35+90)sign35(n,reduced?0:visualClock)
+}
+
+// The aperture is a live crop of the next area. The bronze housing is
+// fixed to the floor, with independent rotating rings and rising sparks.
+function portal40(x,to,label,hub=false){
+ if(x<cam-140||x>cam+view35+140)return;
+ const z=zones40[region40(to)],c=z.color,l=z.light;
+ const time=reduced?0:visualClock,near=Math.abs(p.x-x)<115,beat=Math.sin(time*2.6);
+ const im=load40(z.key),gold='#f3cc90',iron='#1a1829';
+ g.save();g.translate(x,389);g.scale(hub?1.06:1,hub?1.06:1);
+ E(0,1,100,11,'#090518c9');E(0,1,79,6,c+'4c');E(0,1,55,3,c+'cd');
+ g.translate(0,-90);glow(0,0,123+beat*6,c+'75');
+ g.save();g.scale(.806,1);E(0,0,80,80,iron);
+ g.save();g.beginPath();g.arc(0,0,67,0,T);g.clip();
+ if(im){
+  let w=im.naturalWidth,h=im.naturalHeight/2;
+  g.drawImage(im,w*(.29+.032*Math.sin(time*.5)),(floor40(to)===4?h:0)+h*.1,w*.43,h*.82,-72,-72,144,144)
+ }
+ let veil=g.createRadialGradient(0,0,0,0,0,67);
+ veil.addColorStop(0,'#20164c12');veil.addColorStop(.57,'#12093580');
+ veil.addColorStop(.83,c+'9c');veil.addColorStop(1,'#dcfff9');E(0,0,68,68,veil);
+ g.globalCompositeOperation='lighter';
+ for(let j=0;j<6;j++){
+  let q=wrap35(time*.36+j/6,1),a=j*2.4+time*.85;
+  A(0,0,63-40*q,a,a+1.7,c+'48',1.6*(1-q)+.2)
+ }
+ for(let j=0;j<23;j++){
+  let f=wrap35(rand(j+22)+time*.3,1),a=j*5+time*.26,d=(1-f)*61;
+  E(Math.cos(a)*d,Math.sin(a)*d,1.35-f,1.6-f,'#fffce6cb')
+ }
+ g.restore();
+ A(0,0,67,0,T,c,3);A(0,0,70,0,T,'#fffddb',1);A(0,0,80,0,T,gold,1.2);
+ for(let j=0;j<4;j++){let a=j*T/4-time*.45;A(0,0,74,a,a+1.14,c,2.25);A(0,0,85,-a,-a+.84,c,1.15)}
+ for(let j=0;j<32;j++){
+  g.save();g.rotate(j*T/32+time*.21);
+  if(j%4===0){P([[-4,-77],[0,-83],[4,-77],[0,-71]],gold);P([[-2,-77],[0,-80],[2,-77],[0,-74]],iron)}
+  else L(0,-76,0,-79,'#e5c39b',1.1);
+  g.restore()
+ }g.restore();
+ for(let dir of [1,-1]){
+  g.save();g.scale(dir,1);
+  P([[31,90],[44,69],[66,28],[73,-18],[84,-33],[82,41],[69,77],[79,90]],iron);
+  g.strokeStyle=gold;g.lineWidth=1.1;g.stroke();
+  P([[44,79],[63,52],[79,-11],[75,36],[59,74]],'#645979');
+  L(54,72,72,21,c,2.4);L(45,87,69,87,gold,1.8);
+  g.translate(78,-31+5*Math.sin(time*2+dir));g.rotate(dir*.12);
+  P([[-9,0],[0,-22],[9,0],[0,19]],iron);g.strokeStyle=gold;g.stroke();
+  P([[-6,0],[0,-16],[6,0],[0,14]],c);P([[-6,0],[0,-16],[0,10]],'#fffce1');
+  g.restore()
+ }
+ g.save();g.translate(0,-81+beat*2);
+ P([[-22,-5],[0,-20],[22,-5],[0,11]],iron);g.strokeStyle=gold;g.stroke();
+ P([[-10,-5],[0,-17],[10,-5],[0,7]],c);P([[-6,-5],[0,-16],[0,5]],'#ffffff');g.restore();
+ if(!reduced)for(let j=0;j<18;j++){
+  let f=wrap35(time*(.33+rand(j)*.4)+rand(j+27),1);
+  g.globalAlpha=Math.sin(Math.PI*f);let xx=(j%2?-1:1)*(50+rand(j+7)*39-22*f);
+  L(xx,86-132*f,xx,82-132*f,j%3?c:l,1.3)
+ }
+ g.globalAlpha=1;R(-99,-130,198,23,grad(-99,0,99,0,[[0,'#0f0e2100'],[.18,'#0f0e21ed'],[.82,'#0f0e21ed'],[1,'#0f0e2100']]));
+ g.fillStyle=near?'#fff6ce':c;g.font='bold 14px system-ui';g.textAlign='center';g.fillText(label,0,-114);g.restore()
+}
+function gateX40(){return room.width-200}
+function nextLabel40(){let d=where40()+1;return (floor40(d)===4?'首領 · ':'前往 · ')+zones40[region40(d)].floors[floor40(d)]}
+
 function sceneIndex(){return village?1:trainingMode?2:run.depth%5===0?3:Math.floor((run.depth-1)/5)%2===0?0:2}
 // Layered scenery. The sky is steady vertically. Terrain, trails, mist and
 // close blossoms move at independent depths relative to the camera.
@@ -808,12 +1116,12 @@ function sceneArt(){
  // Cooler fill behind combatants, with warm reflections left in town.
  R(0,138,view35,302,grad(0,138,0,440,[[0,'#0d112300'],[.67,village?'#20102928':'#170d3158'],[1,'#080f1b00']]))
 }
-function platform35(x,y,w,im){
+function platform35(x,y,w,im,tone){
  g.save();g.translate(x,y);
- let c=sceneIndex()===0?'#97deff':'#dbb3ff';
+ let c=tone||(sceneIndex()===0?'#97deff':'#dbb3ff');
  P([[1,2],[w-1,2],[w-8,15],[w*.72,18],[w*.55,17],[w*.5,26],[w*.45,17],[10,15]],'#151229');
  g.save();g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w-8,11);g.lineTo(6,11);g.closePath();g.clip();
- g.drawImage(im,206,389,Math.min(374,w*1.4),18,0,0,w,12);
+ g.drawImage(im,206,tone?528:389,Math.min(374,w*1.4),18,0,0,w,12);
  R(0,0,w,12,grad(0,0,0,12,[[0,'#54416c1f'],[1,'#100e2add']]));
  g.restore();
  L(1,0,w-1,0,c,1.7);L(6,3,w-6,3,'#c9a7ed77',.85);
@@ -842,7 +1150,7 @@ function sceneTerrain(){
   }g.restore()
  }
  for(let [x,y,w] of room.platforms)if(x+w>cam&&x<cam+view35)platform35(x,y,w,a.plate);
- if(village)for(let n of npcs)if(n.x>cam-90&&n.x<cam+view35+90)sign35(n,clock)
+ if(village)for(let n of npcs)if(n.kind!=="gate"&&n.x>cam-90&&n.x<cam+view35+90)sign35(n,clock)
 }
 const signs35={
  shop:'M-9 -2H9L7 8H-7Z M-5 -2Q-4 -14 0 -7Q4 -14 5 -2 M0 -1V7',
@@ -862,7 +1170,7 @@ function sign35(n,clock){
  R(-55,24,110,24,grad(-55,0,55,0,[[0,'#110e2400'],[.16,'#150c26ed'],[.84,'#150c26ed'],[1,'#110e2400']]));
  g.font='bold 14px system-ui';g.textAlign='center';g.fillStyle=tone;g.fillText(n.name,0,41);g.restore()
 }
-function monsterArt(e){let im=artImages.enemies,cell=im.naturalHeight,boss=e.kind==='boss',bow=e.kind==='bow',wind=e.state==='wind',moving=e.state==='chase',stride=moving?Math.sin(t*13+e.home):0,idx=e.hit>.025?3:boss?2:bow?1:0,size=boss?224:bow?150:160;g.save();g.translate(e.x,e.y);E(0,1,boss?35:22,5,'#0b071c9e');g.scale(e.face,1);g.translate(0,-Math.abs(stride)*3);g.rotate(wind?-.12:e.hit>0?.12:stride*.045);g.scale(1+(wind?.06:0),1-(wind?.05:0));g.drawImage(im,idx*cell,0,cell,cell,-size*.5,-size*.97,size,size);if(boss){g.save();g.globalCompositeOperation='lighter';glow(0,-size*.57,55,'#bd71f658');g.restore()}if(wind){glow(0,-size*.48,34,'#ff8b7b55');for(let j=0;j<3;j++){let a=t*3+j*T/3;shard(Math.cos(a)*28,-size*.6+Math.sin(a)*25,a,12,3,'#ffb29d')}}g.restore();let w=boss?112:50,y=e.y-size-7;R(e.x-w/2,y,w,6,'#211527');R(e.x-w/2+1,y+1,(w-2)*cl(e.hp/e.max,0,1),4,boss?'#dd88f4':'#ee7b91');if(wind){g.font='900 15px system-ui';g.fillStyle='#ffe1a6';g.textAlign='center';g.fillText('!',e.x,y-6)}if(boss){g.font='bold 12px system-ui';g.textAlign='center';g.fillStyle='#e9cfff';g.fillText('霧森守門人',e.x,y-7)}}
+function monsterArt(e){let im=artImages.enemies,cell=im.naturalHeight,boss=e.kind==='boss',bow=e.kind==='bow',wind=e.state==='wind',moving=e.state==='chase',stride=moving?Math.sin(t*13+e.home):0,idx=e.hit>.025?3:boss?2:bow?1:0,size=boss?224:bow?150:160;g.save();g.translate(e.x,e.y);E(0,1,boss?35:22,5,'#0b071c9e');g.scale(e.face,1);g.translate(0,-Math.abs(stride)*3);g.rotate(wind?-.12:e.hit>0?.12:stride*.045);g.scale(1+(wind?.06:0),1-(wind?.05:0));g.drawImage(im,idx*cell,0,cell,cell,-size*.5,-size*.97,size,size);if(boss){g.save();g.globalCompositeOperation='lighter';glow(0,-size*.57,55,'#bd71f658');g.restore()}if(wind){glow(0,-size*.48,34,'#ff8b7b55');for(let j=0;j<3;j++){let a=t*3+j*T/3;shard(Math.cos(a)*28,-size*.6+Math.sin(a)*25,a,12,3,'#ffb29d')}}g.restore();let w=boss?112:50,y=e.y-size-7;R(e.x-w/2,y,w,6,'#211527');R(e.x-w/2+1,y+1,(w-2)*cl(e.hp/e.max,0,1),4,boss?'#dd88f4':'#ee7b91');if(wind){g.font='900 15px system-ui';g.fillStyle='#ffe1a6';g.textAlign='center';g.fillText('!',e.x,y-6)}if(boss){g.font='bold 12px system-ui';g.textAlign='center';g.fillStyle='#e9cfff';g.fillText(room.name,e.x,y-7)}}
 function energyTexture(x,y,w,h,angle,alpha,flip=1){let im=artImages.crystal;g.save();g.translate(x,y);g.rotate(angle);g.scale(flip,1);g.globalCompositeOperation='lighter';g.globalAlpha=cl(alpha,0,1);g.drawImage(im,-w*.5,-h*.83,w,h);g.restore()}
 
 function textureFX(key,progress,x,y,size,alpha=1,dir=1,ax=.5,ay=.5){let im=artImages['fx_'+key];if(!im)return false;let cell=im.naturalHeight,q=cl(progress,0,1),u=q*3,i=Math.floor(u),frac=u-i;g.save();g.translate(x,y);g.scale(dir,1);g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalAlpha=cl(alpha*(1-frac),0,1);g.drawImage(im,i*cell,0,cell,cell,-size*ax,-size*ay,size,size);if(i<3&&frac>0){g.globalAlpha=cl(alpha*frac,0,1);g.drawImage(im,(i+1)*cell,0,cell,cell,-size*ax,-size*ay,size,size)}g.restore();return true}
@@ -878,13 +1186,15 @@ function illustratedFX(e){let q=cl(1-e.life/e.max,0,1),fade=Math.pow(1-q,.8),k=e
 else if(wide){let r=k==='crystal'?160:k==='storm'?145:95,c=k==='crystal'?x+dir*100:x;glow(c,y,r*.65,col+'55');for(let j=0;j<3;j++)energyTexture(c+(j-1)*r*.48,ground,105+q*70,110+q*65,(j-1)*.22,fade*.57,j===0?-1:1);if(q<.4)impactStar(c,y,55*(1-q),col,9)}
 else {let r=k==='orb'?90:190,cx=x+dir*(32+q*r*.7);glow(cx,y,62,col+'55');energyTexture(cx,y+25,155,115,dir===1?Math.PI*.35:-Math.PI*.35,fade*.58,dir);for(let j=0;j<7;j++){let yy=y+(rand(j+4)-.5)*65,xx=x+dir*r*(.5+rand(j)*.6);P([[x-dir*25,yy+3],[xx,yy-5],[xx-dir*20,yy+1],[x+dir*20,yy+8]],j%3===0?'#fff2ff':'#bd73f7');if(j%2===0)bolt(x,yy,xx,yy-5,5,j+Math.floor(q*5),'#d997ff',2.4)}}
 let cx=epic?center:wide?k==='crystal'?x+dir*95:x:x+dir*75,rad=epic?200:wide?125:100;for(let j=0;j<(epic?38:19);j++){let a=rand(j+19)*T,rr=(18+q*rad)*(.4+rand(j+3)*.8),xx=cx+Math.cos(a)*rr,yy=y+Math.sin(a)*rr*.65;shard(xx,yy,a+q*.4,8+rand(j)*23,2+rand(j+1)*4,j%4===0?'#fff0d2':col);if(j%6===0)bolt(cx,y,xx,yy,4,j,col,1.7)}g.restore()}
-function draw(){g.setTransform(1,0,0,1,0,0);R(0,0,cv.width,cv.height,'#101827');g.setTransform(scale,0,0,scale,ox,oy);g.save();g.beginPath();g.rect(0,0,view35,460);g.clip();if(p&&room)cam+=(cl(p.x-view35*.43,0,Math.max(0,room.width-view35))-cam)*(1-Math.exp(-12*renderDt));let cinematic=!reduced&&p?.act?.skill==='nova'?Math.sin(Math.PI*cl(p.act.age/p.act.end,0,1)):0;if(artImages.scenes)sceneArt();else if(village)villageBG();else bg();if(cinematic>0)R(0,0,view35,460,'rgba(10,6,27,'+(cinematic*.46)+')');if(p&&room){g.save();if(cinematic>0){let z=1+cinematic*.13,cx=cl(p.x-cam,150,670);g.translate(cx,260);g.scale(z,z);g.translate(-cx,-260)}g.translate(-cam+(reduced?0:Math.sin(t*100)*shake*23),reduced?0:Math.cos(t*90)*shake*15);if(artImages.scenes)sceneTerrain();else if(village)villageTerrain();else terrain();if(room.exit){glow(room.width-46,345,65,'#9ad9bc77');R(room.width-65,300,38,90,'#345f59');A(room.width-46,300,19,Math.PI,T,'#9bdcc0',3);g.fillStyle='#e1ffe8';g.font='bold 13px system-ui';g.textAlign='center';g.fillText('出口 →',room.width-46,280)}for(let e of es)danger35(e);
- for(let e of es){if(e.elite&&!e.dead){glow(e.x,e.y-35,55,'#f4a24d44');g.font='bold 11px system-ui';g.textAlign='center';g.fillStyle='#ffcd82';g.fillText('◆ 精英',e.x,e.y-e.h-20)}monster(e);}goals35();let floorY=390;for(const [x,y,w] of room.platforms)if(p.x>x-13&&p.x<x+w+13&&p.y<=y+.5)floorY=Math.min(floorY,y);
+function draw(){g.setTransform(1,0,0,1,0,0);R(0,0,cv.width,cv.height,'#101827');g.setTransform(scale,0,0,scale,ox,oy);g.save();g.beginPath();g.rect(0,0,view35,460);g.clip();if(p&&room)cam+=(cl(p.x-view35*.43,0,Math.max(0,room.width-view35))-cam)*(1-Math.exp(-12*renderDt));let cinematic=!reduced&&p?.act?.skill==='nova'?Math.sin(Math.PI*cl(p.act.age/p.act.end,0,1)):0;const scenery=world40();if(scenery)backdrop40(scenery);else if(artImages.scenes)sceneArt();else if(village)villageBG();else bg();if(cinematic>0)R(0,0,view35,460,'rgba(10,6,27,'+(cinematic*.46)+')');if(p&&room){g.save();if(cinematic>0){let z=1+cinematic*.13,cx=cl(p.x-cam,150,670);g.translate(cx,260);g.scale(z,z);g.translate(-cx,-260)}g.translate(-cam+(reduced?0:Math.sin(t*100)*shake*23),reduced?0:Math.cos(t*90)*shake*15);if(scenery)ground40(scenery);else if(artImages.scenes)sceneTerrain();else if(village)villageTerrain();else terrain();if(village)portal40(npcs[4].x,1,'霧島行旅圖',true);
+else if(room.exit||room.preview)portal40(gateX40(),where40()+1,nextLabel40());
+for(let e of es)danger35(e);
+ for(let e of es){if(e.elite&&!e.dead){glow(e.x,e.y-35,55,'#f4a24d44');g.font='bold 11px system-ui';g.textAlign='center';g.fillStyle='#ffcd82';g.fillText('◆ '+(room.eliteName||'精英'),e.x,e.y-e.h-20)}monster(e);}goals35();let floorY=390;for(const [x,y,w] of room.platforms)if(p.x>x-13&&p.x<x+w+13&&p.y<=y+.5)floorY=Math.min(floorY,y);
  E(p.x,floorY+1,cl(23-(floorY-p.y)*.05,11,23),4.2,'#0b041ca3');if(!reduced&&p.roll>0){for(let i=3;i>0;i--)hero({...p,x:p.x-p.face*i*15,y:p.y+i*1.5},.045*i)}if(p.act?.type==='basic')attackVFX20(p,p.act,true);if(p.act&&p.act.type!=='basic'&&p.act.age<p.act.hit){let q=p.act.age/p.act.hit,k=skills[p.act.skill]?.[9];if(artImages.fx_orb){textureFX(k==='counter'?'counter':'orb',q*.25,p.x+p.face*12,p.y-50,48+q*66,.55+q*.3,p.face)}else{let rad=18+q*40;glow(p.x,p.y-37,rad,'#cc75ff55');for(let j=0;j<5;j++){let an=j*T/5+t*2,xx=p.x+Math.cos(an)*rad,yy=p.y-38+Math.sin(an)*rad;shard(xx,yy,an,9+q*12,2,'#e5a1ff');bolt(xx,yy,p.x,p.y-38,3,j,'#bd6af2',1.5)}}}hero(p,p.inv>0&&p.roll<=0?.82:1);if(p.act?.type==='basic')attackVFX20(p,p.act,false);for(let s of shots){if(s.orb&&artImages.fx_orb){textureFX('orb',.34+(Math.sin(t*18)+1)*.12,s.x,s.y,95,1,sg(s.vx));}else projectile20(s)}
 for(let e of fx)drawFx(e);
-for(let a of dust){g.globalAlpha=cl(a.life/.5,0,1);R(a.x,a.y,a.size,a.size,a.color)}g.globalAlpha=1;for(let a of nums){g.globalAlpha=cl(a.life/.3,0,1);g.font='900 '+(a.n.startsWith('暴擊')?23:19)+'px system-ui';g.textAlign='center';g.strokeStyle='#1c2838';g.lineWidth=4;g.strokeText(a.n,a.x,a.y);g.fillStyle=a.color;g.fillText(a.n,a.x,a.y)}g.globalAlpha=1;g.restore();if(artImages.scenes&&!reduced)motes35(artLayer35,true,visualClock);if(cinematic>0){R(0,0,view35,18+cinematic*22,'#090816');R(0,442-cinematic*22,view35,18+cinematic*22,'#090816');let a=p.act,q=a.age/a.end;g.save();g.globalAlpha=Math.min(1,q*9,(1-q)*5);g.textAlign='center';g.font='900 italic 27px system-ui';g.strokeStyle='#231536';g.lineWidth=6;g.strokeText('終式・紫煌天墜',view35*.5,84);g.fillStyle='#ffdfb9';g.fillText('終式・紫煌天墜',view35*.5,84);g.restore();if(a.age>=a.hit&&a.age-a.hit<.10)R(0,0,view35,460,'rgba(247,221,255,'+(.20*(1-(a.age-a.hit)/.10))+')')}}if(!reduced&&screenImpact>0&&!village){g.save();let a=Math.min(.42,screenImpact*1.9);g.globalAlpha=a;for(let i=0;i<12;i++){let x=rand(i+4)*view35,y=rand(i+20)*460,dx=(x-view35*.5)*.12,dy=(y-230)*.12;L(x,y,x+dx,y+dy,'#c986ff',1+rand(i)*2)}g.restore()}filmFinish();g.restore()}
+for(let a of dust){g.globalAlpha=cl(a.life/.5,0,1);R(a.x,a.y,a.size,a.size,a.color)}g.globalAlpha=1;for(let a of nums){g.globalAlpha=cl(a.life/.3,0,1);g.font='900 '+(a.n.startsWith('暴擊')?23:19)+'px system-ui';g.textAlign='center';g.strokeStyle='#1c2838';g.lineWidth=4;g.strokeText(a.n,a.x,a.y);g.fillStyle=a.color;g.fillText(a.n,a.x,a.y)}g.globalAlpha=1;g.restore();if(scenery&&!reduced)weather40(scenery,true);else if(artImages.scenes&&!reduced)motes35(artLayer35,true,visualClock);if(cinematic>0){R(0,0,view35,18+cinematic*22,'#090816');R(0,442-cinematic*22,view35,18+cinematic*22,'#090816');let a=p.act,q=a.age/a.end;g.save();g.globalAlpha=Math.min(1,q*9,(1-q)*5);g.textAlign='center';g.font='900 italic 27px system-ui';g.strokeStyle='#231536';g.lineWidth=6;g.strokeText('終式・紫煌天墜',view35*.5,84);g.fillStyle='#ffdfb9';g.fillText('終式・紫煌天墜',view35*.5,84);g.restore();if(a.age>=a.hit&&a.age-a.hit<.10)R(0,0,view35,460,'rgba(247,221,255,'+(.20*(1-(a.age-a.hit)/.10))+')')}}if(!reduced&&screenImpact>0&&!village){g.save();let a=Math.min(.42,screenImpact*1.9);g.globalAlpha=a;for(let i=0;i<12;i++){let x=rand(i+4)*view35,y=rand(i+20)*460,dx=(x-view35*.5)*.12,dy=(y-230)*.12;L(x,y,x+dx,y+dy,'#c986ff',1+rand(i)*2)}g.restore()}filmFinish();g.restore()}
 let visualClock=0,renderDt=STEP,lastHudTick=-1,previousPose=null;
 function frame(now){if(!last)last=now;let dt=cl((now-last)/1000,0,.05);last=now;renderDt=dt;visualClock+=dt;if(screen==='play'&&!document.hidden){acc+=dt;while(acc>=STEP){previousPose=p?{ref:p,room,x:p.x,y:p.y,face:p.face,ground:p.ground,runDistance:p.runDistance||0,runFace:p.runFace,running:p.running}:null;update(STEP);acc-=STEP;if(screen!=='play'){acc=0;break}}}else{acc=0;previousPose=null}let live=p,prev=previousPose;if(screen==='play'&&live&&prev&&prev.ref===live&&prev.room===room&&freeze<=0&&live.face===prev.face&&Math.abs(live.x-prev.x)<24&&Math.abs(live.y-prev.y)<20){let a=cl(acc/STEP,0,1),x=prev.x+(live.x-prev.x)*a,y=prev.ground===live.ground?prev.y+(live.y-prev.y)*a:live.y,dist=live.running&&prev.running&&live.runFace===prev.runFace?prev.runDistance+((live.runDistance||0)-prev.runDistance)*a:live.runDistance;p={...live,x,y,runDistance:dist}}try{draw()}finally{p=live}requestAnimationFrame(frame)}
-home();async function bootArt(){try{if(BUNDLED_ART){if(typeof BUNDLED_ART==='string')await installAtlas(BUNDLED_ART,false);else await installPack(BUNDLED_ART,false);return}try{let latest=await artDB('readonly',s=>s.get('v15'));if(latest?.version==='1.5'){await installPack(latest,false);return}}catch(_){}if(location.protocol!=='file:'){try{artNotice='正在載入 V1.5 高清美術…';hud();let parts=await Promise.all(Array.from({length:16},async(_,i)=>{let res=await fetch('./art-v15-part-'+i+'.txt',{cache:'no-cache'});if(!res.ok)throw Error('V1.5 素材缺失');return res.text()}));let raw=parts.join('');if(raw.length!==6048058)throw Error('V1.5 素材長度異常');let latest=JSON.parse(raw);if(latest.version!=='1.5')throw Error('V1.5 素材版本錯誤');await installPack(latest,true);return}catch(e){console.warn('V1.5 art fallback',e)}}try{let hd=await artDB('readonly',s=>s.get('v4'));if(hd?.format==='mistwood-art-v4'){await installPack(hd,false);return}}catch(_){}let cached=null;try{cached=JSON.parse(localStorage.getItem(ART3_KEY)||localStorage.getItem(ART2_KEY)||'null')}catch(_){}if(['mistwood-art-v2','mistwood-art-v3','mistwood-art-v4'].includes(cached?.format)){try{await installPack(cached,false);return}catch(_){}}if(typeof location!=='undefined'&&location.protocol!=='file:'){artNotice='正在載入完整動漫美術…';hud();let res=await fetch('./art-v13.json',{cache:'no-cache'});if(!res.ok)res=await fetch('./art-v11.json',{cache:'force-cache'});if(!res.ok)throw Error('美術下載失敗');await installPack(await res.json(),true);return}let old=localStorage.getItem(ART_KEY);if(old)await installAtlas(old,false)}catch(e){artNotice='美術載入失敗，請從美術選單匯入';hud()}}bootArt();bootDart22();bootKatana31();requestAnimationFrame(frame);
+load40("harbor");load40("canopy");home();async function bootArt(){try{if(BUNDLED_ART){if(typeof BUNDLED_ART==='string')await installAtlas(BUNDLED_ART,false);else await installPack(BUNDLED_ART,false);return}try{let latest=await artDB('readonly',s=>s.get('v15'));if(latest?.version==='1.5'){await installPack(latest,false);return}}catch(_){}if(location.protocol!=='file:'){try{artNotice='正在載入 V1.5 高清美術…';hud();let parts=await Promise.all(Array.from({length:16},async(_,i)=>{let res=await fetch('./art-v15-part-'+i+'.txt',{cache:'no-cache'});if(!res.ok)throw Error('V1.5 素材缺失');return res.text()}));let raw=parts.join('');if(raw.length!==6048058)throw Error('V1.5 素材長度異常');let latest=JSON.parse(raw);if(latest.version!=='1.5')throw Error('V1.5 素材版本錯誤');await installPack(latest,true);return}catch(e){console.warn('V1.5 art fallback',e)}}try{let hd=await artDB('readonly',s=>s.get('v4'));if(hd?.format==='mistwood-art-v4'){await installPack(hd,false);return}}catch(_){}let cached=null;try{cached=JSON.parse(localStorage.getItem(ART3_KEY)||localStorage.getItem(ART2_KEY)||'null')}catch(_){}if(['mistwood-art-v2','mistwood-art-v3','mistwood-art-v4'].includes(cached?.format)){try{await installPack(cached,false);return}catch(_){}}if(typeof location!=='undefined'&&location.protocol!=='file:'){artNotice='正在載入完整動漫美術…';hud();let res=await fetch('./art-v13.json',{cache:'no-cache'});if(!res.ok)res=await fetch('./art-v11.json',{cache:'force-cache'});if(!res.ok)throw Error('美術下載失敗');await installPack(await res.json(),true);return}let old=localStorage.getItem(ART_KEY);if(old)await installAtlas(old,false)}catch(e){artNotice='美術載入失敗，請從美術選單匯入';hud()}}bootArt();bootDart22();bootKatana31();requestAnimationFrame(frame);
 })();
 </script></body></html>
