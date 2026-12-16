@@ -1864,8 +1864,43 @@ function contactLight88(e){
  g.restore()
 }
 // Only intact original cels. No body-part fallback.
+// Armed locomotion: 48 Hz sampled procedural pose, existing full-resolution weapon cel.
+// Rendering only: never changes physics, timing, hitboxes or action state.
+function armedMotion136(v,alpha){
+ if(v.act||v.roll>0||v.hurt>.025||v.hp<=0)return false;
+ const w=run?.weapon??0;
+ if(w!==0||!lightImages43[0])return false;
+ if(v.ground&&v.running)return false;
+ if(v.ground&&Math.abs(v.vx)>12)return false;
+ const hz=48, sample=x=>Math.round(x*hz)/hz;
+ let sx=1,sy=1,angle=0,dy=0;
+ if(!reduced){
+  if(!v.ground){
+   const u=cl((sample(v.vy/1450)+.37)/.74,0,1);
+   const tuck=Math.sin(Math.PI*u);
+   sx=1+.065*tuck;sy=1-.105*tuck;
+   angle=.11*(2*u-1);dy=-3.5*tuck;
+  }else if(v.land>0){
+   const u=cl(sample(.19-v.land)/.19,0,1);
+   const squash=Math.sin(Math.PI*Math.pow(u,.65));
+   sx=1+.09*squash;sy=1-.13*squash;
+   angle=.045*squash;
+  }else{
+   const breath=(1-Math.cos(sample(v.idle88||0)*Math.PI*2/1.5))/2;
+   sx=1+.009*breath;sy=1+.023*breath;angle=.009*breath;
+  }
+ }
+ g.save();
+ try{
+  g.translate(v.x,v.y+dy);
+  g.scale(v.face||1,1);g.rotate(angle);g.scale(sx,sy);
+  drawLight43({...v,x:0,y:0,face:1,act:null},alpha);
+ }finally{g.restore()}
+ return true;
+}
 function hero(v,alpha=1){
  if(drawRun87(v,alpha))return;
+ if(armedMotion136(v,alpha))return;
  if(v.roll>0&&v.rollFace&&v.face!==v.rollFace)v={...v,face:v.rollFace};
  else if(v.act&&v.face!==v.act.face)v={...v,face:v.act.face};
  const w=run?.weapon??0,a=v.act;
