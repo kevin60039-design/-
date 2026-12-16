@@ -249,14 +249,17 @@ const mistSound=(()=>{
    const length=Math.round(sr*.255);
    for(let i=0;i<length;i++){
     const t=i/sr,n=rand();lo+=.027*(n-lo);mid+=.16*(n-mid);hi+=.32*(n-hi);
-    const grain=(mid-lo)*2.1+(hi-mid)*.60+(n-hi)*.10;
+    const grain=(mid-lo)*2.0+(hi-mid)*.39+(n-hi)*.055;
     const hit=(1-Math.exp(-t/.005))*Math.exp(-t/.053);
     const scuff=(1-Math.exp(-t/.022))*Math.exp(-t/.091);
     const toe=t>.071?(1-Math.exp(-(t-.071)/.007))*Math.exp(-(t-.071)/.053):0;
-    const low=Math.sin(2*Math.PI*((k?83:91)*t-39*t*t))*Math.exp(-t/.037)*(1-Math.exp(-t/.003));
-    const body=Math.sin(2*Math.PI*((k?550:620)*t-530*t*t))*Math.exp(-t/.019)*(1-Math.exp(-t/.004));
+    const low=Math.sin(2*Math.PI*((k?76:83)*t-35*t*t))*Math.exp(-t/.041)*(1-Math.exp(-t/.003));
+    const body=Math.sin(2*Math.PI*((k?470:530)*t-470*t*t))*Math.exp(-t/.023)*(1-Math.exp(-t/.004));
+    const heel=(1-Math.exp(-t/.0025))*Math.exp(-t/.024);
+    const leather=t>.027?(1-Math.exp(-(t-.027)/.014))*Math.exp(-(t-.027)/.049):0;
+    const sole=Math.sin(2*Math.PI*((k?155:171)*t-140*t*t))*heel*.095+(mid-lo)*heel*.37+(mid-lo)*leather*.15;
     const end=Math.min(1,(length-i)/(sr*.028));
-    const v=(low*.21+body*.065+grain*(hit*.90+scuff*.31+toe*.21))*(k?.91:1)*end;
+    const v=(low*.25+body*.060+sole+grain*(hit*.83+scuff*.30+toe*.20))*(k?.91:1)*end;
     a[(Math.floor(k*half)+i)%N]+=v;
     prev=n;
    }
