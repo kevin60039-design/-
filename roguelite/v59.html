@@ -554,10 +554,10 @@ $('stageName').textContent=d?zone.name+' · '+room.name:room.name;
 $('stageInfo').textContent=village?'◇  開啟四區地圖':room.preview?'試遊 '+d+' 層  ·  換區':trainingMode?'訓練 · 地圖':'第 '+d+' 層  ·  '+(room.exit?'傳送門開啟':'敵人 '+es.filter(e=>!e.dead).length)+'  ·  地圖';
 $('stars35').textContent=room.stars?.length?'✦ 星火 '+room.count+' / 3'+(room.count===3?'　已集滿':''):'';
 $('wallet').textContent=village?'◆ '+profile.crystals+' 霧晶':'◆ '+run.crystals+'　◉ '+run.gold;$('mode').textContent=village?'村莊選單':auto?'AUTO '+[0,1,2].filter(i=>activeSkill43(i)).length+'/3':'手動';$('mode').classList.toggle('on',auto&&!village);updateAttack45();$('interact').textContent=interactionTarget45()?'互動':'設施';$('interact').style.display=(village||interactionTarget45())?'inline-block':'none';for(let i=0;i<4;i++){let label=$('s'+(i+1)),n=p?.cd[i]||0;let id=activeSkill43(i);label.textContent=!id?'🔒 '+rarities[i+1]:n>0?Math.ceil(n)+'s':skills[id][1];if(label.parentElement)label.parentElement.classList.toggle('cooling',!id||n>0)}$('hitCount').textContent=streak;$('hitRank').textContent=streak>=25?'S · OVERDRIVE':streak>=15?'A · EXCELLENT':streak>=7?'B · GREAT':'COMBO';$('hitHud').style.opacity=streak>=2?String(Math.min(1,streakLife*2)):'0';updateMap()}
-function pause(){if(screen!=='play')return;if(village){villageMenu();return}screen='pause';panel('暫停','連按兩次跳躍可登上高台。集滿 3 枚星火，出口加選星印。\n敵我技能施放皆有霸體，仍會扣血；翻滾才有閃避無敵。\n紅色預警快滿時翻滾，技能冷卻減少 1 秒，3 秒內首擊加倍。\nA/D 移動，空白鍵跳，Z 普攻／互動，X 翻滾，C/V/B/N 技能。',[['繼續冒險',close],['奧義動畫',introMenu81],['使用藥水（'+run.potions+'）',()=>{if(run.potions>0){run.potions--;p.hp=Math.min(p.max,p.hp+p.max*.5)}close()},run.potions<=0||p.hp>=p.max||trainingMode],['結束本局／返回村莊',()=>finish(false)]])}
+function pause(){if(screen!=='play')return;if(village){villageMenu();return}screen='pause';panel('暫停','連按兩次跳躍可登上高台。集滿 3 枚星火，出口加選星印。\n敵我一般技能皆有霸體，仍會扣血；四種武器奧義全程無敵且霸體。除飛鏢外，技能施放時不可操作移動。\n紅色預警快滿時翻滾，技能冷卻減少 1 秒，3 秒內首擊加倍。\nA/D 移動，空白鍵跳，Z 普攻／互動，X 翻滾，C/V/B/N 技能。',[['繼續冒險',close],['奧義動畫',introMenu81],['使用藥水（'+run.potions+'）',()=>{if(run.potions>0){run.potions--;p.hp=Math.min(p.max,p.hp+p.max*.5)}close()},run.potions<=0||p.hp>=p.max||trainingMode],['結束本局／返回村莊',()=>finish(false)]])}
 function down(k,id){if(screen==='play'){keys.set(id,k);press.add(k)}}function held(k){return [...keys.values()].includes(k)}function take(k){if(!press.has(k))return false;press.delete(k);return true}
 document.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}down(b.dataset.key,e.pointerId);b.classList.add('held')});for(let ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{keys.delete(e.pointerId);b.classList.remove('held')})});const joystick=$('joystick');function steer(e){let r=joystick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,rx=Math.max(1,r.width*.34),ry=Math.max(1,r.height*.29),x=dx/rx,y=dy/ry,len=Math.max(1,Math.hypot(x,y));x/=len;y/=len;joy=Math.abs(x)<.16?0:Math.sign(x)*(Math.abs(x)-.16)/.84;$('knob').style.transform='translate('+x*rx+'px,'+y*ry+'px)'}joystick.addEventListener('pointerdown',e=>{if(screen!=='play'||joyId!==null)return;e.preventDefault();joyId=e.pointerId;try{joystick.setPointerCapture(joyId)}catch(_){}steer(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyId){e.preventDefault();steer(e)}});for(let ev of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(ev,e=>{if(e.pointerId===joyId)resetJoy()});const map={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',' ':'jump',z:'attack',x:'roll',c:'skill1',v:'skill2',b:'skill3',n:'skill4',e:'interact'};window.addEventListener('keydown',e=>{if(map[e.key]){e.preventDefault();if(!e.repeat)down(map[e.key],'k'+e.key)}else if(e.key==='Escape')pause()});window.addEventListener('keyup',e=>keys.delete('k'+e.key));window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{clear();last=0;acc=0;if(document.hidden)pause()});$('mode').onclick=mode;$('pause').onclick=pause;
-function jump(){if(p.jumps<2&&p.roll<=0){p.vy=(p.ground?-525:-470)*(1+talent('jump')/100);p.ground=false;p.jumps++;burst(p.x,p.y,'#a8dae3',8)}}function roll(){if(p.rollCd>0)return;p.perfect=false;p.rollStart=p.x;p.roll=.3;p.rollFace=p.face;p.rollCd=.85*(1-talent('roll')/100);p.inv=Math.max(p.inv,.32);p.act=null;p.queue=false;p.nextAction91=null;p.vx=p.face*600;burst(p.x,p.y-10,'#9ce3ff',12)}
+function jump(){if(!castMoveLocked92(p)&&p.jumps<2&&p.roll<=0){p.vy=(p.ground?-525:-470)*(1+talent('jump')/100);p.ground=false;p.jumps++;burst(p.x,p.y,'#a8dae3',8)}}function roll(){if(p.rollCd>0||castMoveLocked92(p)||ultimateActive92(p))return;p.perfect=false;p.rollStart=p.x;p.roll=.3;p.rollFace=p.face;p.rollCd=.85*(1-talent('roll')/100);p.inv=Math.max(p.inv,.32);p.act=null;p.queue=false;p.nextAction91=null;p.vx=p.face*600;burst(p.x,p.y-10,'#9ce3ff',12)}
 
 function swing(type='basic',autoSource91=false){let w={...weapons[run.weapon],s:weapons[run.weapon].s*(1+Math.min(70,stat('haste'))/100)};if(p.roll>0||village||p.hp<=0)return;let i=type==='basic'?-1:Number(type.slice(1))-1,id=i>=0?activeSkill43(i):null,s=id?skills[id]:null;if(i>=0&&(!s||p.cd[i]>0)){if(!s)say('需要 '+rarities[i+1]+' 以上武器',1.2);return}if(id==='nightEX'&&!pickNightTarget70(p,es,175)){say('百夜追魂 · 附近沒有可鎖定目標',1.2);return}if(p.act&&!chainReady91(p.act)){if(!autoSource91){if(type!=='basic'||!p.nextAction91)p.nextAction91={type,weapon:run.weapon,until:t+Math.max(.55,p.act.end-p.act.age+.30)};}return}if(p.act){p.act=null;p.queue=false}p.nextAction91=null;let combo=type==='basic'&&p.comboTime>0?p.combo%3:0;if(!s){p.combo=combo+1;p.comboTime=1.3}else{p.cd[i]=s[3]*(1-Math.min(55,stat('cool'))/100);say(s[0],.95);p.hurt=0}let hit=s?s[4]:(run.weapon===3?(dartFinal30()?[.16,.22,.44]:dartNew28()?[.16,.22,.40]:[.16,.22,.32]):run.weapon===2?(odachiHeavy34()?[.22,.26,.46]:odachiWide33()?[.22,.26,.49]:[.20,.24,.43]):[.10,.14,.20])[combo]/w.s,end=s?s[5]:(run.weapon===3?(dartFinal30()?[.32,.44,.78]:dartNew28()?[.32,.44,.68]:[.32,.44,.63]):run.weapon===2?(odachiHeavy34()?[.43,.49,.80]:odachiWide33()?[.43,.49,.84]:[.39,.45,.76]):[.32,.36,.53])[combo]/w.s,count=s?s[10]:1;p.act={type,skill:id,slot:i,combo,age:0,hit,end,done:false,face:p.face,hitTimes:Array.from({length:count},(_,j)=>hit+j*(end-hit)*.78/Math.max(1,count-1)),hitsDone:0,weapon:run.weapon};if(id==='foxDash')initFox44(p.act,p.x,room.width,es,p.y);if(id==='foxEX')initFoxBurst91(p.act);if(id==='foxCircle')p.act.hitTimes=[.25,.43,.61];initNight69(p.act,p.x,room.width,es,p.y);retimeFox57(p.act);}
 function burst(x,y,color,n=12){for(let i=0;i<n;i++){let a=Math.random()*T,v=35+Math.random()*230;dust.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-45,life:.2+Math.random()*.45,color,size:1+Math.random()*4})}if(dust.length>220)dust.splice(0,dust.length-220)}
@@ -641,6 +641,9 @@ function num(x,y,n,color){nums.push({x,y,n:String(n),color,life:.8})}
 // V6.8: super armor is interruption immunity, never damage immunity.
 // Enemy armor covers the telegraph and first .22 s of the release, not later recovery.
 function heroArmor68(v){return !!(v?.act?.skill&&v.act.age<v.act.end&&v.roll<=0&&v.hp>0)}
+// Cast-state protection and input locking follow the actual action, not a separate timer.
+function ultimateActive92(v){return !!(v?.act?.slot===3&&heroArmor68(v))}
+function castMoveLocked92(v){return heroArmor68(v)&&v.act.weapon!==3}
 function enemyArmor68(e){return !e.dead&&(e.state==='wind'||(e.state==='recover'&&e.recoverDur>.26&&e.recoverDur-e.timer<.22))}
 function armorMark68(x,y,r){
  g.save();g.globalAlpha=.82;g.strokeStyle='#f3c36d';g.lineWidth=1.5;
@@ -657,7 +660,7 @@ function hitEnemy(e,n,dir,source=null){if(e.dead)return;const armored=enemyArmor
 function hurt(n,dir){
  const armored=heroArmor68(p);
  if(p.inv>0&&p.roll>=.14)evade35();
- if(p.inv>0||(!armored&&(p.hitGrace68||0)>0)||screen!=='play'||trainingMode||village)return;
+ if(ultimateActive92(p)||p.inv>0||(!armored&&(p.hitGrace68||0)>0)||screen!=='play'||trainingMode||village)return;
  if(p.ward>0){p.ward--;p.inv=.72;burst(p.x,p.y-45,'#9cdfff',19);num(p.x,p.y-85,'星盾','#abebff');return}
  streak=0;streakLife=0;n=Math.max(1,Math.round(n*(1-Math.min(60,stat('guard'))/100)));p.hp=Math.max(0,p.hp-n);if(!armored){p.hitGrace68=.75;p.hurt=.2;p.act=null;p.queue=false;p.nextAction91=null;p.vy=-125;}damage83(p.x,p.y-91,n,null);fx.push({type:'contact20',x:p.x,y:p.y-32,dir,r:42,kind:'hurt',life:.30,max:.30,serial:Math.floor(t*60)});shake=.2;if(p.hp<=0){p.act=null;p.queue=false;finish(false)}}
 
@@ -725,22 +728,22 @@ function autoMove66(actor,target,arena,w,canAttack,doJump,doSwing){
  return dist>(run.weapon===3?Math.min(170,w.r*.65):w.r*.62)?sign:0
 }
 function simulate41(dt){if(screen!=='play'||!p)return;t+=dt;stageTime+=dt;if(!village&&!trainingMode)p.hp=Math.min(p.max,p.hp+talent('regen')*dt);streakLife=Math.max(0,streakLife-dt);if(streakLife<=0)streak=0;screenImpact=Math.max(0,screenImpact-dt);if(msg>0&&(msg-=dt)<=0)$('message').textContent='';if(freeze>0){freeze-=dt;return}p.inv=Math.max(0,p.inv-dt);p.hitGrace68=Math.max(0,(p.hitGrace68||0)-dt);p.hurt=Math.max(0,p.hurt-dt);p.land=Math.max(0,(p.land||0)-dt);p.rollCd=Math.max(0,p.rollCd-dt);p.counterTime=Math.max(0,(p.counterTime||0)-dt);p.comboTime=Math.max(0,p.comboTime-dt);p.cd=p.cd.map(x=>Math.max(0,x-dt));let move=cl(joy+Number(held('right'))-Number(held('left')),-1,1),manual=Math.abs(move)>.01||joyId!==null,target=es.filter(e=>!e.dead).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0],w=weapons[run.weapon];
-if(auto&&!manual&&!village&&(!trainingMode||room.training46)){
+if(auto&&!manual&&!village&&(!trainingMode||room.training46)&&!castMoveLocked92(p)){
  const explicit=['jump','roll','skill1','skill2','skill3','skill4','attack','interact'].some(k=>press.has(k));
  const foe=chooseAutoTarget66(p,es);
  if(foe&&!explicit&&!p.nextAction91)move=autoMove66(p,foe,room,w,(!p.act||chainReady91(p.act))&&p.roll<=0&&p.hurt<=0,jump,k=>swing(k,true));
  else if(!foe&&room.exit&&!explicit)move=1
 }
-if(Math.abs(move)>.035&&!p.act&&p.roll<=0)p.face=sg(move);if(take('jump'))jump();if(take('roll'))roll();if(take('skill1'))swing('s1');if(take('skill2'))swing('s2');if(take('skill3'))swing('s3');if(take('skill4'))swing('s4');if(take('interact')&&interact())return;if(attackInput45(take('attack'),held('attack')))return;drainChain91();
+if(Math.abs(move)>.035&&!p.act&&p.roll<=0)p.face=sg(move);if(take('jump'))jump();if(take('roll'))roll();if(take('skill1'))swing('s1');if(take('skill2'))swing('s2');if(take('skill3'))swing('s3');if(take('skill4'))swing('s4');if(take('interact')&&!ultimateActive92(p)&&!castMoveLocked92(p)&&interact())return;if(attackInput45(take('attack'),held('attack')))return;drainChain91();
 const freeRun87=!p.act&&p.roll<=0&&p.hurt<=.025;
-if(p.roll>0){p.roll-=dt;p.vx=(p.rollFace||p.face)*600;if(p.roll<=0)p.vx=0}else{let targetV=(Math.abs(move)<.035?0:move)*245*(1+talent('move')/100)*(p.act?.type==='basic'&&p.act.weapon===3&&p.ground?0:p.act?.age<p.act?.hit?.85:p.act?.55:1);if(p.act||!p.ground)p.vx=targetV;else p.vx=locomotion26(p.vx,targetV,dt);}
+if(p.roll>0){p.roll-=dt;p.vx=(p.rollFace||p.face)*600;if(p.roll<=0)p.vx=0}else{let targetV=(castMoveLocked92(p)||Math.abs(move)<.035?0:move)*245*(1+talent('move')/100)*(p.act?.type==='basic'&&p.act.weapon===3&&p.ground?0:p.act?.age<p.act?.hit?.85:p.act?.55:1);if(p.act||!p.ground)p.vx=targetV;else p.vx=locomotion26(p.vx,targetV,dt);}
 if(p.act){let a=p.act,oldAge=a.age;a.age+=dt;if(a.foxBurst91){advanceFoxBurst91(p,a);p.vx=0}dartDrive27(p,a,oldAge,a.age,room.width);if(a.twin82)follow82(a);while(a.hitsDone<a.hitTimes.length&&a.age>=a.hitTimes[a.hitsDone]){if(a.foxPlan)advanceFox44(p,a,a.hitTimes[a.hitsDone]);if(a.nightPlan69)advanceNight69(p,a,a.hitTimes[a.hitsDone]);if(a.hitsDone>=a.hitTimes.length)break;a.hitsDone++;a.done=true;attack(a)}if(a.foxPlan){advanceFox44(p,a,a.age);p.vx=0}if(a.nightPlan69){advanceNight69(p,a,a.age);p.vx=0}if(a.age>=a.end){p.act=null;if(p.queue){p.queue=false;if(!auto&&!p.nextAction91)swing()}}drainChain91()}let oldX=p.x;physics(dt);stepRunner(oldX,dt,freeRun87);pickStars35();p.phase+=Math.abs(p.vx)*dt*.061;p.visualLean+=(cl(p.vx*p.face/245,-1,1)-(p.visualLean||0))*Math.min(1,dt*12);
 if(msg<=0){let n=interactionTarget45(),label=n?'按互動鍵 · '+n.name:'',el=$('message');if(el.textContent!==label)el.textContent=label}for(let e of es){if(e.dead){e.deathAge=(e.deathAge||0)+dt;continue}e.hit=Math.max(0,e.hit-dt);if(e.animState!==e.state){e.animState=e.state;e.animAge=0}e.animAge+=dt;if(trainingMode)continue;e.cool=Math.max(0,e.cool-dt);let dx=p.x-e.x,dist=Math.abs(dx),boss=e.kind==='boss',bow=e.kind==='bow',heavy=e.kind==='heavy';e.face=sg(dx);if(e.state==='wind'){e.timer-=dt;if(e.timer<=0){e.cast41=boss&&e.hp<e.max*.5;e.state='recover';e.timer=heavy?.85:.6;e.recoverDur=e.timer;e.cool=boss?1.1:heavy?1.65:1.2;if(bow){let ax=e.aimX66??e.face*450,ay=e.aimY66??0,len=Math.hypot(ax,ay)||1;shots.push({x:e.x+ax/len*18,y:e.y-30+ay/len*18,vx:ax/len*360,vy:ay/len*360,life:1.65,hero:false,n:Math.round((e.attack||11)*(e.mod==='fierce'?1.4:1))})}else{let r=radius35(e);
  if(p.roll>=.14&&Math.abs(p.y-e.y)<(boss?100:65)&&Math.min(p.x,p.rollStart)<e.x+r&&Math.max(p.x,p.rollStart)>e.x-r)evade35();
  fx.push({type:'strike19',x:e.x,y:e.y-28,dir:e.face,r,weapon:2,combo:0,hostile:true,life:.32,max:.32});if(dist<r&&Math.abs(p.y-e.y)<(boss?100:65))hurt(Math.round((e.attack||(boss?26:heavy?20:13))*(e.mod==='fierce'?1.4:1)),e.face)}}}else if(e.state==='recover'){e.timer-=dt;if(e.timer<=0)e.state='chase'}else if(dist<(bow?330:boss?180:heavy?105:78)&&Math.abs(p.y-e.y)<(bow?210:boss?100:65)&&e.cool<=0){e.state='wind';e.hit=0;e.kick41=0;e.timer=boss?(e.hp<e.max*.5?.38:.65):heavy?.75:.48;e.windDur=e.timer;if(bow){let ax=p.x-e.x,ay=p.y-26-(e.y-30),len=Math.hypot(ax,ay)||1;e.aimX66=ax/len*450;e.aimY66=ay/len*450}}else if(dist<470){e.state='chase';if(dist>(bow?220:boss?90:45))e.x+=e.face*(boss?92:bow?65:heavy?62:140)*(1+Math.min(.65,run.depth*.012))*(e.mod==='swift'?1.5:1)*dt;else if(bow&&dist<115)e.x-=e.face*70*dt}else{e.state='patrol';e.x=cl(e.x+Math.sin(t*.9+e.home)*28*dt,e.home-50,e.home+50)}clampEnemy66(e);if(screen!=='play')return}
 for(let s of shots){let oldX=s.x,travel=Math.min(dt,Math.max(0,s.life));s.x+=s.vx*travel;s.y+=(s.vy||0)*travel;s.life-=dt;if(!s.hero){if(Math.abs(s.x-p.x)<20&&Math.abs(s.y-(p.y-26))<28){hurt(s.n,sg(s.vx));s.life=0}}else for(let e of es)if(!e.dead&&Math.min(oldX,s.x)<e.x+e.w/2+8&&Math.max(oldX,s.x)>e.x-e.w/2-8&&Math.abs(s.y-(e.y-e.h/2))<e.h/2+(s.dart?(s.combo===1?36:s.combo===2&&(dartPack22?.version==='2.9'||dartFinal30())?35:24):0)){if(s.orb){fx.push({type:'anime',kind:'orbHit',x:s.x,y:s.y,center:s.x,dir:sg(s.vx),r:90,color:'#e8a3ff',life:.6,max:.6});for(let other of es)if(!other.dead&&Math.abs(other.x-e.x)<95&&Math.abs(other.y-e.y)<95)hitEnemy(other,s.n,sg(s.vx),s)}else hitEnemy(e,s.n,sg(s.vx),s);s.life=0;break}}shots=shots.filter(s=>s.life>0&&s.x>0&&s.x<room.width&&s.y>-100&&s.y<500);if(screen!=='play')return;
-if(room.preview&&interactionTarget45()?.kind==='exit45'&&auto){enterGate45();return}
-if(!village&&!trainingMode&&!room.exit&&es.every(e=>e.dead&&(!artImages.beast24||e.deathAge>=.8))){room.exit=true;p.hp=Math.min(p.max,p.hp+p.max*talent('recover')/100);profile.best=Math.max(profile.best,run.depth);save();say((run.depth%5===0?'首領擊破 · ':'傳送門開啟 · ')+nextLabel40(),3)}if(!village&&!trainingMode&&room.exit&&auto&&interactionTarget45()?.kind==='exit45'){enterGate45();return}fx=fx.filter(e=>(e.life-=dt)>0);for(let a of dust){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=420*dt}dust=dust.filter(a=>a.life>0);for(let a of nums){a.life-=dt;a.y-=(a.ink?(reduced?0:55):38)*dt}nums=nums.filter(a=>a.life>0);shake=Math.max(0,shake-dt);if(t-lastHudTick>=1/15){lastHudTick=t;hud()}}
+if(room.preview&&interactionTarget45()?.kind==='exit45'&&auto&&!ultimateActive92(p)&&!castMoveLocked92(p)){enterGate45();return}
+if(!village&&!trainingMode&&!room.exit&&es.every(e=>e.dead&&(!artImages.beast24||e.deathAge>=.8))){room.exit=true;p.hp=Math.min(p.max,p.hp+p.max*talent('recover')/100);profile.best=Math.max(profile.best,run.depth);save();say((run.depth%5===0?'首領擊破 · ':'傳送門開啟 · ')+nextLabel40(),3)}if(!village&&!trainingMode&&room.exit&&auto&&!ultimateActive92(p)&&!castMoveLocked92(p)&&interactionTarget45()?.kind==='exit45'){enterGate45();return}fx=fx.filter(e=>(e.life-=dt)>0);for(let a of dust){a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=420*dt}dust=dust.filter(a=>a.life>0);for(let a of nums){a.life-=dt;a.y-=(a.ink?(reduced?0:55):38)*dt}nums=nums.filter(a=>a.life>0);shake=Math.max(0,shake-dt);if(t-lastHudTick>=1/15){lastHudTick=t;hud()}}
 let scale=1,ox=0,oy=0,view35=820;
 function resize(){
  let w=cv.clientWidth||820,h=cv.clientHeight||460,d=Math.min(devicePixelRatio||1,2,Math.sqrt(1850000/(w*h)));
@@ -3374,14 +3377,28 @@ function drainChain91(){
 }
 function initFoxBurst91(a){
  const dir=a.face||1,from=p.x;
- const foe=es.filter(e=>!e.dead&&(e.x-from)*dir>=0&&Math.abs(e.x-from)<=460&&Math.abs(e.y-p.y)<135).sort((l,r)=>Math.abs(l.x-from)-Math.abs(r.x-from))[0];
- const distance=foe?cl((foe.x-from)*dir+24,180,360):300;
- a.foxBurst91={from,to:cl(from+dir*distance,18,room.width-18),dir};
+ a.foxBurst91={from,to:cl(from+dir*360,18,room.width-18),dir,stopped:false};
  a.hit=.66;a.hitTimes=[.66];a.end=1.20;
 }
+// Sweep the moving player's collision interval; choose first contact even at high dash speeds.
+function foxContact92(v,enemies,next,dir){
+ const travel=Math.max(0,(next-v.x)*dir);
+ let first=null;
+ for(const e of enemies){
+  if(e.dead||e.x*dir<v.x*dir||v.y<=e.y-e.h||v.y-62>=e.y)continue;
+  const d=Math.max(0,(e.x-v.x)*dir-(e.w*.5+13));
+  if(d<=travel+1e-8&&(first===null||d<first))first=d;
+ }
+ return first===null?null:v.x+dir*first
+}
 function advanceFoxBurst91(v,a){
- const b=a.foxBurst91,u=cl((a.age-.12)/.26,0,1);
- v.x=b.from+(b.to-b.from)*u*u*(3-2*u);v.face=a.face=b.dir;
+ const b=a.foxBurst91;v.face=a.face=b.dir;
+ if(b.stopped||a.age<.12)return;
+ const u=cl((a.age-.12)/.26,0,1),next=b.from+(b.to-b.from)*u*u*(3-2*u);
+ const contact=foxContact92(v,es,next,b.dir);
+ if(contact!==null){v.x=contact;b.stopped=true;a.age=Math.max(a.age,.40);return}
+ v.x=next;
+ if(u>=1)b.stopped=true
 }
 function foxBurstHit91(a){
  const b=a.foxBurst91,r=skills.foxEX[6];
