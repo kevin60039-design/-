@@ -3619,7 +3619,7 @@ function starDraw98(s){
   g.save();g.globalAlpha=.88;oboroFeather(s.x,s.y,angle,big?43:rain?34:39,'#dcd6ff');g.restore();return;
  }
  if(s.oboroEX){g.save();g.translate(s.x,s.y);g.rotate(Math.atan2(s.vy,s.vx));const n=s.fin99?72:36;for(let i=0;i<5;i++){g.globalAlpha=(1-i/6)*.75;oboroFeather(-i*n*.35,Math.sin(i*1.7)*i*2,0,n*(1-i*.10),i%2?'#cfadff':'#e4f9ff')}g.restore();return}
- const pal=COMBAT_PAL[3],big=s.blast>0;g.save();g.translate(s.x,s.y);g.rotate(Math.atan2(s.vy,s.vx));
+ const pal=COMBAT_PAL[3];g.save();g.translate(s.x,s.y);g.rotate(angle);
  light20(-3,0,big?30:22,pal,.8,.5);combatStreak(-8,0,0,big?140:100,big?7:5,pal,.95);g.scale(1.2,1.45);drawDart21(0,0,0,big?41:30);g.restore();
 }
 function starBurstDraw98(e){
