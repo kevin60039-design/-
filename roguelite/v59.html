@@ -1877,7 +1877,8 @@ function hero(v,alpha=1){
   if(a.weapon===2&&katanaReady31()){drawKatanaHero31(v,alpha);return}
   if(a.weapon===3&&dartImage22){throwHero22(v,alpha);return}
  }
- if(!a&&v.ground&&!v.running&&v.hurt<=.025&&v.roll<=0&&v.land<=.02&&idleFull90(v,w,alpha))return;
+ // Match classic42's landing cutoff; do not flash the legacy unarmed idle cel during recovery.
+ if(!a&&v.ground&&!v.running&&v.hurt<=.025&&v.roll<=0&&v.land<=.04&&idleFull90(v,w,alpha))return;
  if(artImages.hero24){hero24(v,alpha);return}
  if(atlas&&atlas.complete&&atlas.naturalWidth>0){
   const c=atlas.naturalWidth/4;
