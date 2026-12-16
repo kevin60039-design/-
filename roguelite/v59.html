@@ -1610,7 +1610,7 @@ function nightCombo74(a){
  const q=before?u:Math.pow(u,[1.12,1.23,1.22][a.combo]);
  return seq[(before?0:h)+Math.min(n-1,Math.floor(q*n))]
 }
-function drawLight43(v,alpha){if(v.act&&v.act.type!=='basic')return;let a=v.act,w=a?.weapon??run.weapon,im=lightImages43[w],i=a?(w===1?nightCombo74(a):lightFrame43(a)):0,c=384,size=140;g.save();g.globalAlpha=alpha;g.translate(v.x,v.y);g.scale(a?.face??v.face,1);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';STYLE88.paint(w===0?7:0,im,i%4*c,Math.floor(i/4)*c,c,c,-size*.5,-size*362/c,size,size);g.restore()}
+function drawLight43(v,alpha){if(v.act&&v.act.type!=='basic')return;let a=v.act,w=a?.weapon??run.weapon,im=lightImages43[w],i=a?(w===1?nightCombo74(a):lightFrame43(a)):(w===0?15:0),c=384,size=140;g.save();g.globalAlpha=alpha;g.translate(v.x,v.y);g.scale(a?.face??v.face,1);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';STYLE88.paint(w===0?7:0,im,i%4*c,Math.floor(i/4)*c,c,c,-size*.5,-size*362/c,size,size);g.restore()}
 
 // V9.0: temporary original full-body painted cels. The IK-generated V8.7 atlas is retired.
 const RUN87={cycle:144,frames:8};
