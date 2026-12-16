@@ -3555,7 +3555,7 @@ function starAttack98(a){
  const pose=starPose99({...a,age:a.hitTimes[i]},i);
  const hand=dartHand21(pose),x=p.x+a.face*hand.x,y=p.y+hand.y;
  const rain=id==='starRain',seen=new Set(),e=rain?starRainTarget102(x,y,sk[6],seen):starTarget98(x,y,a.face,sk[6],p.x),dx=e?e.x-x:a.face*sk[6],dy=e?e.y-e.h*.5-y:0;
- const len=Math.hypot(dx,dy)||1,speed=id==='starShot'?1250:ring?850:fin?920:1080;
+ const len=Math.hypot(dx,dy)||1,speed=id==='starShot'?1250:ring?850:fin?920:rain?780:1080;
  const n=Math.max(1,Math.round(damageBase()*(fin?1.50:sk[7])*(1+Math.min(150,stat('skill'))/100)*(a.slot===3?1+talent('ult')/100:1)));
  shots.push({x,y,vx:len===1&&dx===0&&dy===0?a.face*speed:dx/len*speed,vy:dy/len*speed,life:rain?5-(a.hitTimes[i]-a.hitTimes[0]):sk[6]/speed,hero:true,dart:true,star98:true,n,weapon:3,kind:ring||fin?'nova':'orb',skill:id,shotIndex:i,combo:fin||ring?2:0,pierce:rain?Infinity:id==='starShot'?3:1,blast:ring?120:fin?165:0,fin99:fin,oboroEX:id==='starEX',seen,rain102:rain,target102:rain?e:null,speed102:speed,trail103:rain?[]:null,trailClock103:0});
  fx.push({type:'starRelease99',skill:id,x,y,dir:a.face,r:fin?66:ring?44:30,oboroEX:id==='starEX',life:.42,max:.42});
