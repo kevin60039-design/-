@@ -91,7 +91,30 @@ if(bp){g.globalAlpha=bp*.83;g.fillStyle='#ffd286';for(let j=0;j<9;j++){const ang
 if(bleed||lp){g.save();g.translate(x,y);const layers=e.bleedTest||1;g.globalAlpha=bleed?.72:lp;for(let j=0;j<Math.min(5,layers);j++){const q=(now*1.15+j*.19)%1,xx=(j%2?1:-1)*(r*(.35+.14*j)),yy=-e.h*.24+q*e.h*.62;g.save();g.translate(xx,yy);g.rotate(j%2?.48:-.48);const grad=g.createLinearGradient(0,-10,0,10);grad.addColorStop(0,'#f81f5b00');grad.addColorStop(.55,'#bd1748');grad.addColorStop(1,'#ff93ad');g.fillStyle=grad;g.beginPath();g.moveTo(-3,8);g.quadraticCurveTo(-8,-1,0,-13);g.quadraticCurveTo(8,-1,3,8);g.closePath();g.fill();g.restore()}if(lp){g.globalAlpha=lp;for(let j=0;j<3;j++){let xx=(j-1)*11,yy=(j-1)*9;g.strokeStyle='#6e0a2b';g.lineWidth=5*lp+1;g.beginPath();g.moveTo(xx-r*.65,yy+15);g.quadraticCurveTo(xx,yy,xx+r*.65,yy-20);g.stroke();g.strokeStyle='#ff6b92';g.lineWidth=1.8*lp;g.stroke()}}g.restore();if(bleed&&typeof badges943!=='function'){g.font='900 15px system-ui';g.textAlign='center';g.strokeStyle='#250819';g.lineWidth=4;g.strokeText('流血 ×'+layers,x,e.y-e.h-30);g.fillStyle='#ff6488';g.fillText('流血 ×'+layers,x,e.y-e.h-30)}}g.restore()}
 function fresh(){`);
 
-return h;
+return (function(h){
+ const replace=(a,b)=>{if(h.includes(a))h=h.replace(a,b);else console.warn('performance patch skipped:',a.slice(0,80))};
+ replace("function resize(){",`let perfBudget942=3000000,perfPaint942=0,perfNext942=0,perfUi942=0,perfUiState942='',perfAvg942=0,perfBad942=0,perfGood942=0,perfResizeAt942=0;
+function perfVisible942(x,pad=330){return p?.act?.slot===3||!Number.isFinite(x)||x+pad>=cam&&x-pad<=cam+view35}
+function perfFx942(e){return !['contact20','death19','oboroHit101','foxSoftContact55'].includes(e.type)||perfVisible942(e.x,Math.max(330,(e.r||0)*3))}
+function perfTune942(now,ms,dt){if(screen!=='play'||document.hidden)return;perfAvg942=perfAvg942?perfAvg942*.92+ms*.08:ms;if(perfAvg942>15||dt>.026){perfBad942++;perfGood942=0}else{perfBad942=Math.max(0,perfBad942-1);perfGood942=perfAvg942<9&&dt<.020?perfGood942+1:0}if(now-perfResizeAt942<2500)return;const old=perfBudget942;if(perfBad942>35){perfBudget942=Math.max(1000000,Math.floor(perfBudget942*.78));perfBad942=0}else if(perfGood942>240&&perfBudget942<3000000){perfBudget942=Math.min(3000000,Math.floor(perfBudget942*1.15));perfGood942=0}if(old!==perfBudget942){perfResizeAt942=now;resize()}}
+function resize(){`);
+ replace("Math.sqrt(3000000/(w*h))","Math.sqrt(perfBudget942/(w*h))");
+ replace("cv.width=Math.round(w*d);cv.height=Math.round(h*d);","const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}");
+ replace(",target=es.filter(e=>!e.dead).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0],w=weapons[run.weapon];",",w=weapons[run.weapon];");
+ replace("const alive=enemies.filter(e=>!e.dead);\n if(actor.autoTarget66&&!actor.autoTarget66.dead&&alive.includes(actor.autoTarget66))return actor.autoTarget66;\n actor.autoTarget66=alive.sort((a,b)=>(Math.abs(a.x-actor.x)+Math.abs(a.y-actor.y)*1.5)-(Math.abs(b.x-actor.x)+Math.abs(b.y-actor.y)*1.5))[0]||null;return actor.autoTarget66","if(actor.autoTarget66&&!actor.autoTarget66.dead&&enemies.includes(actor.autoTarget66))return actor.autoTarget66;\n let best=null,bestD=Infinity;for(const e of enemies){if(e.dead)continue;const d=Math.abs(e.x-actor.x)+Math.abs(e.y-actor.y)*1.5;if(d<bestD){best=e;bestD=d}}actor.autoTarget66=best;return best");
+ replace("const hits=es.filter(e=>!e.dead).map(e=>({e,q:segmentEnemy934(oldX,oldY,dx,dy,e,s.orb?12:5)})).filter(h=>h.q!==null).sort((a,b)=>a.q-b.q);\n  if(hits.length){\n    const {e,q}=hits[0];","let e=null,q=Infinity;for(const foe of es){if(foe.dead)continue;const hit=segmentEnemy934(oldX,oldY,dx,dy,foe,s.orb?12:5);if(hit!==null&&hit<q){q=hit;e=foe}}\n  if(e){");
+ replace("for(let e of es)danger35(e);","for(let e of es)if(perfVisible942(e.x,400))danger35(e);");
+ replace("for(let e of es){if(e.elite&&!e.dead){glow(e.x,e.y-35,55,","for(let e of es){if(!perfVisible942(e.x,400))continue;if(e.elite&&!e.dead){glow(e.x,e.y-35,55,");
+ replace("for(let e of fx)if(backMagic88(e))drawFx(e);","for(let e of fx)if(perfFx942(e)&&backMagic88(e))drawFx(e);");
+ replace("for(let e of fx){\n if(e.type!=='night69'","for(let e of fx){\n if(!perfFx942(e))continue;\n if(e.type!=='night69'");
+ replace("for(let a of dust){g.globalAlpha=cl(a.life/.5,0,1);R(a.x,a.y,a.size,a.size,a.color)}g.globalAlpha=1;for(let a of nums)drawNumber83(a);","for(let a of dust){if(!perfVisible942(a.x,160))continue;g.globalAlpha=cl(a.life/.5,0,1);R(a.x,a.y,a.size,a.size,a.color)}g.globalAlpha=1;for(let a of nums)if(perfVisible942(a.x,220))drawNumber83(a);");
+ replace("for(let e of es)if(!e.dead||e.deathAge<.8)prev.set(e,{...e});","for(let e of es)if(!e.dead||e.deathAge<.8)prev.set(e,{x:e.x,kick41:e.kick41,clock41:e.clock41,drive41:e.drive41,dist41:e.dist41,deathAge:e.deathAge,state:e.state,timer:e.timer,hit:e.hit});");
+ replace("let b=old.prev.get(e);if(!b)return e;","let b=old.prev.get(e);if(!b||!perfVisible942(e.x,400))return e;");
+ replace("for(let j=0;j<(front?9:id===3?68:39);j++){","for(let j=0;j<(front?9:id===3?68:39)*(perfBudget942<2000000?.55:1);j++){");
+ replace("updateAttack45();syncResetCD50();hudCombat97();sample41(cl(acc/STEP,0,1));requestAnimationFrame(frame)",`const uiState=screen+':'+(run?.weapon??-1);if(now-perfUi942>=66||perfUiState942!==uiState){perfUi942=now;perfUiState942=uiState;updateAttack45();syncResetCD50();hudCombat97()}
+ const interval=screen==='play'?1000/60:1000/24;if(!perfNext942||now+1>=perfNext942){if(!perfNext942||now-perfNext942>interval*2)perfNext942=now+interval;else perfNext942+=interval;renderDt=perfPaint942?cl((now-perfPaint942)/1000,0,.08):STEP;perfPaint942=now;const paintStart=performance.now();sample41(cl(acc/STEP,0,1));perfTune942(now,performance.now()-paintStart,dt)}requestAnimationFrame(frame)`);
+ return h;
+})(h);
 };
 (async()=>{try{const r=await fetch("v59.html?balanceSource=942hp",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h=patch(await r.text());document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="測試版無法載入："+e.message;console.error(e)}})();
 </script></body></html>
