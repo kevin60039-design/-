@@ -93,5 +93,5 @@ function fresh(){`);
 
 return h;
 };
-(async()=>{try{const r=await fetch("v59.html?balanceSource=942hud",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h=patch(await r.text());document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="測試版無法載入："+e.message;console.error(e)}})();
+(async()=>{try{const r=await fetch("v59.html?balanceSource=942hp",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h=patch(await r.text());document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="測試版無法載入："+e.message;console.error(e)}})();
 </script></body></html>
