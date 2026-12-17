@@ -2379,7 +2379,7 @@ function enemy24(e){
 // No separate limb drawing for enemies, even during asset loading.
 function monster(e){
  if(artImages[e.kind==='boss'?'boss24':e.kind==='bow'?'mage24':e.kind==='heavy'?'heavy24':'beast24']){enemy24(e);return}
- if(!e.dead&&artImages.enemies)monsterArt(e);else if(!e.dead)foeRail944(e,e.x,e.y-(tracks41[e.kind]?.bar||e.h+10)+4)
+ if(!e.dead&&artImages.enemies)monsterArt(e)
 }
 function shard(x,y,ang,len,width,col){g.save();g.translate(x,y);g.rotate(ang);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.08,width*.7]],col);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.05,-width*.12]],'#f6dfff');g.restore()}
 function bolt(x,y,xx,yy,n,key,col,w){let pts=[[x,y]],dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy)||1;for(let j=1;j<n;j++){let f=j/n,k=(rand(j+key*13)-.5)*20;pts.push([x+dx*f-dy/l*k,y+dy*f+dx/l*k])}pts.push([xx,yy]);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],col,w);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],'#fff0ff',Math.max(.7,w*.28))}
@@ -3922,10 +3922,14 @@ function rail944(x,y,w,h,q,kind){
  g.restore()
 }
 function foeRail944(e,x,y){
- if(e.dead||!(e.max>0))return;
+ if(e.dead||!(e.hp>0)||!(e.max>0))return;
+ // Test the unclamped enemy anchor in the current camera, including ultimate zoom.
+ const m=g.getTransform(),px=m.a*x+m.e,py=m.d*(e.y-e.h*.5)+m.f;
+ const left=Math.max(0,ox),right=Math.min(cv.width,ox+scale*view35);
+ if(px<left||px>=right||py<Math.max(0,oy)||py>=Math.min(cv.height,oy+460*scale))return;
  const boss=e.kind==='boss',elite=e.elite&&!boss;
  const w=boss?142:elite?86:e.kind==='heavy'?70:58,h=boss?12:elite?10:8;
- const pad=w/2+(boss?18:9);x=cl(x,cam+pad,cam+view35-pad);
+ const pad=w/2+(boss?18:9);x=cl(x,(left-m.e)/m.a+pad,(right-m.e)/m.a-pad);
  rail944(x,y,w,h,e.hp/e.max,boss?'boss':elite?'elite':'mob');
  if(e.state==='wind'){
   g.save();g.font='900 16px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#381426';g.fillStyle='#fff2a6';
