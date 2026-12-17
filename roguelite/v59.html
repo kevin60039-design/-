@@ -96,7 +96,12 @@
 #right .ctrl.held,#right .ctrl:active{transform:scale(.93);filter:brightness(1.35)}
 @media(orientation:portrait){#identity{max-width:75vw}#portrait{width:58px;height:58px}#resources{top:103px;right:8px}#right{--skill97:clamp(42px,11.8vw,58px);--atk97:clamp(52px,14vw,70px);gap:5px;right:8px;bottom:24px}#left{left:8px;bottom:24px}#joystick{width:clamp(74px,23vw,105px)}#menu97{bottom:calc(24px + 2 * clamp(42px,11.8vw,58px) + 13px)}#menuToggle97{min-height:36px;padding:6px 10px}}
 @media(orientation:landscape) and (max-width:650px){#menu97{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 82px);left:39%}}
-</style></head><body><div id="game"><canvas id="canvas"></canvas><div id="hud"><div id="identity"><canvas id="portrait" width="240" height="240" aria-label="目前角色頭像"></canvas><div class="charinfo"><div class="brand">MISTWOOD / ABYSS</div><div class="charname">Melos <span>V9.42</span></div><div class="health"><i id="hp"></i><b id="hptext"></b></div><div class="energy"><i id="exbar"></i><b id="extext">EX READY</b></div><div class="stat" id="stats"></div></div></div><button id="stageHud" aria-label="開啟霧島行旅圖"><b id="stageName"></b><span id="stageInfo"></span></button><div class="rightHUD"><button class="smallBtn" id="mode">手動</button><button class="smallBtn" id="gear">裝備</button><button class="smallBtn" id="interact">村莊／E</button><button class="smallBtn" id="artBtn">美術</button><input id="artFile" type="file" accept=".json,application/json" hidden><input id="oboroMarkFile118" type="file" accept="image/png,.png" hidden><button class="smallBtn" id="pause">Ⅱ</button></div></div><div id="message"></div><div id="artStatus"></div><div id="resources"><span id="wallet"></span><span id="stars35"></span><canvas id="minimap" width="180" height="38" aria-label="關卡小地圖"></canvas></div><div id="hitHud"><span id="hitCount">0</span><i> HIT</i><b id="hitRank"></b></div><div id="controls"><div id="left"><div id="joystick" role="group" aria-label="虛擬移動搖桿"><div class="jring"></div><div class="jcross">◀　　▶</div><div id="knob"></div><span class="jlabel">MOVE</span></div></div><div id="right"><div class="stack"><button class="ctrl skill" data-key="skill1"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 22 4 18 17 30 13 12 30 16 20Z"/></svg><small id="s1">紫電突襲</small></button><button class="ctrl" data-key="roll"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 19 11 10 20 8 27 13 23 17 17 13 12 17 19 24 13 28 4 22Z"/></svg><small>翻滾</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill2"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28 8 11 16 24 20 3 25 23 30 13 28 28Z"/></svg><small id="s2">碎晶爆破</small></button><button class="ctrl" data-key="jump"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 16 23 16 23 29 9 29 9 16 3 16Z"/></svg><small>跳躍</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill3"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 24 4 27 7 8 27ZM8 29 28 11 30 14 13 31ZM1 18 16 3 19 6 4 21Z"/></svg><small id="s3">瞬影</small></button><button class="ctrl skill ultimate" data-key="skill4"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z"/></svg><small id="s4">天墜</small></button></div><button class="ctrl attack" data-key="attack" id="attack45" aria-label="普攻"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25 25 5 30 2 28 9 12 28 8 25ZM4 22 15 31 12 32 1 25Z"/></svg><small>普攻</small></button></div></div><div id="rotate">建議將手機轉為橫向</div><div id="trainingBar72" hidden><button class="smallBtn" id="trainWeapon71" aria-label="訓練場切換武器">切換武器</button><button class="smallBtn" id="resetCD50" aria-label="重置所有技能與翻滾冷卻">重置 CD</button></div><div id="overlay"></div></div><script>
+#identity .health{height:14px;background:#101829;border:2px solid #0d1326;box-shadow:0 0 0 1px #94cece,inset 0 1px 4px #020817;position:relative;border-radius:2px;transform:skewX(-12deg)}
+#identity .health i{background:linear-gradient(#d6fff7,#41f1c9 30%,#069589);transition:none}
+#identity .health::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#0a173980 calc(25% - 1px) 25%);pointer-events:none}
+#game.lowHP97 #identity .health{box-shadow:0 0 0 1px #ff968e,0 0 9px #ff335878}
+#game.lowHP97 #identity .health i{background:linear-gradient(#fff4d7,#ff654b 30%,#dd174b)}
+</style></head><body><div id="game"><canvas id="canvas"></canvas><div id="hud"><div id="identity"><canvas id="portrait" width="240" height="240" aria-label="目前角色頭像"></canvas><div class="charinfo"><div class="brand">MISTWOOD / ABYSS</div><div class="charname">Melos <span>V9.42</span></div><div class="health"><i id="hp"></i></div><div class="energy"><i id="exbar"></i><b id="extext">EX READY</b></div><div class="stat" id="stats"></div></div></div><button id="stageHud" aria-label="開啟霧島行旅圖"><b id="stageName"></b><span id="stageInfo"></span></button><div class="rightHUD"><button class="smallBtn" id="mode">手動</button><button class="smallBtn" id="gear">裝備</button><button class="smallBtn" id="interact">村莊／E</button><button class="smallBtn" id="artBtn">美術</button><input id="artFile" type="file" accept=".json,application/json" hidden><input id="oboroMarkFile118" type="file" accept="image/png,.png" hidden><button class="smallBtn" id="pause">Ⅱ</button></div></div><div id="message"></div><div id="artStatus"></div><div id="resources"><span id="wallet"></span><span id="stars35"></span><canvas id="minimap" width="180" height="38" aria-label="關卡小地圖"></canvas></div><div id="hitHud"><span id="hitCount">0</span><i> HIT</i><b id="hitRank"></b></div><div id="controls"><div id="left"><div id="joystick" role="group" aria-label="虛擬移動搖桿"><div class="jring"></div><div class="jcross">◀　　▶</div><div id="knob"></div><span class="jlabel">MOVE</span></div></div><div id="right"><div class="stack"><button class="ctrl skill" data-key="skill1"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 22 4 18 17 30 13 12 30 16 20Z"/></svg><small id="s1">紫電突襲</small></button><button class="ctrl" data-key="roll"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 19 11 10 20 8 27 13 23 17 17 13 12 17 19 24 13 28 4 22Z"/></svg><small>翻滾</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill2"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28 8 11 16 24 20 3 25 23 30 13 28 28Z"/></svg><small id="s2">碎晶爆破</small></button><button class="ctrl" data-key="jump"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 16 23 16 23 29 9 29 9 16 3 16Z"/></svg><small>跳躍</small></button></div><div class="stack"><button class="ctrl skill" data-key="skill3"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 24 4 27 7 8 27ZM8 29 28 11 30 14 13 31ZM1 18 16 3 19 6 4 21Z"/></svg><small id="s3">瞬影</small></button><button class="ctrl skill ultimate" data-key="skill4"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z"/></svg><small id="s4">天墜</small></button></div><button class="ctrl attack" data-key="attack" id="attack45" aria-label="普攻"><svg class="abilityGlyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25 25 5 30 2 28 9 12 28 8 25ZM4 22 15 31 12 32 1 25Z"/></svg><small>普攻</small></button></div></div><div id="rotate">建議將手機轉為橫向</div><div id="trainingBar72" hidden><button class="smallBtn" id="trainWeapon71" aria-label="訓練場切換武器">切換武器</button><button class="smallBtn" id="resetCD50" aria-label="重置所有技能與翻滾冷卻">重置 CD</button></div><div id="overlay"></div></div><script>
 (()=>{'use strict';
 // V9.34 — local procedural Foley and tonal cues. Independent of gameplay RNG.
 const mistSound=(()=>{
@@ -813,7 +818,7 @@ function setupMenu97(){
  toggle.onclick=()=>set(!menu.classList.contains('open97'));tray.addEventListener('click',e=>{if(e.target.closest('button'))set(false)});document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))set(false)});
 }
 function updateMap(){let c=$('minimap'),mg=c.getContext('2d');if(!mg||!p||!room)return;mg.clearRect(0,0,180,38);mg.fillStyle='#28223c';mg.fillRect(7,16,166,6);mg.fillStyle='#77638c';mg.fillRect(7+166*cl(cam/room.width,0,1),13,166*Math.min(1,view35/room.width),12);for(let e of es)if(!e.dead){mg.fillStyle=e.kind==='boss'?'#ffd19c':'#e688a8';mg.fillRect(7+166*e.x/room.width,11,e.kind==='boss'?5:3,16)}if(village)for(let n of npcs){mg.fillStyle='#bb91ed';mg.fillRect(7+166*n.x/room.width,12,3,14)}for(let s of room.stars||[])if(!s.taken){mg.fillStyle='#ffe27a';mg.fillRect(5+166*s.x/room.width,5,4,5)}if(room.exit||room.preview){mg.fillStyle='#8affcd';mg.fillRect(5+166*gateX40()/room.width,9,5,20)}mg.fillStyle='#fff1ce';mg.fillRect(5+166*p.x/room.width,8,5,22)}
-function hud(){syncResetCD50();$('artStatus').textContent='夜鳴特效 V6.9 '+(nightPack69?'已載入':'待匯入')+' ｜ 九尾幻斬 V6.4 '+(foxUltimateImage64?'已載入':'待匯入')+' ｜ 迴狐斬 V6.3 '+(foxCircleImage63?'24 格已載入':'待匯入')+' ｜ 狐月挑 V6.2 '+(foxRiseImage62?'24 格已載入':'待匯入')+' ｜ 狐火閃 V6.1 '+(foxDashImage61?'24 格已載入':'待匯入')+' ｜ 新繪狐靈 '+(foxPaintImage60?'已載入':'待匯入')+' ｜ V5.9 完整狐靈 '+(foxCompleteImage59?'已載入':'待匯入')+' ｜ 高幀狐火 '+(foxHDPack56?'192 格・邊緣修正':foxSoftImage55?'舊版 24 格・請匯入新版':'待匯入')+' ｜ 水墨特寫 '+(foxCutImage54?'已載入':'待匯入')+' ｜ 狐咬 '+(foxBitePack52?'已載入':'待匯入')+' ｜ 繪製特效 '+(foxVFXPack51?'已載入 120 格':'待匯入')+' ｜ 狐火四式 '+(foxPack44?'HD 已載入':'待匯入技能素材')+' ｜ 小狐狸・夜鳴 '+(lightPack43?'已載入':'待匯入')+' ｜ 緋月大太刀 '+(odachiHeavy34()?'第三段精修已載入':odachiWide33()?'請匯入 3.4 精修素材':katanaReady31()?'舊圖集・請匯入 3.3':'待匯入大太刀')+' ｜ 飛鏢 '+(dartFinal30()?'39 格精修動畫已載入':dartImage22?'請匯入 3.0 精修素材':'等待 HD 素材')+' ｜ '+runStatus87()+' ｜ '+artNotice;updatePortrait();let hp=p?Math.ceil(p.hp):0,max=p?p.max:100;$('hp').style.width=cl(hp/max*100,0,100)+'%';$('hptext').textContent=hp+' / '+max;let ult=skills[activeSkill43(3)],cd=p?.cd[3]||0,ex=cd>0?cl(1-cd/(ult[3]*(1-Math.min(55,stat('cool'))/100)),0,1):1;$('exbar').style.width=ex*100+'%';$('extext').textContent=cd>0?'EX '+Math.ceil(ex*100)+'%':'EX READY';$('stats').textContent=p?weapons[run.weapon].name+' · '+(village?'天賦 '+points()+' 點':trainingMode?'訓練模式 · 技能 4/4 · 可重置 CD':'藥水 '+run.potions):'';
+function hud(){syncResetCD50();$('artStatus').textContent='夜鳴特效 V6.9 '+(nightPack69?'已載入':'待匯入')+' ｜ 九尾幻斬 V6.4 '+(foxUltimateImage64?'已載入':'待匯入')+' ｜ 迴狐斬 V6.3 '+(foxCircleImage63?'24 格已載入':'待匯入')+' ｜ 狐月挑 V6.2 '+(foxRiseImage62?'24 格已載入':'待匯入')+' ｜ 狐火閃 V6.1 '+(foxDashImage61?'24 格已載入':'待匯入')+' ｜ 新繪狐靈 '+(foxPaintImage60?'已載入':'待匯入')+' ｜ V5.9 完整狐靈 '+(foxCompleteImage59?'已載入':'待匯入')+' ｜ 高幀狐火 '+(foxHDPack56?'192 格・邊緣修正':foxSoftImage55?'舊版 24 格・請匯入新版':'待匯入')+' ｜ 水墨特寫 '+(foxCutImage54?'已載入':'待匯入')+' ｜ 狐咬 '+(foxBitePack52?'已載入':'待匯入')+' ｜ 繪製特效 '+(foxVFXPack51?'已載入 120 格':'待匯入')+' ｜ 狐火四式 '+(foxPack44?'HD 已載入':'待匯入技能素材')+' ｜ 小狐狸・夜鳴 '+(lightPack43?'已載入':'待匯入')+' ｜ 緋月大太刀 '+(odachiHeavy34()?'第三段精修已載入':odachiWide33()?'請匯入 3.4 精修素材':katanaReady31()?'舊圖集・請匯入 3.3':'待匯入大太刀')+' ｜ 飛鏢 '+(dartFinal30()?'39 格精修動畫已載入':dartImage22?'請匯入 3.0 精修素材':'等待 HD 素材')+' ｜ '+runStatus87()+' ｜ '+artNotice;updatePortrait();let hp=p?Math.ceil(p.hp):0,max=p?p.max:100;$('hp').style.width=cl((p?.hp||0)/Math.max(1,max)*100,0,100)+'%';$('hp').parentElement.setAttribute('aria-label','生命值 '+Math.max(0,hp)+' / '+max);let ult=skills[activeSkill43(3)],cd=p?.cd[3]||0,ex=cd>0?cl(1-cd/(ult[3]*(1-Math.min(55,stat('cool'))/100)),0,1):1;$('exbar').style.width=ex*100+'%';$('extext').textContent=cd>0?'EX '+Math.ceil(ex*100)+'%':'EX READY';$('stats').textContent=p?weapons[run.weapon].name+' · '+(village?'天賦 '+points()+' 點':trainingMode?'訓練模式 · 技能 4/4 · 可重置 CD':'藥水 '+run.potions):'';
 let d=where40(),zone=zones40[region40(d)];
 $('stageHud').style.setProperty('--hue',d?zone.color:'#ffe1b6');
 $('stageName').textContent=d?zone.name+' · '+room.name:room.name;
@@ -2368,18 +2373,13 @@ function enemy24(e){
  g.save();g.translate(x+sway*e.face,y);
  drawPose(im,f,0,0,e.face,a.size,a.feet[f]/256,opacity);g.restore();
  if(e.dead)return;
- let width=boss?112:heavy?65:54,top=e.y-a.bar;
- R(x-width/2,top,width,6,'#211527');R(x-width/2+1,top+1,(width-2)*cl(e.hp/e.max,0,1),4,boss?'#dd88f4':'#ee7b91');
- if(wind){
-  g.font='900 15px system-ui';g.fillStyle='#ffe1a6';g.textAlign='center';g.fillText('!',x,top-5);
-  R(x-width/2,top+7,width*cl(1-e.timer/e.windDur,0,1),2,'#ffd984')
- }
+ foeRail944(e,x,e.y-a.bar+4);
 }
 
 // No separate limb drawing for enemies, even during asset loading.
 function monster(e){
  if(artImages[e.kind==='boss'?'boss24':e.kind==='bow'?'mage24':e.kind==='heavy'?'heavy24':'beast24']){enemy24(e);return}
- if(!e.dead&&artImages.enemies)monsterArt(e)
+ if(!e.dead&&artImages.enemies)monsterArt(e);else if(!e.dead)foeRail944(e,e.x,e.y-(tracks41[e.kind]?.bar||e.h+10)+4)
 }
 function shard(x,y,ang,len,width,col){g.save();g.translate(x,y);g.rotate(ang);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.08,width*.7]],col);P([[-len*.55,0],[len*.12,-width],[len*.5,0],[len*.05,-width*.12]],'#f6dfff');g.restore()}
 function bolt(x,y,xx,yy,n,key,col,w){let pts=[[x,y]],dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy)||1;for(let j=1;j<n;j++){let f=j/n,k=(rand(j+key*13)-.5)*20;pts.push([x+dx*f-dy/l*k,y+dy*f+dx/l*k])}pts.push([xx,yy]);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],col,w);for(let j=1;j<pts.length;j++)L(...pts[j-1],...pts[j],'#fff0ff',Math.max(.7,w*.28))}
@@ -2961,7 +2961,7 @@ function sign35(n,clock){
  R(-55,24,110,24,grad(-55,0,55,0,[[0,'#110e2400'],[.16,'#150c26ed'],[.84,'#150c26ed'],[1,'#110e2400']]));
  g.font='bold 14px system-ui';g.textAlign='center';g.fillStyle=tone;g.fillText(n.name,0,41);g.restore()
 }
-function monsterArt(e){let im=artImages.enemies,cell=im.naturalHeight,boss=e.kind==='boss',bow=e.kind==='bow',wind=e.state==='wind',moving=e.state==='chase',stride=moving?Math.sin(t*13+e.home):0,idx=e.hit>.025?3:boss?2:bow?1:0,size=boss?224:bow?150:160;g.save();g.translate(e.x,e.y);E(0,1,boss?35:22,5,'#0b071c9e');g.scale(e.face,1);g.drawImage(im,idx*cell,0,cell,cell,-size*.5,-size*.97,size,size);if(boss){g.save();g.globalCompositeOperation='lighter';glow(0,-size*.57,55,'#bd71f658');g.restore()}if(wind){glow(0,-size*.48,34,'#ff8b7b55');for(let j=0;j<3;j++){let a=t*3+j*T/3;shard(Math.cos(a)*28,-size*.6+Math.sin(a)*25,a,12,3,'#ffb29d')}}g.restore();let w=boss?112:50,y=e.y-size-7;R(e.x-w/2,y,w,6,'#211527');R(e.x-w/2+1,y+1,(w-2)*cl(e.hp/e.max,0,1),4,boss?'#dd88f4':'#ee7b91');if(wind){g.font='900 15px system-ui';g.fillStyle='#ffe1a6';g.textAlign='center';g.fillText('!',e.x,y-6)}if(boss){g.font='bold 12px system-ui';g.textAlign='center';g.fillStyle='#e9cfff';g.fillText(room.name,e.x,y-7)}}
+function monsterArt(e){let im=artImages.enemies,cell=im.naturalHeight,boss=e.kind==='boss',bow=e.kind==='bow',wind=e.state==='wind',moving=e.state==='chase',stride=moving?Math.sin(t*13+e.home):0,idx=e.hit>.025?3:boss?2:bow?1:0,size=boss?224:bow?150:160;g.save();g.translate(e.x,e.y);E(0,1,boss?35:22,5,'#0b071c9e');g.scale(e.face,1);g.drawImage(im,idx*cell,0,cell,cell,-size*.5,-size*.97,size,size);if(boss){g.save();g.globalCompositeOperation='lighter';glow(0,-size*.57,55,'#bd71f658');g.restore()}if(wind){glow(0,-size*.48,34,'#ff8b7b55');for(let j=0;j<3;j++){let a=t*3+j*T/3;shard(Math.cos(a)*28,-size*.6+Math.sin(a)*25,a,12,3,'#ffb29d')}}g.restore();let y=e.y-size-7;foeRail944(e,e.x,y);if(boss){g.font='bold 12px system-ui';g.textAlign='center';g.fillStyle='#e9cfff';g.fillText(room.name,e.x,y-7)}}
 function energyTexture(x,y,w,h,angle,alpha,flip=1){let im=artImages.crystal;g.save();g.translate(x,y);g.rotate(angle);g.scale(flip,1);g.globalCompositeOperation='lighter';g.globalAlpha=cl(alpha,0,1);g.drawImage(im,-w*.5,-h*.83,w,h);g.restore()}
 
 function textureFX(key,progress,x,y,size,alpha=1,dir=1,ax=.5,ay=.5){let im=artImages['fx_'+key];if(!im)return false;let cell=im.naturalHeight,q=cl(progress,0,1),u=q*3,i=Math.floor(u),frac=u-i;g.save();g.translate(x,y);g.scale(dir,1);g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalAlpha=cl(alpha*(1-frac),0,1);g.drawImage(im,i*cell,0,cell,cell,-size*ax,-size*ay,size,size);if(i<3&&frac>0){g.globalAlpha=cl(alpha*frac,0,1);g.drawImage(im,(i+1)*cell,0,cell,cell,-size*ax,-size*ay,size,size)}g.restore();return true}
@@ -3876,7 +3876,7 @@ function footX943(x,y,w){
   }))
  }
  let best=x,cost=Infinity;
- const half=w/2,blocks=footBlocks943.filter(b=>y+27>b.top&&y<b.bottom);
+ const half=w/2,blocks=footBlocks943.filter(b=>y+14>b.top&&y<b.bottom);
  for(const a of [x,...blocks.flatMap(b=>[b.l-half,b.r+half])]){
   const z=cl(a,half+4,view35-half-4);
   if(blocks.some(b=>z+half>b.l+.1&&z-half<b.r-.1))continue;
@@ -3884,26 +3884,65 @@ function footX943(x,y,w){
  }
  return cl(best,half+4,view35-half-4)
 }
+const lifePaint944={
+ hero:['#a2f5ea','#dcfff9','#44f5cf','#069f94'],
+ low:['#ffb39e','#fff4d7','#ff654b','#dd174b'],
+ mob:['#d89194','#ffd4bf','#ff7367','#c6254c'],
+ elite:['#ffd57a','#fff5cd','#ffac39','#e75017'],
+ boss:['#f6cc91','#ffe6ff','#da8bff','#8737db']
+};
+function rail944(x,y,w,h,q,kind){
+ const [rim,shine,mid,deep]=lifePaint944[kind],boss=kind==='boss',ornate=boss||kind==='elite';
+ const b=w/2,d=h/2;
+ g.save();g.translate(Math.round(x),Math.round(y));g.globalAlpha=1;
+ g.lineJoin='round';
+ function hex(u,v){
+  g.beginPath();g.moveTo(-u,0);g.lineTo(-u+v,-v);g.lineTo(u-v,-v);g.lineTo(u,0);g.lineTo(u-v,v);g.lineTo(-u+v,v);g.closePath()
+ }
+ hex(b+2,d+1);g.fillStyle='#111326';g.fill();g.strokeStyle='#090919';g.lineWidth=2;g.stroke();
+ g.lineWidth=1;g.strokeStyle=rim;g.stroke();
+ g.save();hex(b,d-1);g.clip();
+ const paint=g.createLinearGradient(0,1-d,0,d-1);
+ paint.addColorStop(0,shine);paint.addColorStop(.32,mid);paint.addColorStop(1,deep);
+ const end=-b+w*cl(q,0,1);
+ g.fillStyle=paint;g.fillRect(-b,-d,end+b,h);
+ if(q>0&&q<1){g.fillStyle=shine;g.fillRect(Math.max(-b,end-1.6),-d,Math.min(end+b,1.6),h)}
+ const count=boss?5:kind==='mob'?1:4;
+ for(let j=1;j<count;j++){const u=Math.round(w*(j/count-.5));g.fillStyle='#0c112994';g.fillRect(u,-d,1,h)}
+ g.restore();
+ if(ornate)for(const dir of [-1,1]){
+  g.save();g.scale(dir,1);g.translate(b+2,0);
+  if(boss)P([[-9,-d-1],[14,-d-5],[6,-1],[0,2]],'#f5ce8c');
+  const r=boss?7:5;
+  P([[0,-r],[r,0],[0,r],[-r,0]],'#130e24');
+  P([[0,1-r],[r-1,0],[0,r-1],[1-r,0]],rim);
+  P([[0,3-r],[r-3,0],[0,r-3],[3-r,0]],deep);
+  g.restore()
+ }
+ g.restore()
+}
+function foeRail944(e,x,y){
+ if(e.dead||!(e.max>0))return;
+ const boss=e.kind==='boss',elite=e.elite&&!boss;
+ const w=boss?142:elite?86:e.kind==='heavy'?70:58,h=boss?12:elite?10:8;
+ const pad=w/2+(boss?18:9);x=cl(x,cam+pad,cam+view35-pad);
+ rail944(x,y,w,h,e.hp/e.max,boss?'boss':elite?'elite':'mob');
+ if(e.state==='wind'){
+  g.save();g.font='900 16px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#381426';g.fillStyle='#fff2a6';
+  const tx=x-(e.elite||e.bleedTest||e.foxBurn94||e.oboroMark?w/2+6:0);
+  g.strokeText('!',tx,y-h/2-5);g.fillText('!',tx,y-h/2-5);
+  R(x-w/2,y+h/2+3,w*cl(1-e.timer/Math.max(.01,e.windDur||1),0,1),2,'#ffd978');g.restore()
+ }
+}
 function footHealth943(v,cinematic){
  if(!v||!(v.max>0)||cinematic>0)return;
- const hp=cl(Math.ceil(v.hp),0,v.max),q=cl(v.hp/v.max,0,1);
- const color=q<.3?'#ff5868':'#57efb0',label=hp+' / '+v.max;
- g.save();
- g.globalAlpha=1;g.font='800 16px system-ui,sans-serif';
- const w=Math.max(88,Math.ceil(g.measureText(label).width)+34);
- g.translate(Math.round(cam+footX943(v.x-cam,v.y+8,w)),Math.round(v.y+8));
- g.fillStyle='rgba(9,15,31,.90)';g.strokeStyle=q<.3?'#ec485b':'#50657b';g.lineWidth=1;
- g.beginPath();if(g.roundRect)g.roundRect(-w/2,0,w,27,7);else g.rect(-w/2,0,w,27);g.fill();g.stroke();
- g.fillStyle='#374154';g.fillRect(-w/2+7,22,w-14,3);
- g.fillStyle=color;g.fillRect(-w/2+7,22,(w-14)*q,3);
- g.save();g.translate(-w/2+13,11);g.beginPath();g.moveTo(0,6);g.bezierCurveTo(-13,-4,-4,-9,0,-4);g.bezierCurveTo(4,-9,13,-4,0,6);g.fill();g.restore();
- g.textAlign='center';g.textBaseline='middle';g.fillStyle=q<.3?'#ffacac':'#fff';
- g.fillText(label,8,11);g.restore()
+ const q=cl(v.hp/v.max,0,1),y=v.y+8;
+ rail944(cam+footX943(v.x-cam,y,86),y+6,80,10,q,q<.3?'low':'hero')
 }
 function draw(){g.setTransform(1,0,0,1,0,0);R(0,0,cv.width,cv.height,'#101827');g.setTransform(scale,0,0,scale,ox,oy);g.save();g.beginPath();g.rect(0,0,view35,460);g.clip();if(p&&room)cam+=(cl(p.x-view35*.43,0,Math.max(0,room.width-view35))-cam)*(1-Math.exp(-12*renderDt));const soulStage=stage77(p?.act);let cinematic=!reduced&&p?.act?.slot===3?Math.sin(Math.PI*cl(p.act.age/p.act.end,0,1)):0;const scenery=world40();if(scenery)backdrop40(scenery);else if(artImages.scenes)sceneArt();else if(village)villageBG();else bg();if(cinematic>0&&!soulStage)R(0,0,view35,460,'rgba(10,6,27,'+(cinematic*.46)+')');if(p&&room){g.save();if(cinematic>0){let z=p.act?.foxBurst91?1+foxClose91(p.act)*.66:soulStage?1+soulStage.zoom:1+(p.act?.skill==='starEX'&&p.act.age<p.act.hit?.52*Math.sin(Math.PI*p.act.age/p.act.hit):cinematic*(p.act?.skill==='foxEX'?.085:.13)),cx=cl(p.x-cam,Math.min(150,view35*.5),Math.max(view35-150,view35*.5));const cy=soulStage?p.y-43:260;g.translate(cx,cy);g.scale(z,z);g.translate(-cx,-cy)}g.translate(-cam+(reduced?0:Math.sin(t*68)*shake*13),reduced?0:Math.cos(t*59)*shake*9);if(scenery)ground40(scenery);else if(artImages.scenes)sceneTerrain();else if(village)villageTerrain();else terrain();if(village)portal40(npcs[4].x,1,'霧島行旅圖',true);
 else if(room.exit||room.preview)portal40(gateX40(),where40()+1,nextLabel40());
 if(soulStage)shade78(soulStage);for(let e of es)danger35(e);
- for(let e of es){if(e.elite&&!e.dead){glow(e.x,e.y-35,55,'#f4a24d44');g.font='bold 11px system-ui';g.textAlign='center';g.fillStyle='#ffcd82';g.fillText('◆ '+(room.eliteName||'精英'),e.x,e.y-(tracks41[e.kind]?.bar||e.h)-22)}monster(e);oboroMarkDraw(e);badges943(e);if(enemyArmor68(e)&&e.x>cam-70&&e.x<cam+view35+70)armorMark68(e.x,e.y,e.kind==='boss'?36:24);}goals35();let floorY=390;for(const [x,y,w] of room.platforms)if(p.x>x-13&&p.x<x+w+13&&p.y<=y+.5)floorY=Math.min(floorY,y);
+ for(let e of es){if(e.elite&&!e.dead){glow(e.x,e.y-35,55,'#f4a24d44');g.save();g.font='800 13px system-ui';g.textAlign='center';g.fillStyle='#ffda88';g.strokeStyle='#26122c';g.lineWidth=3;g.lineJoin='round';const name='◆ '+(room.eliteName||'精英'),by=e.y-(tracks41[e.kind]?.bar||e.h)-(e.oboroMark?97:e.foxBurn94||e.bleedTest?36:13);g.strokeText(name,e.x,by);g.fillText(name,e.x,by);g.restore()}monster(e);oboroMarkDraw(e);badges943(e);if(enemyArmor68(e)&&e.x>cam-70&&e.x<cam+view35+70)armorMark68(e.x,e.y,e.kind==='boss'?36:24);}goals35();let floorY=390;for(const [x,y,w] of room.platforms)if(p.x>x-13&&p.x<x+w+13&&p.y<=y+.5)floorY=Math.min(floorY,y);
  E(p.x,floorY+1,cl(23-(floorY-p.y)*.05,11,23),4.2,'#0b041ca3');slideTrail42(p);
  for(let e of fx)if(backMagic88(e))drawFx(e);
  castLight88(p);starIntro99(p);drawFoxBack57(p);drawFoxBurstDash91(p);if(p.act?.type==='basic')attackVFX20(p,p.act,true);if(p.act&&p.act.type!=='basic'&&p.act.skill!=='nightEX'&&p.act.skill!=='moonGuard'&&!STAR_IDS98.includes(p.act.skill)&&!FOX_IDS44.includes(p.act.skill)&&!(nightPack69&&NIGHT_IDS69.includes(p.act.skill))&&!foxImages44[p.act.skill]&&p.act.age<p.act.hit){let q=p.act.age/p.act.hit,k=skills[p.act.skill]?.[9];if(artImages.fx_orb){textureFX(k==='counter'?'counter':'orb',q*.25,p.x+p.face*12,p.y-50,48+q*66,.55+q*.3,p.face)}else{let rad=18+q*40;glow(p.x,p.y-37,rad,FOX_IDS44.includes(p.act.skill)?'#ad344655':'#cc75ff55');for(let j=0;j<5;j++){let an=j*T/5+t*2,xx=p.x+Math.cos(an)*rad,yy=p.y-38+Math.sin(an)*rad;shard(xx,yy,an,9+q*12,2,FOX_IDS44.includes(p.act.skill)?'#ffe3dc':'#e5a1ff');bolt(xx,yy,p.x,p.y-38,3,j,FOX_IDS44.includes(p.act.skill)?'#ab3446':'#bd6af2',1.5)}}}drawHeroFocus57(p);if(p.act?.type==='basic')attackVFX20(p,p.act,false);for(let s of shots){if(s.orb&&artImages.fx_orb){textureFX('orb',.34+(Math.sin(t*18)+1)*.12,s.x,s.y,95,1,sg(s.vx));}else projectile20(s)}
