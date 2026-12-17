@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語・玩法測試</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語・玩法測試</h1><p>正在載入原版高清美術與新版戰鬥規則…</p><p>測試存檔獨立，正式版不受影響。</p><a href="v59.html">返回原版</a></main><script>
+const patch=function(h){
+const one=(a,b)=>{if(!h.includes(a))throw Error('缺少原始碼定位：'+a.slice(0,80));h=h.replace(a,b)};
+const all=(a,b)=>{if(!h.includes(a))throw Error('缺少定位：'+a.slice(0,80));h=h.split(a).join(b)};
+all('mistwood-abyss-profile-v1','mistwood-abyss-profile-v942-balance-test');all('mistwood-abyss-mode-v1','mistwood-abyss-mode-v942-balance-test');
+one('迷霧深淵 V9.42</title>','迷霧深淵 V9.42 玩法測試</title>');
+one('ABYSS OF MIST · V9.42','ABYSS OF MIST · BALANCE TEST');
+one('&&(i===3||q>=i+1)?', '?');
+one("['聚能','cool',10]","['聚能','soul',10]");one("['秘術','cool',8]","['秘術','soul',8]");one("['流影','roll',25]","['流影','move',5]");one("['疾風連閃','roll',15]","['疾風連閃','move',3]");one("cool:'技能冷卻縮短 '","soul:'魂能獲取效率 +'");
+one("{id:'cool',name:'迅捷',desc:'冷卻縮短 ',base:8}","{id:'soul',name:'聚魂',desc:'魂能效率 +',base:8}");
+one("['cool','冷卻縮短','%'],","");one("['tempo','流光','每連擊 5 次，所有技能冷卻減少 1.5 秒'","['tempo','流光','每連擊 5 次額外獲得 2 魂能'");
+one('p.cd=p.cd.map(c=>Math.max(0,c-1.5*sig.tempo))','gainSoulTest(2*sig.tempo)');
+one('p.cd=p.cd.map(c=>Math.max(0,c-1));','');
+all("*(1-Math.min(55,stat('cool'))/100)",'');
+one("p.rollCd=.85*(1-talent('roll')/100)","p.rollCd=.85");
+one("紅色預警快滿時翻滾，技能冷卻減少 1 秒，3 秒內首擊加倍。","紅色預警快滿時翻滾，3 秒內首擊加倍。I 檢視裝備，ESC 關閉介面。");
+one("p.hp+p.max*.08*run.runes.echo","p.hp+p.max*.04*run.runes.echo");one("額外回復 8% 生命","額外回復 4% 生命");
+one("p.hp+p.max*.04*sig.spring","p.hp+p.max*.02*sig.spring");one("回復最大生命的 4%","回復最大生命的 2%");
+all("p.hp+p.max*.5","p.hp+p.max*.25");one("p.hp+actual*Math.min(25,stat('leech'))/100","p.hp+actual*Math.min(25,stat('leech'))/200");
+one("p.hp+talent('regen')*dt","p.hp+talent('regen')*dt*.5");one("p.hp+p.max*talent('recover')/100","p.hp+p.max*talent('recover')/200");
+one("恢復 50% 最大生命。","恢復 25% 最大生命。");one("p.max*.35))+' HP'","p.max*.25))+' HP'");one("'+35% HP'","'+25% HP'");
+one("const rarities=['普通','稀有','史詩','傳說'],rarityColors=['#c3d2dd','#77d6f8','#c8a6ff','#ffcf80'];","const rarities=['普通','稀有','史詩','傳說','惡鬼'],rarityColors=['#c3d2dd','#77d6f8','#c8a6ff','#ffcf80','#ff414b'];");
+one("q=v<.06?3:v<.25?2:v<.67?1:0","q=type==='weapon'&&v<.015?4:v<.06?3:v<.25?2:v<.67?1:0");
+one("return {type,index,q,level:depth,aff:a,name:","return {type,index,q,chaos:q===4?Array.from({length:4},()=>.35+random()*3.15):null,level:depth,aff:a,name:");
+one("let quality=[0,7,16,28][it.q]","let quality=[0,7,16,28,42][it.q]");
+one("function fresh(){","function fresh(){");one("p={x:90,y:390","p={soul:0,x:90,y:390");
+one("if(i>=0&&p.cd[i]>0)","if(i===3&&(p.soul||0)<100){if(!autoSource91)say('魂能不足',.8);return}if(i>=0&&i!==3&&p.cd[i]>0)");
+one("p.cd[i]=s[3];","if(i===3){p.soul=0;p.cd[i]=0}else p.cd[i]=s[3];");
+one("p.cd=[0,0,0,0];p.rollCd=0;hud()","p.cd=[0,0,0,0];p.soul=100;p.rollCd=0;hud()");
+one("let ult=skills[activeSkill43(3)],cd=p?.cd[3]||0,ex=cd>0?cl(1-cd/(ult[3]),0,1):1;","let ex=cl((p?.soul||0)/100,0,1);");
+one("cd>0?'EX '+Math.ceil(ex*100)+'%':'EX READY'","ex<1?'魂能 '+Math.floor(ex*100)+'/100':'奧義就緒'");
+one("if(label.parentElement)label.parentElement.classList.toggle('cooling',!id||n>0)","if(i===3){label.textContent=(p?.soul||0)>=100?'奧義就緒':Math.floor(p?.soul||0)+'%';label.parentElement.classList.toggle('soulReadyTest',(p?.soul||0)>=100);label.parentElement.classList.toggle('cooling',(p?.soul||0)<100)}else if(label.parentElement)label.parentElement.classList.toggle('cooling',!id||n>0)");
+one("(!id?100:cl(n/total*100,0,100))","(i===3?100-(p?.soul||0):!id?100:cl(n/total*100,0,100))");
+one("if(e.dead)return;const oboroBase=n;","if(e.dead)return;const sid=source?.skill;const slot=WEAPON_SKILLS43[source?.weapon??run.weapon]?.indexOf(sid)??-1;if(slot>=0&&!source?.bleedTest&&!source?.oboroBounce)n=Math.max(1,Math.round(n*qualityTest(run.gear,slot)));const oboroBase=n;");
+one("n=enemyDamage66(n,e);if(e.elite&&e.mod==='armored')n=Math.max(1,Math.round(n*.82));e.hp-=n;","n=source?.bleedTest?n:enemyDamage66(n,e);if(!source?.bleedTest&&e.elite&&e.mod==='armored')n=Math.max(1,Math.round(n*.82));e.hp-=n;");
+one("n=enemyDamage66(n,e);if(e.elite&&e.mod==='armored')","n=enemyDamage66(n,source?.skill==='nightEX'?{...e,armor:(e.armor||0)*.5}:e);if(e.elite&&e.mod==='armored')");
+one("let actual=Math.min(e.hp,n);e.hp-=n;","let actual=Math.min(e.hp,n);e.hp-=n;if(actual>0){if(source?.skill==='nightEX'){e.bleedHitsTest=(e.bleedHitsTest||0)+1;if(e.bleedHitsTest%3===0){e.bleedTest=Math.min(5,(e.bleedTest||0)+1);e.bleedTimeTest=5;e.bleedDamageTest=damageBase()*.1;e.bleedNextTest=e.bleedNextTest||1}}else if(!source?.oboroBounce&&slot!==3&&!ultimateActive92(p)){const a=p.act,amt=slot>=0?4:2,remaining=a?Math.max(0,8-(a.soulEarnedTest||0)):amt,gain=Math.min(remaining,amt);if(a)a.soulEarnedTest=(a.soulEarnedTest||0)+gain;gainSoulTest(gain)}}");
+one("run.kills++;if(sig.spring)","run.kills++;if(!source?.burn94&&!ultimateActive92(p))gainSoulTest(e.kind==='boss'?30:e.elite?15:5);if(sig.spring)");
+one("tickFoxBurn94(e,dt);if(e.dead)continue;","tickFoxBurn94(e,dt);tickBleedTest(e,dt);if(e.dead)continue;");
+one("monster(e);oboroMarkDraw(e);","monster(e);oboroMarkDraw(e);if(!e.dead&&e.bleedTest){g.save();g.font='bold 15px system-ui';g.textAlign='center';g.fillStyle='#ff526e';g.fillText('流血 ×'+e.bleedTest,e.x,e.y-e.h-30);g.restore()}");
+one("每段命中前或命中後血量低於 10%","無視 50% 防禦；每3次命中疊1層流血（最多5層，每秒每層10%攻擊、持續5秒）。每段命中前或命中後血量低於 10%");
+one("room=stage40(run.depth);Object.assign","room=stage40(run.depth);room.merchantTest=random()<.40?{kind:'shop',name:'流浪商人',x:Math.round(room.width*(.35+random()*.40))}:null;Object.assign");
+one("if(village)return nearNPC();","if(village)return nearNPC();if(room.merchantTest&&Math.abs(p.x-room.merchantTest.x)<105&&Math.abs(p.y-390)<90)return room.merchantTest;");
+one("({shop:villageShop,skills:skillBook","({shop:village?villageShop:shop,skills:skillBook");
+one("else if(room.exit||room.preview)portal40(gateX40(),where40()+1,nextLabel40());","else if(room.exit||room.preview)portal40(gateX40(),where40()+1,nextLabel40());if(room.merchantTest&&!village){sign35(room.merchantTest,t);g.save();g.font='bold 20px system-ui';g.textAlign='center';g.fillStyle='#ffe0a2';g.fillText('◆',room.merchantTest.x,365);g.restore()}");
+one("if(run.rewarded){shop();return}","if(run.rewarded){advance();return}");
+one("if(!run.rewardOptions){let b=pick(boonPool);run.rewardOptions=[{it:{type:'heal',name:'生命泉水'}},{it:rollGear('weapon',run.depth+1)},{it:rollGear('item',run.depth)},{it:{type:'gold',name:'金幣袋'},amount:25+run.depth*4},{it:{type:'boon',name:b[1]},boon:b}]}inventory('reward')","if(!run.rewardOptions)run.rewardOptions=makeAugTest();inventory('reward')");
+one("else equipGear(it,replaceSlot);shop()","else equipGear(it,replaceSlot);advance()");
+one("kind==='shop'?'第 '+(run.depth+1)+' 層　'+nextLabel40():'請選擇一項戰利品'","kind==='shop'?'離開商店':'請選擇一項增幅'");
+one("kind==='gear'?close:kind==='shop'?advance:()=>{}","kind==='gear'?close:kind==='shop'?close:()=>{}");
+all("重抽裝備與祝福","重抽增幅");all("五選一","三選一");all("戰利品","增幅");
+one("普通：奧義｜稀有：+技能1｜史詩：+技能2｜傳說：+技能3","全部品質可用四招｜品質影響技能倍率");
+one("selected===3?'所有品質均可使用':'需要 '+rarities[selected+1]+' 以上武器，裝備後自動開放'","'所有品質均可使用；品質影響傷害'");
+one("+' ｜ 冷卻 '+sk[3]+' 秒'","+(selected===3?' ｜ 魂能 100':' ｜ 冷卻 '+sk[3]+' 秒')");
+one("right.append(af);","right.append(af);if(it.type==='weapon'){const d=el('div','detailhint','技能品質倍率：'+(it.q===4?'???':Math.round(qualityTest(it,0)*100)+'%'));right.append(d);WEAPON_SKILLS43[it.index].forEach((id,i)=>{const k=skills[id],s=el('details','testSkill'),summary=el('summary','',k[0]+' · '+(it.q===4?'???':Math.round(qualityTest(it,i)*100)+'%'));s.append(summary,el('p','',it.q===4?'???':k[11]+(i===3?'｜消耗100魂能':'｜CD '+k[3]+'秒')));right.append(s)})}");
+one("right.append(name);","right.append(name);if(it.q===4){right.append(el('div','detailhint','惡鬼品質｜所有素質：???'),el('div','detailhint','技能1 ???｜技能2 ???｜技能3 ???｜奧義 ???'));if(kind==='gear')return;}");
+one("if(it.type==='weapon'||it.type==='item'){","if(it.q===4){right.append(el('div','detailhint','倍率獨立隨機，不可預覽。'))}else if(it.type==='weapon'||it.type==='item'){");
+one("if(it.type==='boon'){card.onclick","if(it.type==='boon'){card.style.setProperty('--rar',a.color||'#aaa');card.style.borderColor=a.color||'#aaa';card.onclick");
+one("if(kind==='reward'){let banner=el('div','rewardBanner','關卡完成  ◆  三選一｜選取後可預覽，不會立即領取');","if(kind==='reward'){let banner=el('div','rewardBanner','關卡完成  ◆  增幅三選一｜方向鍵預覽 · Z 確認');");
+one("setupMenu97();load40","installTestUI();setupMenu97();load40");
+one("function fresh(){",`function qualityTest(it,i){return it?.q===4?(it.chaos?.[i]??1):[1,1.25,1.55,1.9][it?.q??0]||1}
+function gainSoulTest(amount){if(p&&!village&&!ultimateActive92(p))p.soul=cl((p.soul||0)+amount*(1+stat('soul')/100),0,100)}
+function tickBleedTest(e,dt){if(!e.bleedTest)return;e.bleedTimeTest-=dt;e.bleedNextTest-=dt;if(e.bleedNextTest<=0&&e.bleedTimeTest>=-0.02){e.bleedNextTest+=1;hitEnemy(e,Math.max(1,Math.round(e.bleedDamageTest*e.bleedTest)),0,{burn94:true,bleedTest:true,weapon:1,kind:'bleed'})}if(e.bleedTimeTest<=0){e.bleedTest=0;e.bleedNextTest=0;e.bleedHitsTest=0}}
+function makeAugTest(){const pool=[['power','力量',8,16,25,'基礎攻擊'],['vital','生命',10,20,35,'最大生命'],['crit','會心',3,6,10,'暴擊率%'],['guard','守護',8,16,25,'減傷%'],['haste','疾風',5,10,15,'攻擊速度%'],['skill','秘術',5,10,18,'技能傷害%'],['soul','聚魂',10,20,35,'魂能獲取效率%']];return Array.from({length:3},()=>{const row=pool.splice(Math.floor(random()*pool.length),1)[0],v=random(),q=v<.12?2:v<.42?1:0,n=row[q+2],tier=['銀','金','彩'][q];return {it:{type:'boon',name:tier+'・'+row[1]},boon:[row[0],row[1],n,row[5]+' +'+n],color:['#c0c8d8','#ffd25e','#d494ff'][q]}})}
+function installTestUI(){const style=document.createElement('style');style.textContent='.stat,.brand,.smallBtn,.invmeta,.invlabel,.slotname,.slotfoot,.detailhint,.statpill,.comparehead,.comparrow,.action,.panel p,.skillcard small,.merchantCard small{font-size:clamp(14px,2.7vh,18px)!important;line-height:1.35}.detailtitle{font-size:22px!important}.testSkill{border:1px solid #776196;border-radius:7px;padding:9px;margin-top:7px;color:#f0dfff;font-size:16px}.testSkill summary{cursor:pointer;font-weight:bold}.boonTile{font-size:18px!important;min-height:75px}.soulReadyTest{outline:2px solid #ffd975;box-shadow:0 0 22px #d7a9ff!important}#right .ctrl small{font-size:12px!important}#right [data-key=skill4]{grid-area:1/4;align-self:end}#right .ctrl.attack{grid-area:2/4;width:var(--atk97);height:var(--atk97)}#right [data-key=skill4]{width:var(--atk97);height:var(--skill97)}.invbody{grid-template-columns:minmax(130px,1fr) minmax(210px,1.55fr)}@media(orientation:portrait){.invbody{display:block}.detail{margin-top:10px}}';document.head.append(style);const b=document.createElement('button');b.className='smallBtn';b.textContent='裝備 I';b.style.cssText='position:absolute;right:12px;top:65px;z-index:4;pointer-events:auto';b.onclick=()=>screen==='play'?gearPanel():close();$('game').append(b);window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='i'&&(screen==='play'||screen==='gear')){e.preventDefault();e.stopImmediatePropagation();screen==='gear'?close():gearPanel();return}if(k==='escape'&&['shop','gear','vshop','skills','talent','pause','reward'].includes(screen)){e.preventDefault();e.stopImmediatePropagation();close();return}if(!['shop','reward','gear','vshop'].includes(screen))return;const o=$('overlay'),cards=[...o.querySelectorAll(screen==='gear'?'.equippedGrid .slot':screen==='vshop'?'.merchantCard':'.slots .slot')];if(!cards.length)return;let idx=cards.findIndex(x=>x.classList.contains('selected'));if(['arrowright','arrowdown','arrowleft','arrowup'].includes(k)){e.preventDefault();e.stopImmediatePropagation();cards[(idx+(k==='arrowright'||k==='arrowdown'?1:-1)+cards.length)%cards.length].click()}else if(k==='z'||k==='enter'){e.preventDefault();e.stopImmediatePropagation();if(idx<0)cards[0].click();else if(!e.repeat)o.querySelector('.detail .confirm:not(:disabled)')?.click()}},true)}
+function fresh(){`);
+return h;
+};
+(async()=>{try{const r=await fetch("v59.html?balanceSource=942",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h=patch(await r.text());document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="測試版無法載入："+e.message;console.error(e)}})();
+</script></body></html>
