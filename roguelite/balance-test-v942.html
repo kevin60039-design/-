@@ -93,10 +93,10 @@ function fresh(){`);
 
 return (function(h){
  const replace=(a,b)=>{if(h.includes(a))h=h.replace(a,b);else console.warn('performance patch skipped:',a.slice(0,80))};
- replace("function resize(){",`let perfBudget942=3000000,perfPaint942=0,perfNext942=0,perfUi942=0,perfUiState942='',perfAvg942=0,perfBad942=0,perfGood942=0,perfResizeAt942=0;
+ replace("function resize(){",`let perfBudget942=3000000,perfPaint942=0,perfNext942=0,perfUi942=0,perfUiState942='',perfAvg942=0,perfBad942=0,perfGood942=0,perfResizeAt942=0,perfDirty942=false;
 function perfVisible942(x,pad=330){return p?.act?.slot===3||!Number.isFinite(x)||x+pad>=cam&&x-pad<=cam+view35}
 function perfFx942(e){return !['contact20','death19','oboroHit101','foxSoftContact55'].includes(e.type)||perfVisible942(e.x,Math.max(330,(e.r||0)*3))}
-function perfTune942(now,ms,dt){if(screen!=='play'||document.hidden)return;perfAvg942=perfAvg942?perfAvg942*.92+ms*.08:ms;if(perfAvg942>15||dt>.026){perfBad942++;perfGood942=0}else{perfBad942=Math.max(0,perfBad942-1);perfGood942=perfAvg942<9&&dt<.020?perfGood942+1:0}if(now-perfResizeAt942<2500)return;const old=perfBudget942;if(perfBad942>35){perfBudget942=Math.max(1000000,Math.floor(perfBudget942*.78));perfBad942=0}else if(perfGood942>240&&perfBudget942<3000000){perfBudget942=Math.min(3000000,Math.floor(perfBudget942*1.15));perfGood942=0}if(old!==perfBudget942){perfResizeAt942=now;resize()}}
+function perfTune942(now,ms,dt){if(screen!=='play'||document.hidden)return;perfAvg942=perfAvg942?perfAvg942*.92+ms*.08:ms;if(perfAvg942>15||dt>.026){perfBad942++;perfGood942=0}else{perfBad942=Math.max(0,perfBad942-1);perfGood942=perfAvg942<9&&dt<.020?perfGood942+1:0}if(now-perfResizeAt942<2500)return;const old=perfBudget942;if(perfBad942>35){perfBudget942=Math.max(1000000,Math.floor(perfBudget942*.78));perfBad942=0}else if(perfGood942>240&&perfBudget942<3000000){perfBudget942=Math.min(3000000,Math.floor(perfBudget942*1.15));perfGood942=0}if(old!==perfBudget942){perfResizeAt942=now;perfDirty942=true}}
 function resize(){`);
  replace("Math.sqrt(3000000/(w*h))","Math.sqrt(perfBudget942/(w*h))");
  replace("cv.width=Math.round(w*d);cv.height=Math.round(h*d);","const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}");
@@ -112,7 +112,7 @@ function resize(){`);
  replace("let b=old.prev.get(e);if(!b)return e;","let b=old.prev.get(e);if(!b||!perfVisible942(e.x,400))return e;");
  replace("for(let j=0;j<(front?9:id===3?68:39);j++){","for(let j=0;j<(front?9:id===3?68:39)*(perfBudget942<2000000?.55:1);j++){");
  replace("updateAttack45();syncResetCD50();hudCombat97();sample41(cl(acc/STEP,0,1));requestAnimationFrame(frame)",`const uiState=screen+':'+(run?.weapon??-1);if(now-perfUi942>=66||perfUiState942!==uiState){perfUi942=now;perfUiState942=uiState;updateAttack45();syncResetCD50();hudCombat97()}
- const interval=screen==='play'?1000/60:1000/24;if(!perfNext942||now+1>=perfNext942){if(!perfNext942||now-perfNext942>interval*2)perfNext942=now+interval;else perfNext942+=interval;renderDt=perfPaint942?cl((now-perfPaint942)/1000,0,.08):STEP;perfPaint942=now;const paintStart=performance.now();sample41(cl(acc/STEP,0,1));perfTune942(now,performance.now()-paintStart,dt)}requestAnimationFrame(frame)`);
+ const interval=screen==='play'?1000/60:1000/24;if(!perfNext942||now+1>=perfNext942){if(!perfNext942||now-perfNext942>interval*2)perfNext942=now+interval;else perfNext942+=interval;renderDt=perfPaint942?cl((now-perfPaint942)/1000,0,.08):STEP;perfPaint942=now;if(perfDirty942){perfDirty942=false;resize()}const paintStart=performance.now();sample41(cl(acc/STEP,0,1));perfTune942(now,performance.now()-paintStart,dt)}requestAnimationFrame(frame)`);
  return h;
 })(h);
 };
