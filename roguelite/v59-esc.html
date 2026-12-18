@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.70</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.70 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.71</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.71 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
 const patch=function(h){
 const one=(a,b)=>{if(!h.includes(a))throw Error('缺少原始碼定位：'+a.slice(0,80));h=h.replace(a,b)};
 const all=(a,b)=>{if(!h.includes(a))throw Error('缺少定位：'+a.slice(0,80));h=h.split(a).join(b)};
@@ -248,5 +248,10 @@ one("</style></head><body><div id=\"game\"><canvas id=\"canvas\"></canvas><div i
 one("<b id=\"extext\">EX READY</b></div>","<b id=\"extext\">EX READY</b></div><div id=\"hyakki970\" hidden></div>");
 one("四種武器奧義全程無敵且霸體。","奧義施放動作期間無敵且霸體；百鬼強化期間仍會受傷。");
 return h.replaceAll("V9.69","V9.70")};
-(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch970(patch969(patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text()))))))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
+const patch971=h=>{const one=(a,b)=>{if(!h.includes(a))throw Error("971 定位缺失："+a);h=h.replace(a,()=>b)};
+one("function gainSoulTest(amount){if(p&&!village&&!ultimateActive92(p))","function gainSoulTest(amount){if(p&&!village&&!ultimateActive92(p)&&!(p.hyakkiUntil970>t))");
+one("發動不造成傷害，不消耗破勢。","發動不造成傷害，不消耗破勢；百鬼生效期間無法獲得魂能。");
+one("label.textContent=(p?.soul||0)>=100?'奧義就緒':Math.floor(p?.soul||0)+'%';","label.textContent=hyakki970()?'魂能封鎖':(p?.soul||0)>=100?'奧義就緒':Math.floor(p?.soul||0)+'%';");
+return h.replaceAll("V9.70","V9.71")};
+(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch971(patch970(patch969(patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text())))))))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
 </script></body></html>
