@@ -338,10 +338,33 @@ function wideMoon964(a){
  one('g.translate(cl(a.x,cam+a.w/2+2,cam+view35-a.w/2-2),Math.max(a.h+52-camY950,a.y));g.scale(s,s);','g.translate(a.x,a.y);g.scale(s,s);');
  return h.replaceAll('V9.73','V9.74');
 }
+function patch975(h){
+ const one=(a,b)=>{if(!h.includes(a))throw Error('975 anchor missing '+a);h=h.replace(a,()=>b)};
+ one("seconds:20,haste:2.5,move:1.3,skill:2,steal:.2,taken:1.3,echo:.8","seconds:20,haste:2.5,move:.8,skill:1.5,steal:.2,taken:1.3,echo:.4,drain:.05");
+ one("攻速 +150%、移速 +30%、技能傷害 +100%、吸血 20%，受到的傷害 +30%。每次攻擊對每名命中的敵人額外追擊一次，造成該次直擊傷害的 80%。","攻速 +150%、移速 −20%、技能傷害 +50%、吸血 20%，受到的傷害 +30%。每次攻擊對每名命中的敵人額外追擊一次，造成該次直擊傷害的 40%。百鬼每秒扣除最大生命 5%，自扣血最低留 1 點生命。");
+
+ one("p.hyakkiUntil970=t+HYAKKI970.seconds;p.act.hitTimes=[]", "p.hyakkiUntil970=t+HYAKKI970.seconds;p.hyakkiNext975=t+1;p.act.hitTimes=[]");
+ one("function simulate41(dt){if(screen!=='play'||!p)return;t+=dt;stageTime+=dt;", "function simulate41(dt){if(screen!=='play'||!p)return;t+=dt;tickHyakki975();stageTime+=dt;");
+ one("function hyakki970(){", `function tickHyakki975(){
+ if(!p.hyakkiNext975||village||p.hp<=0)return;
+ const until=p.hyakkiUntil970,limit=Math.min(t,until)+1e-7;
+ while(p.hyakkiNext975<=limit){
+  p.hyakkiNext975+=1;
+  const loss=Math.min(p.max*HYAKKI970.drain,Math.max(0,p.hp-1));
+  if(loss>0){
+   p.hp-=loss;
+   if(loss>=1)damage83(p.x,p.y-91,Math.round(loss),null);
+  }
+ }
+ if(p.hyakkiNext975>until+1e-7)p.hyakkiNext975=0;
+}
+function hyakki970(){`);
+ return h.replaceAll('V9.74','V9.75');
+}
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope) self.onmessage=async e=>{
  try{
   const response=await fetch(e.data,{cache:'no-cache'});
   if(!response.ok)throw Error("遊戲資源無法載入 "+response.status);
-  self.postMessage({html:patch974(patch973(apply972(await response.text())))});
+  self.postMessage({html:patch975(patch974(patch973(apply972(await response.text()))))});
  }catch(e){self.postMessage({error:e.message})}
 };
