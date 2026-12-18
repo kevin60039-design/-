@@ -277,10 +277,17 @@ one("wrap35(rand(k)*490+(id===2","wrap35(seedY*490+(id===2");
 return h.replaceAll("V9.71","V9.72")};
 
 function apply972(html){return patch972(patch971(patch970(patch969(patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(html))))))))))))))))}
+function patch973(h){
+ const one=(a,b)=>{if(!h.includes(a))throw Error('973 anchor missing '+a);h=h.replace(a,()=>b)};
+ one("name:'朧羽',d:23,r:700,", "name:'朧羽',d:23,r:550,");
+ one("射程 700，飛鏢出手後短距離追敵。", "普攻射程 550，飛鏢出手後短距離追敵。");
+ one("range=s?s[6]:w.r*(1+bonus46('area')/100)", "range=s?s[6]:a.weapon===3?w.r:w.r*(1+bonus46('area')/100)");
+ return h.replaceAll('V9.72','V9.73');
+}
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope) self.onmessage=async e=>{
  try{
   const response=await fetch(e.data,{cache:'no-cache'});
   if(!response.ok)throw Error("遊戲資源無法載入 "+response.status);
-  self.postMessage({html:apply972(await response.text())});
+  self.postMessage({html:patch973(apply972(await response.text()))});
  }catch(e){self.postMessage({error:e.message})}
 };
