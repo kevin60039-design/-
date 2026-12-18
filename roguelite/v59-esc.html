@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="迷霧深淵"><link rel="apple-touch-icon" href="../icon-192.png"><title>霧島物語：迷霧深淵 V9.79</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="迷霧深淵"><link rel="apple-touch-icon" href="../icon-192.png"><title>霧島物語：迷霧深淵 V9.80</title>
 <style>html,body{margin:0;min-height:100%;background:#101827;color:#e9eaf0;font:16px system-ui}main{margin:20vh auto;padding:24px;max-width:460px}h1{font-size:24px}p{color:#c5ccda}</style></head>
 <body><main><h1>霧島物語：迷霧深淵</h1><p id="launch972" role="status">載入戰場中⋯⋯</p></main>
 <script>
 (async()=>{
 const src=new URL('./v59.html?build=943',location.href).href;
-const workerURL='./loader972.js?build=979';
+const workerURL='./loader972.js?build=980';
 const fallback=async()=>{
  await new Promise((ok,no)=>{const s=document.createElement('script');s.src=workerURL;s.onload=ok;s.onerror=()=>no(Error('遊戲啟動器無法載入'));document.head.append(s)});
  const r=await fetch(src,{cache:'no-cache'});if(!r.ok)throw Error('遊戲資源無法載入 '+r.status);
