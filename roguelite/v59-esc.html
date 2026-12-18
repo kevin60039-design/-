@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.67</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.67 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.68</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.68 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
 const patch=function(h){
 const one=(a,b)=>{if(!h.includes(a))throw Error('缺少原始碼定位：'+a.slice(0,80));h=h.replace(a,b)};
 const all=(a,b)=>{if(!h.includes(a))throw Error('缺少定位：'+a.slice(0,80));h=h.split(a).join(b)};
@@ -192,5 +192,13 @@ one("</head>","<style>#poise967{width:max-content;min-height:17px;margin-top:3px
 one("function hudCombat97(){updateMap();paint46();syncPotion945();","function hudCombat97(){poiseHud967();updateMap();paint46();syncPotion945();");
 one("function hud(){paint46();","function hud(){poiseHud967();paint46();");
 return h.replaceAll("V9.66","V9.67")};
-(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text())))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
+const patch968=h=>{const one=(a,b)=>{if(!h.includes(a))throw Error("968 定位缺失："+a);h=h.replace(a,()=>b)};
+one("if(a.poiseEmpowered967)return s.skill!=='moonEX'||s.poiseUlt967?2:0;","if(a.poiseEmpowered967)return 2;");
+one("const victims=es.filter(oboroOnscreen101),finisher=poiseUltTarget967(victims);","const victims=es.filter(oboroOnscreen101);");
+one(",poiseUlt967:e===finisher","");
+const start=h.indexOf("function poiseUltTarget967("),end=h.indexOf("function poiseHud967(",start);if(start<0||end<start)throw Error("968 舊目標定位缺失");h=h.slice(0,start)+h.slice(end);
+one("整招增傷 30%；天斷只強化一個目標，優先首領。","整招增傷 30%，天斷也套用所有命中的目標。");
+one("僅對一名敵人增傷 30%，優先首領。","對所有命中的敵人增傷 30%。");
+return h.replaceAll("V9.67","V9.68")};
+(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text()))))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
 </script></body></html>
