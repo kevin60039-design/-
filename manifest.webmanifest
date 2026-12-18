@@ -2,7 +2,7 @@
   "id": "./",
   "name": "霧島物語 Mistwood Tales",
   "short_name": "霧島物語",
-  "start_url": "./",
+  "start_url": "./roguelite/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#edf3e8",
