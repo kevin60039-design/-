@@ -284,10 +284,64 @@ function patch973(h){
  one("range=s?s[6]:w.r*(1+bonus46('area')/100)", "range=s?s[6]:a.weapon===3?w.r:w.r*(1+bonus46('area')/100)");
  return h.replaceAll('V9.72','V9.73');
 }
+function patch974(h){
+ const one=(a,b)=>{if(!h.includes(a))throw Error('974 anchor missing '+a);h=h.replace(a,()=>b)};
+ one('seconds:7,boost:3,basics:','seconds:1.5,boost:3,basics:');
+ one('最多 3 層，持續 7 秒。','最多 3 層，每次普攻命中獲得一層時都把持續時間刷新為 1.5 秒。');
+ one('三次普攻命中疊滿。下一個命中的小技能 +200%，百鬼不消耗破勢。','每次普攻命中刷新 1.5 秒。三層時下一個命中的小技能 +200%，百鬼不消耗破勢。');
+ one('橫揮一道赤墨巨斬，出刀後短暫時停定格。','橫揮一道赤墨巨斬，刀光掃過的範圍都會造成傷害；每名敵人只結算一次。出刀後短暫時停定格。');
+ one("if(a.skill==='moonEX')return;\nlet from=p.x", "if(a.skill==='moonEX')return;\nif(a.skill==='moonFall'){a.pogunDamage974=n;return}\nlet from=p.x");
+ one('edge950(a);attack(a)}if(a.foxPlan)', 'edge950(a);attack(a)}if(a.skill===\'moonFall\')tickPogun974(a);if(a.foxPlan)');
+ const l=h.indexOf('function wideMoon964(a){'),r=h.indexOf('function swordLight964(v){',l);
+ if(l<0||r<=l)throw Error('974: slash render anchor missing');
+ h=h.slice(0,l)+`// One source of truth for the moving red-ink blade and damage bounds.
+function pogunShape974(a){
+ const age=(a.age-a.hit)*(a.haste970||1);
+ if(age<-.016)return null;
+ const q=cl((age+.016)/.14,0,1),u=cl((age-.16)/.23,0,1),v=1-(1-q)**2;
+ if(v<=u)return null;
+ const origin=a.pogunOrigin974??{x:p.x,y:p.y-56,d:Math.max(420,view35*1.23)};
+ const d=origin.d,x0=d*(u-.33),x1=d*(v-.33),face=a.face||1,hh=132*(1-.49*u);
+ const tx0=origin.x+x0*face,tx1=origin.x+x1*face;
+ return {origin,u,v,face,x:(x0+x1)*.5,w:x1-x0,hh,worldL:Math.min(tx0,tx1),worldR:Math.max(tx0,tx1)};
+}
+function tickPogun974(a){
+ if((a.age-a.hit)*(a.haste970||1)<-.016)return;
+ a.pogunOrigin974??={x:p.x,y:p.y-56,d:Math.max(420,view35*1.23)};
+ if(a.pogunDamage974===undefined)return;
+ const q=pogunShape974(a);if(!q)return;
+ const seen=a.pogunTargets974??=new WeakSet(),y=q.origin.y,h=q.hh*.5;
+ for(const e of es){
+  if(e.dead||seen.has(e)||!rectEnemy934(e,q.worldL,y-h,q.worldR,y+h))continue;
+  seen.add(e);hitEnemy(e,a.pogunDamage974,q.face,{weapon:2,kind:'crystal',combo:a.combo,skill:a.skill});
+ }
+}
+function wideMoon964(a){
+ const q=pogunShape974(a);if(!q)return;
+ g.save();g.translate(q.origin.x,q.origin.y);g.scale(q.face,1);
+ inkSlice963(2,q.u,q.v,q.x,0,q.w,q.hh,0);
+ inkSlice963(2,q.u,q.v,q.x,0,q.w,q.hh*.49,0);
+ g.restore()
+}
+`+h.slice(r);
+
+ one('function statusHit943(e,n,bleed){', 'function damageHead974(e){return e.y-Math.max(e.h+15,(tracks41[e.kind]?.bar||0)+11)}\nfunction statusHit943(e,n,bleed){');
+ one("damage83(e.x,e.y-Math.max(e.h+15,(tracks41[e.kind]?.bar||0)+11)-24,n,{kind:bleed?'bleed':'burn'})", "damage83(e.x,damageHead974(e),n,{kind:bleed?'bleed':'burn'})");
+ one("damage83(e.x,e.y-Math.max(e.h+15,(tracks41[e.kind]?.bar||0)+11)-40,extra", "damage83(e.x,damageHead974(e),extra");
+ one("damage83(e.x,e.y-Math.max(e.h+15,(tracks41[e.kind]?.bar||0)+11)-(e.bleedTest||e.foxBurn94?24:0),n,source", "damage83(impactX,damageHead974(e),n,source");
+ const q=h.indexOf(' const w=Math.max(crit?98:0,units*size/24'),end=h.indexOf('function drawNumber83(a){',q);
+ if(q<0||end<=q)throw Error('974: damage label layout anchor missing');
+ h=h.slice(0,q)+` const life=dot?.91:crit?.86:big?.73:.62;
+ nums.push({x,y,n:str,ink:kind,dot,size,life,total:life,big})
+}
+`+h.slice(end);
+ one('g.translate(cl(a.x,cam+a.w/2+2,cam+view35-a.w/2-2),Math.max(a.h+52-camY950,a.y));g.scale(s,s);','g.translate(a.x,a.y);g.scale(s,s);');
+ return h.replaceAll('V9.73','V9.74');
+}
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope) self.onmessage=async e=>{
  try{
   const response=await fetch(e.data,{cache:'no-cache'});
   if(!response.ok)throw Error("遊戲資源無法載入 "+response.status);
-  self.postMessage({html:patch973(apply972(await response.text()))});
+  self.postMessage({html:patch974(patch973(apply972(await response.text())))});
  }catch(e){self.postMessage({error:e.message})}
 };
