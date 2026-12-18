@@ -366,7 +366,24 @@ function patch976(h){
  one("Array.isArray(it.chaos)?'倍率已固定':'購買後，各技能倍率獨立抽取 0%～300%'", "Array.isArray(it.chaos)?'倍率已固定':it.type==='weapon'&&it.index===2?'購買後，三個小技能的倍率各自抽取 0%～300%':'購買後，各技能倍率獨立抽取 0%～300%'");
  one("const d=el('div','detailhint','技能品質倍率：'+(it.q===4?(Array.isArray(it.chaos)?'各招獨立'", "const d=el('div','detailhint',(it.index===2?'小技能品質倍率：':'技能品質倍率：')+(it.q===4?(Array.isArray(it.chaos)?(it.index===2?'三個小技能各自獨立':'各招獨立')");
  one("summary=el('summary','',k[0]+' · '+(it.q===4&&!Array.isArray(it.chaos)?'購買後揭曉':Math.round(qualityTest(it,i)*100)+'%'))", "summary=el('summary','',id==='moonEX'?k[0]:k[0]+' · '+(it.q===4&&!Array.isArray(it.chaos)?'購買後揭曉':Math.round(qualityTest(it,i)*100)+'%'))");
- return h.replaceAll('V9.75','V9.76');
+ return patch977(h.replaceAll('V9.75','V9.76'));
+}
+function patch977(h){
+ const one=(x,y)=>{if(!h.includes(x))throw Error('977 '+x.slice(0,40));h=h.replace(x,()=>y)};
+ one("const age=a.age-at;","const age=(a.age-at)*(a.haste970||1);");
+ one("const alpha=easing965(cl(left/.30,0,1)),w=view35;","const w=view35;");
+ one("y=176,d=Math.min(242","y=176+135*(1-rise)**2,d=Math.min(242");
+ one(" // Fade the intact blood moon and color grade together.\n g.save();g.globalAlpha*=alpha;g.drawImage(bloodPlate965,cam,-camY950,w,460);g.restore()","\n g.save();g.translate(cam,-camY950);\n if(left<.39){\n  const k=easing965(left/.39);\n  g.beginPath();\n  for(let y=0;y<460;y+=4){\n   const span=k*w/2+Math.sin(k*Math.PI)*(13*Math.sin(y*.38)+7*Math.sin(y*1.91)+Math.abs(y-176)*.19);\n   if(span>0)g.rect(w/2-span,y,2*span,4);\n  }\n  g.clip()\n }\n g.drawImage(bloodPlate965,0,0,w,460);\n if(!reduced){\n  for(let i=0;i<2;i++){\n   const u=(age*.42+i*.5)%1;\n   brush977(u,w/2+(i?-1:1)*(Math.min(w*.29,121)+74+28*u),282-i*158-u*58,136,28,-.17)\n  }\n }\n g.restore()");
+ one("a.echoTargets970.add(e);","a.echoTargets970.add(e);");
+ one("const extra=Math.round(n*HYAKKI970.echo);","const extra=Math.round(n*HYAKKI970.echo);\n   if(extra>0){\n    const list=p.inkEcho977??=[];\n    if(list.length>=40)list.shift();\n    list.push({x:e.x,y:(damageHead974(e)+e.y)/2,at:t,dir:a.face||1})\n   }");
+ one("function wideMoon964(a){","\nconst ink977=new Image();ink977.src='./hiyue961/ink977.webp';\nfunction brush977(u,x,y,w,h,r){\n if(!(u>=0&&u<1&&ink977.naturalWidth&&w>0))return;\n const i=Math.floor(u*24),row=i>>2;\n g.save();g.translate(x,y);g.rotate(r);\n g.drawImage(ink977,256*(i%4)+2,256*row+3,252,250,-w*.5,-h*([142,139,140,137,137,138][row]-3)/250,w,h);\n g.restore()\n}\nfunction wideMoon964(a){");
+ one(" inkSlice963(2,q.u,q.v,q.x,0,q.w,q.hh*.49,0);"," const u=((a.age-a.hit)*(a.haste970||1)+.016)/.406;\n brush977(u,q.x,0,q.w,q.hh,0);");
+ one(" if(a.skill==='moonFall'){wideMoon964(a);return}"," if(a.skill==='moonFall'){redArc963(v);wideMoon964(a);return}");
+ one("const a=v.act;if(a?.weapon!==2||!hits961[a.skill])return;","if(v.inkEcho977?.length){\n  const list=v.inkEcho977;\n  for(let i=list.length-1;i>=0;i--){\n   const e=list[i],u=(t-e.at)/.28;\n   if(u>=1||u<0){list.splice(i,1);continue}\n   brush977(.2+.8*u,e.x,e.y,127,83,-1.07*e.dir)\n  }\n }\n const a=v.act;if(a?.weapon!==2||!hits961[a.skill])return;");
+ one("t=a.age-a.hitTimes[i],start=","t=(a.age-a.hitTimes[i])*(a.haste970||1),start=");
+ one("  g.save();g.translate(tipX,tipY);g.rotate(tilt);","  const slam=a.skill==='moonGuard'&&i===1;\n  g.save();g.translate(tipX,slam?Math.min(-9,tipY):tipY);g.rotate(slam?.012:tilt);\n  if(slam&&t>=0)brush977(t/life,20,-31,108,85,-1.16);\n  const u=(t-before)/(life-before),power=a.poiseEmpowered967?1.45:1;\n  brush977(u,startX+length*end*.5,0,length*end,h*1.65*power,0);");
+ one("if(katanaReady31()){if(back&&c===2&&before&&pre>.45&&pre<.86)light20(0,-24,25,pal,Math.sin((pre-.45)/.41*Math.PI)*.25,.75);g.restore();return}","if(katanaReady31()){\n  if(!back&&pre>.8)brush977(before?(pre-.8)*1.45:.29+.71*post,66,c===1?-7:1,c===2?189:156,c===2?109:76,[.18,-.69,.87][c]);\n  g.restore();return\n }");
+ return h.replaceAll('V9.76','V9.77');
 }
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope) self.onmessage=async e=>{
  try{
