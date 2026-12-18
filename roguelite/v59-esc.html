@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.68</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.68 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霧島物語：迷霧深淵 V9.69</title><style>body{margin:0;background:#18162c;color:#f3eaff;font:18px system-ui;display:grid;place-items:center;min-height:100vh}main{max-width:36em;padding:24px}a{color:#d9bfff}</style></head><body><main id="loading"><h1>霧島物語：迷霧深淵</h1><p>正在載入 V9.69 完整戰鬥系統…</p><p>原有遊戲進度會保留。</p><a href="v59.html">返回原始版本</a></main><script>
 const patch=function(h){
 const one=(a,b)=>{if(!h.includes(a))throw Error('缺少原始碼定位：'+a.slice(0,80));h=h.replace(a,b)};
 const all=(a,b)=>{if(!h.includes(a))throw Error('缺少定位：'+a.slice(0,80));h=h.split(a).join(b)};
@@ -200,5 +200,18 @@ const start=h.indexOf("function poiseUltTarget967("),end=h.indexOf("function poi
 one("整招增傷 30%；天斷只強化一個目標，優先首領。","整招增傷 30%，天斷也套用所有命中的目標。");
 one("僅對一名敵人增傷 30%，優先首領。","對所有命中的敵人增傷 30%。");
 return h.replaceAll("V9.67","V9.68")};
-(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text()))))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
+const patch969=h=>{const one=(a,b)=>{if(!h.includes(a))throw Error("969 定位缺失："+a);h=h.replace(a,()=>b)};
+one("seconds:7,boost:1.30,basics:","seconds:7,boost:3,ultimateBoost:5.5,basics:");
+one("  if(s.skill==='moonGuard')return 1;\n","");
+one("n=Math.round(n*POISE966.boost);","n=Math.round(n*(sid==='moonEX'?POISE966.ultimateBoost:POISE966.boost));");
+one("'破勢 +30%','#ffbb91'","a.skill==='moonEX'?'破勢 +450%':'破勢 +200%','#ffbb91'");
+one("每段普攻與未強化的逆月，每段命中疊 1 層（同段打中多個敵人也只算 1 層）。最多 3 層，持續 7 秒。滿層後下一個命中的技能消耗破勢，整招增傷 30%，天斷也套用所有命中的目標。","普攻命中才疊 1 層，同一刀掃中多個敵人也只算一次。最多 3 層，持續 7 秒。滿層後下一個命中的小技能整招增傷 200%；若用天斷，所有命中目標增傷 450%。");
+one("緋月破勢滿層時，命中消耗破勢，整招增傷 30%。","緋月破勢滿層時，命中消耗破勢，整招增傷 200%。");
+one("緋月破勢滿層時，命中消耗破勢，整招增傷 30%。","緋月破勢滿層時，命中消耗破勢，整招增傷 200%。");
+one("未強化時每段命中各為緋月疊 1 層破勢。","緋月破勢滿層時，命中消耗破勢，兩段傷害皆增加 200%。逆月不累積破勢。");
+one("對所有命中的敵人增傷 30%。","對所有命中的敵人增傷 450%。");
+one("普攻與未強化的逆月命中讓緋月累積破勢，滿層後增強下一個命中的技能。","普攻命中三次即可蓄滿破勢，強化下一個命中的技能。");
+one("破勢滿層後，下一個命中的技能增傷 30%","三次普攻命中疊滿。下一個命中的小技能 +200%，奧義 +450%。");
+return h.replaceAll("V9.68","V9.69")};
+(async()=>{try{const r=await fetch("v59.html?build=943",{cache:"no-cache"});if(!r.ok)throw Error("原版載入失敗 "+r.status);const h =patch969(patch968(patch967(patch966(patch965(patch964(patch963(patch951(patch950(patch948(patch947(patch946(patch945(await r.text())))))))))))));document.open();document.write(h);document.close()}catch(e){document.querySelector("#loading p").textContent="遊戲載入失敗："+e.message;console.error(e)}})();
 </script></body></html>
