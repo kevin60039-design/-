@@ -4,24 +4,24 @@
 <body><main><h1>霧島物語：迷霧深淵</h1><p id="launch972" role="status">載入戰場中⋯⋯</p></main>
 <script>
 (async()=>{
-const src=new URL('./v59.html?build=943',location.href).href;
-const workerURL='./loader972.js?build=983';
-const fallback=async()=>{
- await new Promise((ok,no)=>{const s=document.createElement('script');s.src=workerURL;s.onload=ok;s.onerror=()=>no(Error('遊戲啟動器無法載入'));document.head.append(s)});
- const r=await fetch(src,{cache:'no-cache'});if(!r.ok)throw Error('遊戲資源無法載入 '+r.status);
- return patch976(patch975(patch974(patch973(apply972(await r.text())))));
-};
-try{
- let h;
- try{h=await new Promise((ok,no)=>{
-  const w=new Worker(workerURL);
-  const done=(cb,v)=>{w.terminate();cb(v)};
-  w.onmessage=e=>e.data.html?done(ok,e.data.html):done(no,Error(e.data.error));
-  w.onerror=e=>{e.preventDefault();done(no,Error('背景載入不可用'))};
-  w.postMessage(src);
- });}catch(_){h=await fallback()}
- document.open();document.write(h);document.close();
-}catch(e){document.getElementById('launch972').textContent='遊戲載入失敗，請重新整理。';console.error(e)}
+ const state=document.getElementById('launch972');
+ const ctrl=new AbortController();
+ let finished=false;
+ const retry=()=>{if(finished)return;finished=true;ctrl.abort();state.textContent='遊戲載入逾時或失敗。';const b=document.createElement('button');b.textContent='重新載入';b.onclick=()=>location.reload();state.after(b)};
+ const timeout=setTimeout(retry,45000);
+ const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+ try{
+  const data=fetch('./v59.html?build=943',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()});
+  const [base,ready]=await Promise.all([data,script('./fast983.js').then(()=>true,()=>false)]);
+  if(finished)return;
+  let h;
+  if(ready)try{h=fast983(base)}catch(_){}
+  if(!h){await script('./loader972.js?build=983');if(finished)return;h=patch976(patch975(patch974(patch973(apply972(base)))))}
+  if(finished)return;
+  if(!h)throw Error('Empty game');
+  finished=true;clearTimeout(timeout);
+  document.open();document.write(h);document.close();
+ }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
 </body></html>
