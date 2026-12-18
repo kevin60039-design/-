@@ -361,10 +361,17 @@ function patch975(h){
 function hyakki970(){`);
  return h.replaceAll('V9.74','V9.75');
 }
+function patch976(h){
+ const one=(a,b)=>{if(!h.includes(a))throw Error('976 anchor missing '+a);h=h.replace(a,()=>b)};
+ one("Array.isArray(it.chaos)?'倍率已固定':'購買後，各技能倍率獨立抽取 0%～300%'", "Array.isArray(it.chaos)?'倍率已固定':it.type==='weapon'&&it.index===2?'購買後，三個小技能的倍率各自抽取 0%～300%':'購買後，各技能倍率獨立抽取 0%～300%'");
+ one("const d=el('div','detailhint','技能品質倍率：'+(it.q===4?(Array.isArray(it.chaos)?'各招獨立'", "const d=el('div','detailhint',(it.index===2?'小技能品質倍率：':'技能品質倍率：')+(it.q===4?(Array.isArray(it.chaos)?(it.index===2?'三個小技能各自獨立':'各招獨立')");
+ one("summary=el('summary','',k[0]+' · '+(it.q===4&&!Array.isArray(it.chaos)?'購買後揭曉':Math.round(qualityTest(it,i)*100)+'%'))", "summary=el('summary','',id==='moonEX'?k[0]:k[0]+' · '+(it.q===4&&!Array.isArray(it.chaos)?'購買後揭曉':Math.round(qualityTest(it,i)*100)+'%'))");
+ return h.replaceAll('V9.75','V9.76');
+}
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope) self.onmessage=async e=>{
  try{
   const response=await fetch(e.data,{cache:'no-cache'});
   if(!response.ok)throw Error("遊戲資源無法載入 "+response.status);
-  self.postMessage({html:patch975(patch974(patch973(apply972(await response.text()))))});
+  self.postMessage({html:patch976(patch975(patch974(patch973(apply972(await response.text())))))});
  }catch(e){self.postMessage({error:e.message})}
 };
