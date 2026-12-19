@@ -3,6 +3,12 @@
 <style>html,body{margin:0;min-height:100%;background:#101827;color:#e9eaf0;font:16px system-ui}main{margin:20vh auto;padding:24px;max-width:460px}h1{font-size:24px}p{color:#c5ccda}</style></head>
 <body><main><h1>霧島物語：迷霧深淵</h1><p id="launch972" role="status">載入戰場中⋯⋯</p></main>
 <script>
+function installFoxGuard1006(html){
+ const edits=[["命中後 4 秒內首次受傷減半。","命中後獲得狐火護持，10 秒內每次受傷減半。"],["p.foxGuard1000=t+4;num(p.x,p.y-150,'狐火護持','#ffd49b')","p.foxGuard1000=t+10;num(p.x,p.y-150,'狐火護持・10 秒','#ffd49b')"],["if(run.weapon===0&&p.foxGuard1000>t){p.foxGuard1000=0;n=Math.max(1,Math.round(n*.5));num(p.x,p.y-150,'狐火護持','#ffd49b')}","if(run.weapon===0&&p.foxGuard1000>t)n=Math.max(1,Math.round(n*.5));"],["jumpQueue996:false,foxGuard1000:0","jumpQueue996:false"],["const active=visible&&hyakki970(),text=active?'百鬼 '+Math.ceil(p.hyakkiUntil970-t)+' 秒':'';\n  badge.hidden=!active;","const active=visible&&hyakki970(),fox=!!(screen==='play'&&!village&&run?.weapon===0&&p?.hp>0&&p.foxGuard1000>t);\n  const text=fox?'狐火護持 '+Math.ceil(p.foxGuard1000-t-1e-7)+' 秒':active?'百鬼 '+Math.ceil(p.hyakkiUntil970-t)+' 秒':'';\n  badge.hidden=!text;"]];
+ if(edits.some(([a])=>!html.includes(a)))return html;
+ for(const [a,b] of edits)html=html.replace(a,()=>b);return html;
+}
+
 function installFoxCast1005(html){
  const edits=[["// 狐步追獵 uses the actual crossed enemy, never the dash's extended splash edge.\nfunction crossedFoxHunt1001(a,seg,e){\n return a.skill==='foxDash'&&Math.abs(e.y-p.y)<=48&&\n  (e.x-seg.from)*seg.face>0&&(p.x-e.x)*seg.face>0;\n}\nfunction armFoxHunt1001(){\n const cast=p.act;\n if(run.weapon!==0||cast?.skill!=='foxDash'||cast.foxHuntArmed1004)return;\n cast.foxHuntArmed1004=true;p.foxHuntUntil1001=t+3;\n num(p.x,p.y-107,'狐步追獵','#ffc4a1')\n}\n","// A successful regular Fox cast primes the follow-up; it does not need a target.\nfunction armFoxHunt1001(cast){\n if(run.weapon!==0||cast?.weapon!==0||cast.slot<0||cast.slot>2)return;\n p.foxHuntUntil1001=t+3;num(p.x,p.y-107,'狐步追獵','#ffc4a1')\n}\n"],["retimeFox57(p.act);p.act.ledge950=footing950();action46(p.act);}","retimeFox57(p.act);p.act.ledge950=footing950();action46(p.act);if(i>=0&&i<3&&p.act.weapon===0)armFoxHunt1001(p.act);}"],["if(source?.foxCross1001)armFoxHunt1001();",""],[",foxCross1001:crossedFoxHunt1001(a,seg,e)",""],["狐火閃命中並穿過敵人後，3 秒內下一次普攻命中會追加 60% 傷害，並讓狐月挑少等 1 秒（充能也適用）。沒有額外冷卻，每次有效穿身都能刷新。","施放任一小技能即可觸發，不需命中或穿身。3 秒內下一次普攻命中會追加 60% 傷害，並讓狐月挑少等 1 秒（充能也適用）。沒有額外冷卻，重放小技能可刷新時間。"]];
  if(edits.some(([a])=>!html.includes(a)))return html;
@@ -140,7 +146,7 @@ function installDash983(html){
   if(finished)return;
   if(!h)throw Error('Empty game');
   finished=true;clearTimeout(timeout);
-  document.open();document.write(installFoxCast1005(installMastery1004(installFoxLabel1003(installBalance1002(installMastery1000(installShopTabs999(installEconomy998(installNight997(installHud996(installMobs995(installCharge994(installMastery993(installRefund992(installShop991(installLoot990(installBridge989(installCrescent988(installConfluence987(installBranch986(installTalent985(installTree984(installDash983(h)))))))))))))))))))))));document.close();
+  document.open();document.write(installFoxGuard1006(installFoxCast1005(installMastery1004(installFoxLabel1003(installBalance1002(installMastery1000(installShopTabs999(installEconomy998(installNight997(installHud996(installMobs995(installCharge994(installMastery993(installRefund992(installShop991(installLoot990(installBridge989(installCrescent988(installConfluence987(installBranch986(installTalent985(installTree984(installDash983(h))))))))))))))))))))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
