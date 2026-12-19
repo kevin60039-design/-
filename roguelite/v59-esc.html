@@ -3,6 +3,12 @@
 <style>html,body{margin:0;min-height:100%;background:#101827;color:#e9eaf0;font:16px system-ui}main{margin:20vh auto;padding:24px;max-width:460px}h1{font-size:24px}p{color:#c5ccda}</style></head>
 <body><main><h1>霧島物語：迷霧深淵</h1><p id="launch972" role="status">載入戰場中⋯⋯</p></main>
 <script>
+function installFox1012(h){
+ const edits=[["foxDash:['狐火閃','狐火','ϟ',4.5,.24,.50,180,1.8,","foxDash:['狐火閃','狐火','ϟ',4,.24,.50,180,2.10,"],["foxRise:['狐月挑','狐月','◈',7,.25,.64,125,2.5,","foxRise:['狐月挑','狐月','◈',6.5,.25,.64,125,2.90,"],["foxCircle:['迴狐斬','迴狐','✳',9,.25,.85,","foxCircle:['迴狐斬','迴狐','✳',8.5,.25,.85,"],["末段 140% 爆斬。","末段 175% 爆斬。"],["倍率 110% + 110% + 140%｜左右各 225","倍率 110% + 110% + 175%｜左右各 225"],["(final?1.4:skills.foxCircle[7])","(final?1.75:skills.foxCircle[7])"],["狐月挑可存 2 次，基礎每 7 秒回 1 次","狐月挑可存 2 次，基礎每 6.5 秒回 1 次"],["p.foxHuntUntil1001=t+3;num(p.x,p.y-107,'狐步追獵'","p.foxHuntUntil1001=t+4;num(p.x,p.y-107,'狐步追獵'"],["p.foxHuntUntil1001=0;reduceRecharge994(p,0,1,1);\n const life=.32,n=Math.round(damage*.6);","p.foxHuntUntil1001=0;\n reduceRecharge994(p,0,0,.5);reduceRecharge994(p,0,1,1);reduceRecharge994(p,0,2,.5);\n const life=.32,n=Math.round(damage);"],["施放任一小技能即可觸發，不需命中或穿身。3 秒內下一次普攻命中會追加 60% 傷害，並讓狐月挑少等 1 秒（充能也適用）。沒有額外冷卻，重放小技能可刷新時間。","施放任一小技能即可觸發，不需命中。4 秒內下一次普攻命中會追加該下普攻 100% 傷害，並讓狐月挑少等 1 秒（充能也適用）、狐火閃和迴狐斬各少等 0.5 秒。沒有額外冷卻，再施放小技能會刷新時間，不疊加。"]];
+ for(const [from,to] of edits){if(h.indexOf(from)<0||h.indexOf(from)!==h.lastIndexOf(from))throw Error('Fox skill balance mismatch');h=h.replace(from,()=>to)}
+ return h
+}
+
 function installGold1011(h){
  const edits=[["function gearPrice21(it,depth,discount=0){let quality=[0,7,16,28,42][it.q]||0,base=(it.type==='weapon'?16:12)+Math.max(0,it.level-1)*(it.type==='weapon'?3:2)+quality;return Math.max(1,Math.round(base*(1-Math.min(40,Math.max(0,discount))/100)))}","function gearPrice21(it,depth,discount=0){\n const weapon=it.type==='weapon',premium=weapon&&it.q>=3,quality=(premium?[0,7,16,64,90]:[0,7,16,28,42])[it.q]||0;\n const base=(weapon?16:12)+Math.max(0,it.level-1)*(weapon?3:2)+quality,minimum=premium?(it.q===4?78:60):1;\n return Math.max(minimum,Math.round(base*(1-Math.min(40,Math.max(0,discount))/100)))\n}\nfunction killGold1011(e,depth,bounty){\n const floor=Math.max(0,depth-1),boss=e.kind==='boss';\n const rise=Math.floor(Math.min(floor,19)*(boss?.65:.35)+Math.max(0,floor-19)*(boss?.45:.14));\n const base=(boss?32:e.elite?12:4)+rise;\n return Math.round(base*(1+Math.max(0,bounty)/100))\n}"],["Math.round(((e.kind==='boss'?45:e.elite?25:8)+Math.floor(run.depth*1.5))*(1+talent('bounty')/100))","killGold1011(e,run.depth,talent('bounty'))"]];
  for(const [from,to] of edits){if(h.indexOf(from)<0||h.indexOf(from)!==h.lastIndexOf(from))throw new Error('Gold balance anchor mismatch');h=h.replace(from,()=>to)}
@@ -174,7 +180,7 @@ function installDash983(html){
   if(finished)return;
   if(!h)throw Error('Empty game');
   finished=true;clearTimeout(timeout);
-  document.open();document.write(installGold1011(installRecast1010(installAutoAugment1009(installPlant1008(installTurns1007(installFoxGuard1006(installFoxCast1005(installMastery1004(installFoxLabel1003(installBalance1002(installMastery1000(installShopTabs999(installEconomy998(installNight997(installHud996(installMobs995(installCharge994(installMastery993(installRefund992(installShop991(installLoot990(installBridge989(installCrescent988(installConfluence987(installBranch986(installTalent985(installTree984(installDash983(h)))))))))))))))))))))))))))));document.close();
+  document.open();document.write(installFox1012(installGold1011(installRecast1010(installAutoAugment1009(installPlant1008(installTurns1007(installFoxGuard1006(installFoxCast1005(installMastery1004(installFoxLabel1003(installBalance1002(installMastery1000(installShopTabs999(installEconomy998(installNight997(installHud996(installMobs995(installCharge994(installMastery993(installRefund992(installShop991(installLoot990(installBridge989(installCrescent988(installConfluence987(installBranch986(installTalent985(installTree984(installDash983(h))))))))))))))))))))))))))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
