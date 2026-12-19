@@ -3,6 +3,12 @@
 <style>html,body{margin:0;min-height:100%;background:#101827;color:#e9eaf0;font:16px system-ui}main{margin:20vh auto;padding:24px;max-width:460px}h1{font-size:24px}p{color:#c5ccda}</style></head>
 <body><main><h1>霧島物語：迷霧深淵</h1><p id="launch972" role="status">載入戰場中⋯⋯</p></main>
 <script>
+function installDash983(html){
+ const heroKey='function hero(v,alpha=1){',trailKey='function slideTrail42(v){';
+ if(!html.includes(heroKey)||!html.includes(trailKey)||html.includes('const dashImages='))return html;
+ return html.replace(heroKey,"const dashFeet=[[248,248,248,248,248,248,247,232,225,226,232,237,237,234,237,237,241,240,241,241,246,246,246,246],[246,246,246,245,246,245,242,239,230,215,226,235,235,237,238,237,242,240,239,244,246,246,246,246],[245,245,243,242,242,241,242,240,232,230,229,209,222,235,236,236,236,235,235,235,236,237,238,240],[247,247,247,247,248,248,244,241,227,217,229,237,241,242,242,241,241,242,242,243,244,244,244,244]];\nfunction dashReady(v,images,w){\n return v.roll>0 && !(v.hurt>.025) && v.hp>0 && images[w]?.width===1024 && images[w].height===1536\n}\nfunction dashDraw(g,images,w,v,alpha=1,low=false){\n if(!dashReady(v,images,w))return false\n const face=v.rollFace||v.face,i=Math.max(0,Math.min(23,Math.floor((.30-v.roll)*80+1e-8)))\n const distance=Math.max(0,(v.x-(v.rollStart??v.x))*face)\n g.save()\n try{\n g.translate(v.x,v.y);g.scale(face,1)\n for(let k=low?0:3;k>=0;k--){\n const j=i-3*k\n if(j<0||k&&distance<k*22.5)continue\n g.globalAlpha=alpha*(k?[0,.44,.25,.12][k]*Math.min(1,(23-i)/6):1)\n g.globalCompositeOperation=k?'lighter':'source-over'\n g.drawImage(images[w],j%4*256,(j>>2)*256,256,256,-66-k*22.5,-(dashFeet[w][j]+1)*132/256,132,132)\n }\n }finally{g.restore()}\n return true\n}\n\n\nconst dashImages=['Fox','Night','Hiyue','Oboro'].map(n=>{const im=new Image();im.src='./dash983/'+n+'.webp';return im});\n"+heroKey+'if(dashDraw(g,dashImages,run?.weapon,v,alpha,reduced))return;')
+ .replace(trailKey,trailKey+'if(dashReady(v,dashImages,run?.weapon))return;').replaceAll('滑鏟','閃身');
+}
 (async()=>{
  const state=document.getElementById('launch972');
  const ctrl=new AbortController();
@@ -20,7 +26,7 @@
   if(finished)return;
   if(!h)throw Error('Empty game');
   finished=true;clearTimeout(timeout);
-  document.open();document.write(h);document.close();
+  document.open();document.write(installDash983(h));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
