@@ -348,16 +348,11 @@ function installCanopyCombined79(s){const edits=[["function spawnEnemies66(depth
 function installPursuit80(s){
  function runtime(){
  const art80=[{"key":"D1","name":"鎖喉","hit":0.25,"end":0.54,"start":[0,0.035,0.064,0.09,0.11,0.13,0.15,0.17,0.19,0.207,0.22,0.235,0.25,0.27,0.29,0.31,0.335,0.36,0.39,0.42,0.45,0.48,0.5,0.52],"hitTimes":[0.25],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,291,213,81,55,1164,1278],"FX":[0,23,4,458,240,127,79,1832,1440]},{"key":"D2","name":"斷筋","hit":0.29,"end":0.62,"start":[0,0.035,0.065,0.1,0.135,0.16,0.18,0.2,0.22,0.24,0.255,0.27,0.29,0.31,0.33,0.35,0.38,0.41,0.44,0.47,0.5,0.53,0.56,0.59],"hitTimes":[0.29],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,267,212,82,56,1068,1272],"FX":[0,23,4,353,323,168,27,1412,1938]},{"key":"D3","name":"絕命","hit":0.48,"end":0.87,"start":[0,0.04,0.08,0.12,0.16,0.205,0.25,0.29,0.33,0.365,0.398,0.42,0.435,0.45,0.465,0.48,0.51,0.55,0.59,0.63,0.685,0.73,0.78,0.83],"hitTimes":[0.48],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,243,211,82,57,972,1266],"FX":[0,23,4,552,345,49,18,2208,2070]}].map((m,j)=>({...m,images:['Actor','FX'].map(layer=>{const im=new Image();im.decoding='async';im.src=j===2&&layer==='FX'?'./pursuit80/FXD3-R5.webp':'./pursuit80/'+layer+'D'+(j+1)+'.webp';return im})}))
- Object.assign(skills.nightCross,{0:'追命',1:'追命',3:12,4:.25,5:.54,7:2,10:1,11:'單體三階：鎖喉 200%、斷筋 350% 刷新流血、絕命 600%＋每層流血 100%。收招後 5 秒內續按（原目標死亡可轉鎖下一個敵人），穿插夜襲或影牙連刺使下一階傷害 +30%。'})
+ Object.assign(skills.nightCross,{0:'追命',1:'追命',3:12,4:.25,5:.54,7:2,10:1,11:'單體三階：鎖喉 200%、斷筋 350% 刷新流血、絕命 600%＋每層流血 100%。收招後 5 秒內續按（原目標死亡可轉鎖下一個敵人），穿插夜襲或影牙連刺使下一階傷害 +30%。三階完成或逾時開始 12 秒基礎冷卻。'})
  function finish80(){
   const q=p.pursuit80;if(!q)return
   p.pursuit80=null
-  const cd=masteryCd1004(1,'nightCross')
-  if(q.charge){
-   const ch=p.charges994?.nightCross
-   if(ch){ch.duration=cd;if(q.wasFull)ch.next=cd;ch.recastUntil1010=t+recastInterval1010}
-   else p.cd[2]=cd
-  }else p.cd[2]=cd
+  p.cd[2]=masteryCd1004(1,'nightCross')
   if(p.nextAction91?.type==='s3')p.nextAction91=null
  }
  function step80(dt){
@@ -381,8 +376,7 @@ function installPursuit80(s){
    return false
   }
   const e=choose80();if(!e)return false
-  const ch=p.charges994?.nightCross,charged=!!ch&&spec993(1,'nightCross')
-  const q=p.pursuit80??={target:e,room,stage:0,charge:charged,wasFull:charged&&ch.uses===1&&ch.next>=ch.duration-1e-7,boost:false}
+  const q=p.pursuit80??={target:e,room,stage:0,boost:false}
   q.target=e
   const j=q.stage++,m=art80[j],face=Math.sign(e.x-p.x)||a.face
   a.d80={j,e,boost:q.boost};q.boost=false;q.left=5;p.cd[2]=0
@@ -459,13 +453,15 @@ function installPursuit80(s){
  }
  }
  const edits=[
+ ["['夜襲護身','nightRush','夜鳴受到流血敵人的傷害 −6%；可與其他夜鳴專精合計，總上限 20%。夜襲距離不變。']","['夜襲連式','nightRush','夜襲可存 2 次，基礎每 4 秒回 1 次；受此招冷卻專精影響，換房不補滿；每次施放後有 0.5 秒防連按間隔。']",true],
+ ["['雙影連用','nightCross','雙影十字可存 2 次，基礎每 9 秒回 1 次；會受此招充能專精影響，換房不補滿；每次施放後有 0.5 秒防連按間隔。']","['追命護身','nightCross','夜鳴受到流血敵人的傷害 −6%；可與其他夜鳴專精合計，總上限 20%。追命仍為單套三段，收招後 5 秒續段。']",true],
+ ["const spareSkills993=new Set(['foxRise','nightCross','moonGuard']);","const spareSkills993=new Set(['foxRise','nightRush','moonGuard']);",true],
+ ["spec993(1,'nightRush')?6:0","spec993(1,'nightCross')?6:0",true],
  ['function actorRaw70(v,alpha=1){',runtime.toString().slice(runtime.toString().indexOf('{')+1,-1)+'\nfunction actorRaw70(v,alpha=1){if(draw80(v,alpha))return;'],
  ['function initNight69(a,x,width,enemies,y){','if(p?.act===a&&start80(a))return;'],
  ['function advanceNight69(v,a,age){','if(a.d80){move80(v,a,age);return}'],
  ['function attack(a){','if(a.d80){hit80(a);return}'],
- ['function skillCharge994(actor,w,id){',"if(id==='nightCross'&&actor?.pursuit80)return null;"],
  ['function chainReady91(a,turn=0){','if(a?.d80)return false;'],
- ['function tickCharge994(ch,dt){',"if(p?.pursuit80?.charge&&p.charges994?.nightCross===ch){const q=p.pursuit80;if(q.wasFull)return;if(ch.uses===0&&ch.next<=dt){ch.uses=1;ch.next=ch.duration;q.wasFull=true;return}}"],
  ['function drawHeroFocus57(v){','pursuitAura84(v,1);'],
  ['p.cd=p.cd.map(x=>Math.max(0,x-dt));','step80(dt);'],
  ["if(i>=0&&!s){","if(p.pursuit80?.stage===3&&!p.act?.d80)finish80();if(id==='nightCross'&&!p.act?.d80&&!choose80()){if(!autoSource91)say('追命 · 目標不在距離內',.6);return}"],
@@ -473,10 +469,10 @@ function installPursuit80(s){
  ['</head>','<style>#right [data-key="skill3"] .pursuitIcon84{display:block;pointer-events:none;width:66%;height:62%;object-fit:contain;margin:0 auto;filter:drop-shadow(0 1px 3px #0b0518)}#right [data-key="skill3"].pursuitReady84{box-shadow:0 0 16px #ab55ffbf,inset 0 0 13px #b978ff9c;border-color:#dab8ff!important}#right [data-key="skill3"] .pursuitTime84{position:absolute;top:2px;left:4px;z-index:3;color:#fff;font-weight:bold;font-size:clamp(8px,1.5vw,12px);line-height:1;text-shadow:0 1px 3px #22083c,0 0 5px #9a42ff;pointer-events:none}#right [data-key="skill3"] .pursuitTime84[hidden]{display:none!important}</style></head>']
  ]
  const parts=[]
- for(const [k,v] of edits){
+ for(const [k,v,whole] of edits){
   const at=s.indexOf(k)
   if(at<0||at!==s.lastIndexOf(k)){console.warn('追命未啟用',k);return s}
-  const replacement=k.startsWith('function actorRaw70')||k==='updateMap()}'||k==='</head>'?v:k==='if(i>=0&&!s){'?v+k:k+v
+  const replacement=whole||k.startsWith('function actorRaw70')||k==='updateMap()}'||k==='</head>'?v:k==='if(i>=0&&!s){'?v+k:k+v
   parts.push([at,at+k.length,replacement])
  }
  // Old skill names also patched without serial whole-game copies.
