@@ -547,7 +547,81 @@ function installOboro83(s){
  .replace(shot,()=>shot+'oboroLaunch83:dart?oboro83.release(a,offset,y,Math.max(.02,(range-offset)/speed)):null,')
  .replace(projectile,()=>projectile+'if(oboro83.projectile(s))return;')
 }
-document.write(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51)))))));document.close();
+function installOboro86(s){
+ function runtime(){
+ const ob86=(()=>{
+  const cfg={"Idle":[["Idle0.webp",0,12,4,420,288],["Idle12.webp",12,24,4,420,288]],"Run":[["Run0.webp",0,12,4,420,288],["Run12.webp",12,24,4,420,288]],"Dash":[["Dash0.webp",0,12,4,420,288],["Dash12.webp",12,24,4,420,288]],"Drop":[["Drop0.webp",0,12,4,420,288],["Drop12.webp",12,24,4,420,288]],"Jump":[["Jump0.webp",0,12,4,420,288],["Jump12.webp",12,24,4,420,288]],"Actor":[["Actor0.webp",0,12,4,420,288],["Actor12.webp",12,24,4,420,288]],"Hit":[["Hit0.webp",0,9,3,480,420],["Hit9.webp",9,15,3,480,420],["Hit15.webp",15,21,3,480,420],["Hit21.webp",21,42,3,480,420]],"Flight":[["Flight0.webp",0,4,2,480,420]],"Release":[["Release0.webp",0,4,2,480,420]]},unit=.7*132/256,art={},meta={"skill":"starShot","size":[420,288],"anchor":[178,266],"start":[0,0.016,0.029,0.042,0.055,0.068,0.08,0.091,0.102,0.113,0.123,0.133,0.144,0.16,0.174,0.187,0.201,0.218,0.236,0.254,0.273,0.294,0.316,0.339],"releaseFrame":14,"release":0.16,"end":0.36,"hand":[108,-85],"fxSize":[480,420],"Flight":{"anchor":[440,210],"fps":40,"loop":true},"Hit":{"anchor":[240,210],"fps":60,"delay":0.15,"frames":42,"duration":0.7},"Release":{"anchor":[240,210],"start":0.1,"fps":24},"bounceDelay":0.1}
+  for(const [name,list] of Object.entries(cfg))art[name]=list.map(([file,f,e,c,w,h])=>{
+    const im=new Image();im.decoding='async';im.src='./oboro86/'+file;return {im,f,e,c,w,h}
+  })
+  const ready=k=>art[k].every(({im,f,e,c,w,h})=>im.naturalWidth===w*c&&im.naturalHeight===h*Math.ceil((e-f)/c))
+  const flow=()=>['Actor','Release','Hit','Flight'].every(ready)
+  function cel(k,i,x,y,face=1,a=1,z=1,r=0){
+   const part=art[k].find(o=>i>=o.f&&i<o.e);if(!part)return
+   const {im,f,c,w,h}=part,n=i-f,[ax,ay]=meta[k]?.anchor||meta.anchor
+   g.save();try{g.translate(x,y);g.rotate(r);g.scale(face*unit*z,unit*z);g.globalAlpha=a;g.drawImage(im,n%c*w,Math.floor(n/c)*h,w,h,-ax,-ay,w,h)}finally{g.restore()}
+  }
+  function draw(v,alpha){
+   if(v!==p||run?.weapon!==3||v.hp<=0||v.hurt>.025)return false
+   const a=v.act,face=v.face||1
+   if(v.roll>0&&ready('Dash')){
+    const i=cl(Math.floor((.30-v.roll)*80+1e-8),0,23),d=v.rollFace||face
+    for(let k=reduced?0:4;k>=0;k--)if(i>=k*2)cel('Dash',i-k*2,v.x-d*Math.min(Math.abs(v.x-(v.rollStart??v.x)),k*15),v.y,d,alpha*(k?(.29-.051*k)*cl((23-i)/6,0,1):1))
+    return true
+   }
+   if(a){
+    if(a.skill!=='starShot'||!(a.flow86??=flow()))return false
+    let i=0;while(i<23&&a.age>=meta.start[i+1])i++
+    cel('Actor',i,v.x,v.y,a.face,alpha)
+    const r=(a.age-.10)*24
+    if(r>=0&&r<4)cel('Release',r|0,v.x+a.face*50*unit,v.y-89*unit,a.face,alpha*Math.min(1,r+.16,4-r),.78,-a.face*.1)
+    return true
+   }
+   let k,i
+   if(!v.ground&&v.drop950){k='Drop';i=cl(Math.floor((v.vy-118)/1450*40),0,11)}
+   else if(v.ground&&v.foxLand45&&v.land>0&&!v.running){k='Drop';i=12+cl(Math.floor((.19-v.land)*12/.19),0,11)}
+   else if(v.running&&v.ground){k='Run';let d=v.runDistance||0,c=RUN87.cycle;i=Math.floor(((d%c+c)%c)/c*24)%24}
+   else if(jumpIndex(v)>=0){k='Jump';i=jumpIndex(v)}
+   else if(v.ground&&canIdle88(v,3)&&v.land<=0&&Math.abs(v.vx)<=12){k='Idle';i=reduced?0:Math.floor((v.idle88||0)*10+1e-8)%24}
+   if(!k||!ready(k))return false
+   cel(k,i,v.x,v.y,k==='Run'?v.runFace||face:face,alpha);return true
+  }
+  function flight(s){
+   if(s.skill!=='starShot'||!s.launch86)return false
+   let o=s.launch86,age=Math.max(0,o.life-s.life),w=cl(1-age/.07,0,1)
+   cel('Flight',Math.min(3,Math.floor(age*40)),s.x+o.dx*w,s.y+o.dy*w,1,1,.63,Math.atan2(s.vy,s.vx));return true
+  }
+  function launch(a,x,y,life){
+   if(a.skill!=='starShot'||!(a.flow86??=flow()))return null
+   return {life,dx:p.x+a.face*meta.hand[0]*unit-x,dy:p.y+meta.hand[1]*unit-y}
+  }
+  function bounce(e){
+   if(e.skill!=='starShot'||!flow())return false
+   const dt=e.max-e.life-e.order*.1,q=cl(dt/.1,0,1)
+   if(dt>=0&&dt<.29)cel('Flight',Math.min(3,Math.floor(q*4)),e.x+(e.tx-e.x)*q,e.y+(e.ty-e.y)*q,1,dt<=.1?1:((.29-dt)/.19)**2,.5*(.48+.52*q),Math.atan2(e.ty-e.y,e.tx-e.x))
+   return true
+  }
+  function impact(e){
+   if(e.skill!=='starShot'||!flow())return false
+   const j=e.jump86||0,age=e.max-e.life-j*.1-meta.Hit.delay
+   if(age>=0&&age<meta.Hit.duration)cel('Hit',Math.floor(age*60),e.x,e.y,1,1,j===4?.86:.6,(j+1)*.52)
+   return true
+  }
+  return {draw,flight,launch,bounce,impact,flow}
+ })()
+ }
+ const code=runtime.toString(),hero='function hero(v,alpha=1){'
+ const edits=[
+ [hero,code.slice(code.indexOf('{')+1,-1)+'\n'+hero+'if(ob86.draw(v,alpha))return;'],
+ ['function starDraw98(s){','function starDraw98(s){if(ob86.flight(s))return;'],
+ ['function oboroBounceDraw(e){','function oboroBounceDraw(e){if(ob86.bounce(e))return;'],
+ ['function oboroHitDraw101(e){','function oboroHitDraw101(e){if(ob86.impact(e))return;'],
+ ['function starReleaseDraw99(e){',"function starReleaseDraw99(e){if(e.skill==='starShot'&&ob86.flow())return;"],
+ ["fx.push({type:'oboroBounce',skill:'starShot',","if(ob86.flow())fx.push({type:'oboroHit101',skill:'starShot',jump86:i+1,x:tx,y:ty,life:1.3,max:1.3});fx.push({type:'oboroBounce',skill:'starShot',"]]
+ for(const [k,v] of edits){if(!s.includes(k)){console.warn('Oboro86 skipped',k);continue}s=s.replace(k,()=>v)}
+ return s.replace(/(shots\.push\(\{x,y,vx:len===1[^\n]*?star98:true,[^\n]*?trailClock103:0\}\);)/,m=>m+"if(id==='starShot'){const q=shots[shots.length-1];q.launch86=ob86.launch(a,x,y,q.life)}")
+}
+document.write(installOboro86(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51))))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
