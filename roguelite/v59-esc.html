@@ -436,7 +436,59 @@ function installNightSoulR2(s){
  .replace(/function cut982\([^)]*\)\{/,k=>k+'if(a?.useSoulR2)return;')
  .replace("function introRate983(a){","function introRate983(a){if(a?.useSoulR2)return 1;")
 }
-document.write(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51))))));document.close();
+function installOboro83(s){
+ const hero='function hero(v,alpha=1){',shot='orb:!dart,dart,',projectile='function projectile20(s){'
+ if(![hero,shot,projectile].every(k=>s.split(k).length===2)){console.warn('Oboro R1 hook mismatch');return s}
+ function runtime(){
+ const oboro83=(()=>{
+ const unit=.7*132/256,clips=[{"key":"A1","end":0.32,"hit":0.16,"start":[0,0.0159,0.031333,0.0463,0.0608,0.074833,0.0884,0.1015,0.114133,0.1263,0.138,0.149233,0.16,0.171133,0.182667,0.1946,0.206933,0.219667,0.2328,0.246333,0.260267,0.2746,0.289333,0.304467],"hand":[110,-84],"releaseFrame":13},{"key":"A2","end":0.44,"hit":0.22,"start":[0,0.021862,0.043083,0.063662,0.0836,0.102896,0.12155,0.139563,0.156933,0.173662,0.18975,0.205196,0.22,0.235308,0.251167,0.267575,0.284533,0.302042,0.3201,0.338708,0.357867,0.377575,0.397833,0.418642],"hand":[112,-97],"releaseFrame":13},{"key":"A3","end":0.78,"hit":0.44,"start":[0,0.043725,0.086167,0.127325,0.1672,0.205792,0.2431,0.279125,0.313867,0.347325,0.3795,0.410392,0.44,0.463658,0.488167,0.513525,0.539733,0.566792,0.5947,0.623458,0.653067,0.683525,0.714833,0.746992],"hand":[114,-104],"releaseFrame":13}],assets=[],dart=new Image()
+ dart.decoding='async';dart.src='./oboro83/Dart.png'
+ for(const list of Object.values({"A1":[["A10.webp",0,12,4,420,288],["A112.webp",12,24,4,420,288]],"A2":[["A20.webp",0,12,4,420,288],["A212.webp",12,24,4,420,288]],"A3":[["A30.webp",0,12,4,420,288],["A312.webp",12,24,4,420,288]]})){
+  assets.push(list.map(([file])=>{const im=new Image();im.decoding='async';im.src='./oboro83/'+file;return im}))
+ }
+ function active(a){
+  if(!a||a.type!=='basic'||a.weapon!==3||!clips[a.combo])return false
+  return a.oboroArt83??=dart.naturalWidth===60&&dart.naturalHeight===24&&assets[a.combo].every(im=>im.naturalWidth===1680&&im.naturalHeight===864)
+ }
+ function actor(v,alpha){
+  const a=v.act;if(v!==p||v.hp<=0||!active(a))return false
+  const meta=clips[a.combo],hit=a.hitTimes?.[0]??a.hit
+  const time=a.age<hit?meta.hit*a.age/Math.max(.001,hit):meta.hit+(meta.end-meta.hit)*(a.age-hit)/Math.max(.001,a.end-hit)
+  let i=0;while(i<23&&time+1e-7>=meta.start[i+1])i++
+  const im=assets[a.combo][i<12?0:1],n=i%12
+  g.save();try{
+   g.translate(v.x,v.y);g.scale((a.face||v.face||1)*unit,unit);g.globalAlpha=alpha
+   g.drawImage(im,n%4*420,Math.floor(n/4)*288,420,288,-178,-266,420,288)
+  }finally{g.restore()}
+  return true
+ }
+ function release(a,x,y,life){
+  if(!active(a))return null
+  const [hx,hy]=clips[a.combo].hand
+  return {dx:a.face*(hx*unit-x),dy:hy*unit-y,life}
+ }
+ function projectile(s){
+  const o=s.oboroLaunch83;if(!o||!s.dart||!s.hero||s.star98)return false
+  const age=Math.max(0,o.life-s.life),f=Math.max(0,1-age/.09),w=Math.min(age*1900,s.combo===2?200:106)
+  g.save();try{
+   g.translate(s.x+o.dx*f,s.y+o.dy*f);g.rotate(Math.atan2(s.vy||0,s.vx));g.scale(unit,unit)
+   if(!reduced&&w>1){
+    const grad=g.createLinearGradient(-w,0,0,0);grad.addColorStop(0,'#d5a1ff00');grad.addColorStop(1,'#f0daffcd');g.fillStyle=grad
+    for(let r of [-1,0,1]){g.beginPath();g.moveTo(-w,r*6);g.lineTo(2,r*3-2);g.lineTo(5,r*3+2);g.fill()}
+   }
+   g.drawImage(dart,-30,-12)
+  }finally{g.restore()}
+  return true
+ }
+ return {actor,release,projectile}
+ })()
+ }
+ const code=runtime.toString()
+ return s.replace(hero,()=>code.slice(code.indexOf('{')+1,-1)+'\n'+hero+'if(oboro83.actor(v,alpha))return;')
+ .replace(shot,()=>shot+'oboroLaunch83:dart?oboro83.release(a,offset,y,Math.max(.02,(range-offset)/speed)):null,')
+ .replace(projectile,()=>projectile+'if(oboro83.projectile(s))return;')
+}
+document.write(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51)))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
