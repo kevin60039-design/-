@@ -609,17 +609,100 @@ function installOboro86(s){
   }
   return {draw,flight,launch,bounce,impact,flow}
  })()
+ const ob87=(()=>{
+  const meta={"skill":"starRain","size":[420,288],"anchor":[178,266],"start":[0,0.045,0.08,0.112,0.14,0.166,0.188,0.21,0.232,0.255,0.28,0.3,0.32,0.35,0.39,0.43,0.46,0.48,0.5,0.525,0.55,0.58,0.61,0.64],"end":0.66,"hand":[[103,-73],[114,-91],[109,-116]],"fxSize":[480,420],"Flight":{"anchor":[440,210],"fps":40,"loop":true,"scale":0.63,"atlas":[["Flight0.webp",0,4,2,480,420],["FlightLoop.png",4,52,6,480,420]],"loopStart":4,"loopFrames":48,"loopFps":60},"Hit":{"anchor":[240,210],"fps":60,"delay":0.15,"frames":42,"duration":0.7,"scale":0.6,"atlas":[["Hit0.webp",0,9,3,480,420],["Hit9.webp",9,15,3,480,420],["Hit15.webp",15,21,3,480,420],["Hit21.webp",21,42,3,480,420]]},"Release":{"anchor":[240,210],"fps":24,"scale":0.78,"atlas":[["Release0.webp",0,4,2,480,420]],"offset":-0.06},"hitTimes":[0.14,0.3,0.46],"releaseFrames":[5,12,17],"lifeFromFirst":5},unit=.7*132/256,art={}
+  const cfg={
+   Actor:[['Actor0.webp',0,12,4,420,288],['Actor12.webp',12,24,4,420,288]],
+   Flight:[['Flight0.webp',0,4,2,480,420],...Array.from({length:4},(_,j)=>['Loop'+j*12+'.webp',4+j*12,16+j*12,4,480,420])],
+   Hit:meta.Hit.atlas,Release:meta.Release.atlas
+  }
+  function prepare(){
+   if(art.Actor)return
+   for(const [name,list] of Object.entries(cfg))art[name]=list.map(([file,f,e,c,w,h])=>{
+    const im=new Image();im.decoding='async';im.src='./oboro87/'+file;return {im,f,e,c,w,h}
+   })
+  }
+  const ready=()=>Object.keys(cfg).every(k=>art[k]?.every(({im,f,e,c,w,h})=>im.complete&&im.naturalWidth===w*c&&im.naturalHeight===h*Math.ceil((e-f)/c)))
+  function active(a){if(a?.skill!=='starRain')return false;prepare();return a.rainArt87??=ready()}
+  function cel(k,i,x,y,face=1,alpha=1,z=1,r=0){
+   const part=art[k]?.find(q=>i>=q.f&&i<q.e);if(!part)return false
+   const {im,f,c,w,h}=part,n=i-f,[ax,ay]=meta[k]?.anchor||meta.anchor
+   g.save();try{g.translate(x,y);g.rotate(r);g.scale(face*unit*z,unit*z);g.globalAlpha=alpha;g.drawImage(im,n%c*w,Math.floor(n/c)*h,w,h,-ax,-ay,w,h)}finally{g.restore()}
+   return true
+  }
+  const smooth=x=>{const u=cl(x,0,1);return u*u*(3-2*u)}
+  function clock(a){
+   const h=a.hitTimes,age=a.age
+   if(h.length===4&&age>=h[2]&&age<h[3]){const q=cl((age-h[2])/(h[3]-h[2]),0,1);return q<.42?.46+q/.42*.09:.39+(q-.42)/.58*.07}
+   const from=[0,...h,a.end],to=h.length===4?[0,.14,.30,.46,.46,.66]:[0,...meta.hitTimes,meta.end]
+   let j=0;while(j<from.length-2&&age>=from[j+1])j++
+   return to[j]+cl((age-from[j])/Math.max(.001,from[j+1]-from[j]),0,1)*(to[j+1]-to[j])
+  }
+  function hand(i){return meta.hand[Math.min(i,meta.hand.length-1)]}
+  function draw(v,alpha){
+   if(v!==p||run?.weapon!==3||v.hp<=0)return false
+   prepare();const a=v.act;if(v.hurt>.025||!active(a))return false
+   const age=clock(a);let i=0;while(i<23&&age>=meta.start[i+1])i++
+   cel('Actor',i,v.x,v.y,a.face,alpha)
+   for(let j=0;j<a.hitTimes.length;j++){
+    const r=(a.age-a.hitTimes[j]-meta.Release.offset)*meta.Release.fps;if(r<0||r>=4)continue
+    const [hx,hy]=hand(j)
+    cel('Release',Math.floor(r),v.x+a.face*(hx-58)*unit,v.y+(hy-4)*unit,a.face,alpha*Math.min(1,r+.16,4-r),meta.Release.scale,-a.face*.1)
+   }
+   return true
+  }
+  function launch(a,q,x,y){
+   if(!active(a))return null
+   const [hx,hy]=hand(q.shotIndex),dx=p.x+a.face*hx*unit-x,dy=p.y+hy*unit-y
+   return {age:0,blend:0,x:x+dx,y:y+dy,dx,dy,angle:Math.atan2(q.vy,q.vx),count:a.hitTimes.length}
+  }
+  function orbitPoint(s){const a=s.rain87,q=t*5+(s.shotIndex||0)*T/a.count;return {x:p.x+182*Math.cos(q),y:p.y-65+106*Math.sin(q),angle:Math.atan2(106*Math.cos(q),-182*Math.sin(q))}}
+  function step(s,dt){
+   const a=s.rain87;if(!a||s.life<=0)return
+   a.age+=dt
+   const orbit=!s.remote1014&&!s.target102,pose=orbitPoint(s),w=cl(1-a.age/.08,0,1)
+   // Visual-only interpolation. No actual projectile state or collision modification.
+   let span=.105
+   if(!orbit&&s.target102)span=Math.min(span,Math.max(dt,Math.hypot(s.target102.x-s.x,s.target102.y-s.target102.h*.5-s.y)/Math.max(1,s.speed102)))
+   a.blend=cl(a.blend+(orbit?dt/.26:-dt/span),0,1)
+   const q=smooth(a.blend),x=(s.x+a.dx*w)*(1-q)+pose.x*q,y=(s.y+a.dy*w)*(1-q)+pose.y*q,vx=x-a.x,vy=y-a.y
+   a.angle=q>.999?pose.angle:q<.001?Math.atan2(s.vy,s.vx):Math.hypot(vx,vy)>.01?Math.atan2(vy,vx):a.angle
+   a.x=x;a.y=y
+  }
+  function flight(s){
+   const a=s.rain87;if(!a||!ready())return false
+   const i=a.age<.1?Math.min(3,Math.floor(a.age*meta.Flight.fps)):4+Math.floor((a.age-.1)*meta.Flight.loopFps)%48
+   return cel('Flight',i,a.x,a.y,1,s.remote1014?1:Math.min(1,s.life/.34),meta.Flight.scale*(.83+.17*smooth(a.blend)),a.angle)
+  }
+  function impact(e){
+   if(!e.rain87||!ready())return false
+   const age=e.max-e.life-meta.Hit.delay
+   if(age>=0&&age<meta.Hit.duration)cel('Hit',Math.min(41,Math.floor(age*meta.Hit.fps)),e.x,e.y,1,1,meta.Hit.scale,.52)
+   return true
+  }
+  return {draw,ready,launch,step,flight,impact,orbitPoint}
+ })()
+
  }
  const code=runtime.toString(),hero='function hero(v,alpha=1){'
  const edits=[
- [hero,code.slice(code.indexOf('{')+1,-1)+'\n'+hero+'if(ob86.draw(v,alpha))return;'],
- ['function starDraw98(s){','function starDraw98(s){if(ob86.flight(s))return;'],
+ [hero,code.slice(code.indexOf('{')+1,-1)+'\n'+hero+'if(ob87.draw(v,alpha)||ob86.draw(v,alpha))return;'],
+ ['function starDraw98(s){','function starDraw98(s){if(ob87.flight(s)||ob86.flight(s))return;'],
  ['function oboroBounceDraw(e){','function oboroBounceDraw(e){if(ob86.bounce(e))return;'],
- ['function oboroHitDraw101(e){','function oboroHitDraw101(e){if(ob86.impact(e))return;'],
- ['function starReleaseDraw99(e){',"function starReleaseDraw99(e){if(e.skill==='starShot'&&ob86.flow())return;"],
- ["fx.push({type:'oboroBounce',skill:'starShot',","if(ob86.flow())fx.push({type:'oboroHit101',skill:'starShot',jump86:i+1,x:tx,y:ty,life:1.3,max:1.3});fx.push({type:'oboroBounce',skill:'starShot',"]]
- for(const [k,v] of edits){if(!s.includes(k)){console.warn('Oboro86 skipped',k);continue}s=s.replace(k,()=>v)}
- return s.replace(/(shots\.push\(\{x,y,vx:len===1[^\n]*?star98:true,[^\n]*?trailClock103:0\}\);)/,m=>m+"if(id==='starShot'){const q=shots[shots.length-1];q.launch86=ob86.launch(a,x,y,q.life)}")
+ ['function oboroHitDraw101(e){','function oboroHitDraw101(e){if(ob87.impact(e)||ob86.impact(e))return;'],
+ ['function starReleaseDraw99(e){',"function starReleaseDraw99(e){if(e.rain87||(e.skill==='starShot'&&ob86.flow()))return;"],
+ ["fx.push({type:'oboroBounce',skill:'starShot',","if(ob86.flow())fx.push({type:'oboroHit101',skill:'starShot',jump86:i+1,x:tx,y:ty,life:1.3,max:1.3});fx.push({type:'oboroBounce',skill:'starShot',"],
+ ["if(s.star98){starStep98(s,dt);continue}","if(s.star98){starStep98(s,dt);ob87.step(s,dt);continue}"],
+ ["fx.push({type:'starRelease99',skill:id,x,y,dir:a.face,r:fin?66:ring?44:30,","fx.push({type:'starRelease99',skill:id,x,y,rain87:rain&&!!a.rainArt87,dir:a.face,r:fin?66:ring?44:30,"],
+ ["fx.push({type:'oboroHit101',skill:s.skill,x:s.x+dx*q,y:s.y+dy*q,life:s.skill==='starRain'?.65:1,max:s.skill==='starRain'?.65:1});","fx.push({type:'oboroHit101',skill:s.skill,x:s.x+dx*q,y:s.y+dy*q,rain87:!!s.rain87,life:s.skill==='starRain'?(s.rain87?.85:.65):1,max:s.skill==='starRain'?(s.rain87?.85:.65):1});"]]
+ const shotsHook=/(shots\.push\(\{x,y,vx:len===1[^\n]*?star98:true,[^\n]*?trailClock103:0\}\);)/
+ const mm=s.match(shotsHook)
+ if(!mm||s.match(new RegExp(shotsHook.source,'g')).length!==1)throw Error('Oboro87 shot hook mismatch')
+ edits.push([mm[0],mm[0]+"if(id==='starShot'){const q=shots[shots.length-1];q.launch86=ob86.launch(a,x,y,q.life)}else if(rain){const q=shots[shots.length-1];q.rain87=ob87.launch(a,q,x,y)}"])
+ const spans=edits.map(([k,v])=>{const i=s.indexOf(k);if(i<0||i!==s.lastIndexOf(k))throw Error('Oboro87 anchor mismatch: '+k.slice(0,80));return [i,i+k.length,v]}).sort((a,b)=>a[0]-b[0])
+ const chunks=[];let pos=0
+ for(const [i,j,v] of spans){if(i<pos)throw Error('Oboro87 overlap');chunks.push(s.slice(pos,i),v);pos=j}
+ chunks.push(s.slice(pos));return chunks.join('')
 }
 document.write(installOboro86(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51))))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
