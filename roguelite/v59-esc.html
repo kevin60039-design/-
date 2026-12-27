@@ -345,7 +345,87 @@ function installCanopyCombined79(s){const edits=[["function spawnEnemies66(depth
  for(const [k,v] of edits)s=s.replace(k,()=>v);
  return s
 }
-document.write(installNightRushR6(installCutR4(installHiyueComboR3(playable51))));document.close();
+function installPursuit80(s){
+ function runtime(){
+ const art80=[{"key":"D1","name":"鎖喉","hit":0.25,"end":0.54,"start":[0,0.035,0.064,0.09,0.11,0.13,0.15,0.17,0.19,0.207,0.22,0.235,0.25,0.27,0.29,0.31,0.335,0.36,0.39,0.42,0.45,0.48,0.5,0.52],"hitTimes":[0.25],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,291,213,81,55,1164,1278],"FX":[0,23,4,458,240,127,79,1832,1440]},{"key":"D2","name":"斷筋","hit":0.29,"end":0.62,"start":[0,0.035,0.065,0.1,0.135,0.16,0.18,0.2,0.22,0.24,0.255,0.27,0.29,0.31,0.33,0.35,0.38,0.41,0.44,0.47,0.5,0.53,0.56,0.59],"hitTimes":[0.29],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,267,212,82,56,1068,1272],"FX":[0,23,4,353,323,168,27,1412,1938]},{"key":"D3","name":"絕命","hit":0.48,"end":0.87,"start":[0,0.04,0.08,0.12,0.16,0.205,0.25,0.29,0.33,0.365,0.398,0.42,0.435,0.45,0.465,0.48,0.51,0.55,0.59,0.63,0.685,0.73,0.78,0.83],"hitTimes":[0.48],"size":[420,288],"anchor":[178,266],"fxSize":[640,384],"fxAnchor":[200,306],"Actor":[0,23,4,243,211,82,57,972,1266],"FX":[0,23,4,297,356,196,-2,1188,2136]}].map((m,j)=>({...m,images:['Actor','FX'].map(layer=>{const im=new Image();im.decoding='async';im.src='./pursuit80/'+layer+'D'+(j+1)+'.webp';return im})}))
+ Object.assign(skills.nightCross,{0:'追命',1:'追命',3:12,4:.25,5:.54,7:2,10:1,11:'單體三階：鎖喉 200%、斷筋 350% 刷新流血、絕命 600%＋每層流血 100%。收招後 4 秒內續按，穿插夜襲或影牙連刺使下一階傷害 +30%。'})
+ function finish80(){
+  const q=p.pursuit80;if(!q)return
+  p.pursuit80=null
+  if(!q.charge)p.cd[2]=masteryCd1004(1,'nightCross')
+ }
+ function step80(dt){
+  const q=p.pursuit80;if(!q)return
+  if(q.room!==room||run.weapon!==1||p.hp<=0){finish80();return}
+  if(p.act?.d80)return
+  if(q.stage===3||q.target.dead||q.target.hp<=0||!es.includes(q.target)||(q.left-=dt)<=0)finish80()
+ }
+ function choose80(){
+  const r=masteryRange1004(1,'nightCross',skills.nightCross[6])
+  const e=p.pursuit80?.target
+  if(e)return !e.dead&&e.hp>0&&es.includes(e)&&Math.abs(e.x-p.x)<=r+30&&Math.abs(e.y-p.y)<85?e:null
+  return lockNight997(p,es,r,84,p.face)
+ }
+ function start80(a){
+  if(a.skill!=='nightCross'){
+   if(p.pursuit80&&(a.skill==='nightRush'||a.skill==='nightFang'))p.pursuit80.boost=true
+   return false
+  }
+  const e=choose80();if(!e)return false
+  const q=p.pursuit80??={target:e,room,stage:0,charge:p.charges994?.nightCross&&spec993(1,'nightCross'),boost:false}
+  const j=q.stage++,m=art80[j],face=Math.sign(e.x-p.x)||a.face
+  a.d80={j,e,boost:q.boost};q.boost=false;q.left=4;p.cd[2]=0
+  a.hit=m.hit;a.end=m.end;a.hitTimes=[m.hit];a.hitsDone=0;a.face=p.face=face
+  a.nightStart69=p.x;a.nightPlan69=[{from:p.x,to:cl(e.x-face*73,18,room.width-18),face,start:.04,hit:m.hit}]
+  say('追命 · '+m.name+(a.d80.boost?' +30%':''),.65)
+  return true
+ }
+ function move80(v,a,age){
+  const seg=a.nightPlan69[0],u=cl((age-seg.start)/(seg.hit-seg.start),0,1)
+  v.x=seg.from+(seg.to-seg.from)*u*u*(3-2*u);v.face=a.face=seg.face
+ }
+ function hit80(a){
+  const {e,j,boost}=a.d80
+  if(e.dead||e.hp<=0||!es.includes(e)||Math.abs(e.x-p.x)>138+(e.w||0)/2||Math.abs(e.y-p.y)>90)return
+  const stacks=e.bleedTimeTest>0?Math.min(5,e.bleedTest||0):0
+  if(j===1&&stacks)e.bleedTimeTest=Math.max(5,e.bleedTimeTest)
+  const mul=[2,3.5,6+stacks][j]*(boost?1.3:1)
+  const n=Math.round(damageBase()*mul*(1+Math.min(150,stat('skill'))/100))
+  hitEnemy(e,n,a.face,{weapon:1,kind:'night',skill:a.skill,combo:j,hold69:j!==2})
+  shake=Math.max(shake,[.12,.16,.28][j]);freeze=Math.max(freeze,[.018,.024,.044][j])
+ }
+ function draw80(v,alpha){
+  const a=v.act;if(!a?.d80||v.hp<=0)return false
+  const m=art80[a.d80.j];if(!m.images[0].naturalWidth)return false
+  let i=0;while(i<23&&a.age>=m.start[i+1])i++
+  g.save();try{
+   g.translate(v.x,v.y);g.scale(a.face*132/256,132/256);g.globalAlpha=alpha
+   m.images.forEach((im,k)=>{if(!im.naturalWidth)return
+    const [,,cols,w,h,x,y]=k?m.FX:m.Actor
+    g.drawImage(im,i%cols*w,Math.floor(i/cols)*h,w,h,x-(k?200:178),y-(k?306:266),w,h)
+   })
+  }finally{g.restore()}
+  return true
+ }
+ }
+ const edits=[
+ ['function actorRaw70(v,alpha=1){',runtime.toString().slice(runtime.toString().indexOf('{')+1,-1)+'\nfunction actorRaw70(v,alpha=1){if(draw80(v,alpha))return;'],
+ ['function initNight69(a,x,width,enemies,y){','if(p?.act===a&&start80(a))return;'],
+ ['function advanceNight69(v,a,age){','if(a.d80){move80(v,a,age);return}'],
+ ['function attack(a){','if(a.d80){hit80(a);return}'],
+ ['function skillCharge994(actor,w,id){',"if(id==='nightCross'&&actor?.pursuit80)return null;"],
+ ['function chainReady91(a,turn=0){','if(a?.d80)return false;'],
+ ['p.cd=p.cd.map(x=>Math.max(0,x-dt));','step80(dt);'],
+ ["if(i>=0&&!s){","if(p.pursuit80?.stage===3&&!p.act?.d80)finish80();if(id==='nightCross'&&!choose80()){if(!autoSource91)say('追命 · 目標不在距離內',.6);return}"]
+ ]
+ for(const [i,[k,v]] of edits.entries()){
+  if(!s.includes(k)){console.warn('追命未啟用',k);return s}
+ }
+ for(const [i,[k,v]] of edits.entries())s=s.replace(k,()=>i===0?v:i===7?v+k:k+v)
+ return s.replaceAll('雙影十字','追命').replaceAll('雙影連用','追命連用').replaceAll('追命可存 2 次，每 9 秒回 1 次','追命可存 2 套，每 12 秒回 1 套')
+}
+
+document.write(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51)))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
