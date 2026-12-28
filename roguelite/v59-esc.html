@@ -656,7 +656,17 @@ function installOboro86(s){
    const [hx,hy]=hand(q.shotIndex),dx=p.x+a.face*hx*unit-x,dy=p.y+hy*unit-y
    return {age:0,blend:0,x:x+dx,y:y+dy,dx,dy,angle:Math.atan2(q.vy,q.vx),count:a.hitTimes.length}
   }
-  function orbitPoint(s){const a=s.rain87,q=t*5+(s.shotIndex||0)*T/a.count;return {x:p.x+182*Math.cos(q),y:p.y-65+106*Math.sin(q),angle:Math.atan2(106*Math.cos(q),-182*Math.sin(q))}}
+  function orbitPoint(s){
+   const j=s.shotIndex||0,z=j*T/s.rain87.count
+   const at=time=>{
+    const u=time-3,w=smooth(s.rain87.blend)
+    const phase=time*5+z+w*(.41*Math.sin(u*2.7+z)+.21*Math.sin(u*4.6+j*1.6)+.18*Math.sin(u*2.05))-.28*time
+    const rx=182+w*(18*Math.cos(2.17*u+z)+8*Math.sin(3.72*u+j)),ry=106+w*(9*Math.sin(2.92*u+z)-4)
+    return [rx*Math.cos(phase)+w*10*Math.sin(2.5*u+j),ry*Math.sin(phase)+w*(-10+14*Math.cos(phase)*Math.sin(2.35*u+z)+8*Math.sin(u*3.2+j))]
+   }
+   const [x,y]=at(t),[nx,ny]=at(t+.002)
+   return {x:p.x+x,y:p.y-65+y,angle:Math.atan2(ny-y,nx-x)}
+  }
   function step(s,dt){
    const a=s.rain87;if(!a||s.life<=0)return
    a.age+=dt
@@ -671,8 +681,9 @@ function installOboro86(s){
   }
   function flight(s){
    const a=s.rain87;if(!a||!ready())return false
-   const i=a.age<.1?Math.min(3,Math.floor(a.age*meta.Flight.fps)):4+Math.floor((a.age-.1)*meta.Flight.loopFps)%48
-   return cel('Flight',i,a.x,a.y,1,s.remote1014?1:Math.min(1,s.life/.34),meta.Flight.scale*(.83+.17*smooth(a.blend)),a.angle)
+   const j=s.shotIndex||0,phase=(a.age-.1)*meta.Flight.loopFps+smooth(a.blend)*(4*Math.sin(2.1*t+j)+3*j)
+   const i=a.age<.1?Math.min(3,Math.floor(a.age*meta.Flight.fps)):4+((Math.floor(phase)%48+48)%48)
+   return cel('Flight',i,a.x,a.y,1,s.remote1014?1:smooth((s.life-j*.054)/(.43+.04*j)),meta.Flight.scale*(.83+.17*smooth(a.blend)),a.angle)
   }
   function impact(e){
    if(!e.rain87||!ready())return false
