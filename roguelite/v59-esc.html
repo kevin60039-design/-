@@ -593,6 +593,23 @@ function installOboro86(s){
    if(!v.ground&&v.drop950){k='Drop';i=cl(Math.floor((v.vy-118)/1450*40),0,11)}
    else if(v.ground&&v.foxLand45&&v.land>0&&!v.running){k='Drop';i=12+cl(Math.floor((.19-v.land)*12/.19),0,11)}
    else if(v.running&&v.ground){k='Run';let d=v.runDistance||0,c=RUN87.cycle;i=Math.floor(((d%c+c)%c)/c*24)%24}
+   else if(!v.ground&&v.jumps===2&&!v.drop950&&v.roll<=0){
+    const speed=v.takeoff941||585,elapsed=Math.max(0,(v.vy+speed)/1450),duration=Math.min(.54,1.64*speed/1450)
+    const frame=flipIndex(v)
+    if(frame>=0){
+     const im=airArt24[3][1]
+     if(!im.complete||im.naturalWidth!==1536||im.naturalHeight!==2304)return false
+     const scale=unit*.84,anchor=306+12*cl(elapsed/duration,0,1)
+     g.save()
+     try{g.translate(v.x,v.y);g.scale(face*scale,scale);g.globalAlpha=alpha;g.drawImage(im,frame%4*384,(frame>>2)*384,384,384,-192,-anchor,384,384)}finally{g.restore()}
+     return true
+    }
+    if(!ready('Jump'))return false
+    const descent=(speed+Math.sqrt(speed*speed+2*1450*101.76))/1450-duration
+    const q=cl((elapsed-duration)/descent,0,1)
+    cel('Jump',12+Math.min(7,Math.floor(q*8)),v.x-face*6*unit*(1-q),v.y,face,alpha)
+    return true
+   }
    else if(jumpIndex(v)>=0){k='Jump';i=jumpIndex(v)}
    else if(v.ground&&canIdle88(v,3)&&v.land<=0&&Math.abs(v.vx)<=12){k='Idle';i=reduced?0:Math.floor((v.idle88||0)*10+1e-8)%24}
    if(!k||!ready(k))return false
