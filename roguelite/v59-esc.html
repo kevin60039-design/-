@@ -562,6 +562,8 @@ function installOboro86(s){
   }
  })()
  const ob86=(()=>{
+  const flip93=new Image()
+  flip93.decoding='async';flip93.src='./oboro93/Flip.webp'
   const cfg={"Idle":[["Idle0.webp",0,12,4,420,288],["Idle12.webp",12,24,4,420,288]],"Run":[["Run0.webp",0,12,4,420,288],["Run12.webp",12,24,4,420,288]],"Dash":[["Dash0.webp",0,12,4,420,288],["Dash12.webp",12,24,4,420,288]],"Drop":[["Drop0.webp",0,12,4,420,288],["Drop12.webp",12,24,4,420,288]],"Jump":[["Jump0.webp",0,12,4,420,288],["Jump12.webp",12,24,4,420,288]],"Actor":[["Actor0.webp",0,12,4,420,288],["Actor12.webp",12,24,4,420,288]],"Hit":[["Hit0.webp",0,9,3,480,420],["Hit9.webp",9,15,3,480,420],["Hit15.webp",15,21,3,480,420],["Hit21.webp",21,42,3,480,420]],"Flight":[["Flight0.webp",0,4,2,480,420]],"Release":[["Release0.webp",0,4,2,480,420]]},unit=.7*132/256,art={},meta={"skill":"starShot","size":[420,288],"anchor":[178,266],"start":[0,0.016,0.029,0.042,0.055,0.068,0.08,0.091,0.102,0.113,0.123,0.133,0.144,0.16,0.174,0.187,0.201,0.218,0.236,0.254,0.273,0.294,0.316,0.339],"releaseFrame":14,"release":0.16,"end":0.36,"hand":[108,-85],"fxSize":[480,420],"Flight":{"anchor":[440,210],"fps":40,"loop":true},"Hit":{"anchor":[240,210],"fps":60,"delay":0.15,"frames":42,"duration":0.7},"Release":{"anchor":[240,210],"start":0.1,"fps":24},"bounceDelay":0.1}
   for(const [name,list] of Object.entries(cfg))art[name]=list.map(([file,f,e,c,w,h])=>{
     const im=new Image();im.decoding='async';im.src='./oboro86/'+file;return {im,f,e,c,w,h}
@@ -597,6 +599,11 @@ function installOboro86(s){
     const speed=v.takeoff941||585,elapsed=Math.max(0,(v.vy+speed)/1450),duration=Math.min(.54,1.64*speed/1450)
     const frame=flipIndex(v)
     if(frame>=0){
+     if(flip93.complete&&flip93.naturalWidth===1024&&flip93.naturalHeight===1536){
+      g.save()
+      try{g.translate(v.x,v.y);g.scale(face*unit,unit);g.globalAlpha=alpha;g.drawImage(flip93,frame%4*256,(frame>>2)*256,256,256,-128,-228,256,256)}finally{g.restore()}
+      return true
+     }
      const im=airArt24[3][1]
      if(!im.complete||im.naturalWidth!==1536||im.naturalHeight!==2304)return false
      const scale=unit*.84,anchor=306+12*cl(elapsed/duration,0,1)
