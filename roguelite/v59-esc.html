@@ -500,7 +500,7 @@ function installOboro83(s){
  if(![hero,shot,projectile].every(k=>s.split(k).length===2)){console.warn('Oboro R1 hook mismatch');return s}
  function runtime(){
  const oboro83=(()=>{
- const unit=.7*132/256,clips=[{"key":"A1","end":0.32,"hit":0.16,"start":[0,0.0159,0.031333,0.0463,0.0608,0.074833,0.0884,0.1015,0.114133,0.1263,0.138,0.149233,0.16,0.171133,0.182667,0.1946,0.206933,0.219667,0.2328,0.246333,0.260267,0.2746,0.289333,0.304467],"hand":[110,-84],"releaseFrame":13},{"key":"A2","end":0.44,"hit":0.22,"start":[0,0.021862,0.043083,0.063662,0.0836,0.102896,0.12155,0.139563,0.156933,0.173662,0.18975,0.205196,0.22,0.235308,0.251167,0.267575,0.284533,0.302042,0.3201,0.338708,0.357867,0.377575,0.397833,0.418642],"hand":[112,-97],"releaseFrame":13},{"key":"A3","end":0.78,"hit":0.44,"start":[0,0.043725,0.086167,0.127325,0.1672,0.205792,0.2431,0.279125,0.313867,0.347325,0.3795,0.410392,0.44,0.463658,0.488167,0.513525,0.539733,0.566792,0.5947,0.623458,0.653067,0.683525,0.714833,0.746992],"hand":[114,-104],"releaseFrame":13}],assets=[],dart=new Image()
+ const unit=.7*132/256,clips=[{"key":"A1","end":0.32,"hit":0.16,"start":[0,0.012,0.024,0.035,0.046,0.057,0.068,0.079,0.09,0.101,0.112,0.146,0.16,0.186,0.198,0.207,0.216,0.225,0.235,0.246,0.257,0.27,0.285,0.305],"hand":[110,-84],"releaseFrame":13},{"key":"A2","end":0.44,"hit":0.22,"start":[0,0.014,0.028,0.041,0.055,0.069,0.084,0.1,0.119,0.148,0.176,0.199,0.22,0.252,0.277,0.301,0.325,0.344,0.362,0.379,0.394,0.407,0.42,0.432],"hand":[112,-97],"releaseFrame":13},{"key":"A3","end":0.78,"hit":0.44,"start":[0,0.026,0.052,0.078,0.106,0.138,0.174,0.211,0.256,0.337,0.384,0.414,0.44,0.477,0.501,0.522,0.548,0.596,0.638,0.668,0.695,0.718,0.741,0.762],"hand":[114,-104],"releaseFrame":13}],assets=[],dart=new Image()
  dart.decoding='async';dart.src='./oboro83/Dart.png'
  for(const list of Object.values({"A1":[["A10.webp",0,12,4,420,288],["A112.webp",12,24,4,420,288]],"A2":[["A20.webp",0,12,4,420,288],["A212.webp",12,24,4,420,288]],"A3":[["A30.webp",0,12,4,420,288],["A312.webp",12,24,4,420,288]]})){
   assets.push(list.map(([file])=>{const im=new Image();im.decoding='async';im.src='./oboro83/'+file;return im}))
@@ -528,9 +528,9 @@ function installOboro83(s){
  }
  function projectile(s){
   const o=s.oboroLaunch83;if(!o||!s.dart||!s.hero||s.star98)return false
-  const age=Math.max(0,o.life-s.life),f=Math.max(0,1-age/.09),w=Math.min(age*1900,s.combo===2?200:106)
+  const age=Math.max(0,o.life-s.life),q=Math.min(1,age/.13),f=(1-q)**2*(1+2*q),df=-6*q*(1-q)/.13,w=Math.min(age*1900,s.combo===2?200:106)
   g.save();try{
-   g.translate(s.x+o.dx*f,s.y+o.dy*f);g.rotate(Math.atan2(s.vy||0,s.vx));g.scale(unit,unit)
+   g.translate(s.x+o.dx*f,s.y+o.dy*f);g.rotate(Math.atan2((s.vy||0)+o.dy*df,s.vx+o.dx*df));g.scale(unit,unit)
    if(!reduced&&w>1){
     const grad=g.createLinearGradient(-w,0,0,0);grad.addColorStop(0,'#d5a1ff00');grad.addColorStop(1,'#f0daffcd');g.fillStyle=grad
     for(let r of [-1,0,1]){g.beginPath();g.moveTo(-w,r*6);g.lineTo(2,r*3-2);g.lineTo(5,r*3+2);g.fill()}
@@ -539,8 +539,7 @@ function installOboro83(s){
   }finally{g.restore()}
   return true
  }
- return {actor,release,projectile}
- })()
+ return {actor,release,projectile}})()
  }
  const code=runtime.toString()
  return s.replace(hero,()=>code.slice(code.indexOf('{')+1,-1)+'\n'+hero+'if(oboro83.actor(v,alpha))return;')
