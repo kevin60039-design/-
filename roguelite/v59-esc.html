@@ -692,7 +692,7 @@ function installOboro86(s){
    if(age>=0&&age<meta.Hit.duration)cel('Hit',Math.floor(age*60),e.x,e.y,1,1,j===4?.86:.6,(j+1)*.52)
    return true
   }
-  return {draw,flight,launch,bounce,impact,flow}
+  return {portrait97:art.Idle[0].im,draw,flight,launch,bounce,impact,flow}
  })()
  const bloom89=(()=>{
   const pages=[]
@@ -902,7 +902,30 @@ function installOboro86(s){
  for(const [i,j,v] of spans){if(i<pos)throw Error('Oboro87 overlap');chunks.push(s.slice(pos,i),v);pos=j}
  chunks.push(s.slice(pos));return chunks.join('')
 }
-document.write(installOboro86(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51))))))));document.close();
+function installPortrait97(s){
+ const k='function updatePortrait(){'
+ if(!s.includes(k)||!s.includes('portrait97:art.Idle'))return s
+ return s.replace(k,k+portrait97.toString().slice(portrait97.toString().indexOf('{')+1,-1))
+ function portrait97(){
+  const slot97=run?.weapon??profile.starter
+  if(portraitSource==='idle97-'+slot97)return
+  const sheet97=[idleArt983[0],idleArt983[1],moonMotion2[0],ob86.portrait97][slot97]
+  const crop97=[[104,53,90,1024,1536],[99,55,88,1024,1536],[143,67,71,1728,1392],[168,69,89,1680,864]][slot97]
+  if(sheet97?.complete&&sheet97.naturalWidth===crop97[3]&&sheet97.naturalHeight===crop97[4]){
+   const ctx97=$('portrait').getContext('2d')
+   if(!ctx97)return
+   const [x,y,n]=crop97
+   const bg97=ctx97.createLinearGradient(30,8,172,242)
+   bg97.addColorStop(0,['#914041','#65478d','#8d3d61','#3d6281'][slot97]);bg97.addColorStop(1,'#17152e')
+   ctx97.fillStyle=bg97;ctx97.fillRect(0,0,240,240)
+   ctx97.imageSmoothingEnabled=true;ctx97.imageSmoothingQuality='high'
+   ctx97.drawImage(sheet97,x,y,n,n,0,0,240,240)
+   portraitSource='idle97-'+slot97
+   return
+  }
+ }
+}
+document.write(installPortrait97(installOboro86(installOboro83(installNightSoulR2(installPursuit80(installNightRushR6(installCutR4(installHiyueComboR3(playable51)))))))));document.close();
  }catch(e){clearTimeout(timeout);retry();console.error(e)}
 })();
 </script>
