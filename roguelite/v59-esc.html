@@ -618,6 +618,7 @@ function installOboro86(s){
     return true
    }
    else if(jumpIndex(v)>=0){k='Jump';i=jumpIndex(v)}
+   else if(v.ground&&!v.running&&v.land>0&&v.land<=.02){k='Jump';i=23}
    else if(v.ground&&canIdle88(v,3)&&v.land<=0&&Math.abs(v.vx)<=12){k='Idle';i=reduced?0:Math.floor((v.idle88||0)*10+1e-8)%24}
    if(!k||!ready(k))return false
    cel(k,i,v.x,v.y,k==='Run'?v.runFace||face:face,alpha);return true
